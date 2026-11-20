@@ -1,0 +1,12 @@
+{
+ "ts": 1797699573,
+ "iso": "2026-12-19T16:59:33+00:00",
+ "ok": true,
+ "seconds": 73.7,
+ "errors": [],
+ "log": [
+  "discovered 1104 games across 28 charts",
+  "details for 900 games, votes for 900",
+  "saved 900 games, total 13,817,080 players, 11 new events"
+ ]
+}
