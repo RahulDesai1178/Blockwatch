@@ -217,6 +217,31 @@ select.q option{background:var(--panel)}
 .kv span:nth-child(even){text-align:right;font-family:var(--mono);color:var(--hi);font-size:12px}
 .ev .ago{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-left:6px}
 .live.stale{color:var(--red)}.live.stale .dot{background:var(--red);animation:none}
+.pad{padding:14px 16px}
+.oppnote{font-size:13.5px;color:var(--dim);margin-bottom:12px;line-height:1.5}.oppnote b{color:var(--text)}
+table.opp td{padding:9px 7px} table.opp th{padding:9px 7px;white-space:normal;line-height:1.3;vertical-align:bottom} table.opp .gname{max-width:170px} table.opp tr.g{cursor:pointer}
+.vd{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;padding:2px 7px;text-transform:uppercase;white-space:nowrap}
+.vd.open{color:var(--green);border:1px solid #235a3a}.vd.comp{color:var(--cyan);border:1px solid #20565b}.vd.dom{color:var(--red);border:1px solid #6a2a2c}
+.vd.shrink{color:var(--red);border:1px solid #6a2a2c}.vd.hard,.vd.thin{color:var(--dim);border:1px solid var(--line2)}
+.stg{font-family:var(--mono);font-size:10px;padding:1px 6px;letter-spacing:.04em;text-transform:uppercase;margin-left:6px;white-space:nowrap}
+.stg.new{color:#a78bfa;border:1px solid #4a3d73}.stg.rising{color:var(--amber);border:1px solid #6b4d16}.stg.steady{color:var(--dim);border:1px solid var(--line2)}
+.stg.cooling{color:#e0b36a;border:1px solid #4d3f26}.stg.fading{color:var(--red);border:1px solid #6a2a2c}
+td .stg{margin-left:0}
+.deep{margin-top:18px;border:1px solid var(--line2);background:var(--panel);padding:16px}
+.deeph{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.deeph h3{font-size:18px;color:var(--hi);font-weight:600}
+.story{font-size:14px;line-height:1.65;margin-top:10px}.story b{color:var(--hi)}
+.share{display:flex;height:14px;border:1px solid var(--line2)}.share i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:12px;color:var(--dim)}.legend i{display:inline-block;width:9px;height:9px;margin-right:5px;vertical-align:middle}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:16px}
+.dr{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13px;cursor:pointer}.dr:hover .dn1{color:var(--amber)}
+.dn1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.dv{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--dim);white-space:nowrap}
+.empty{font-size:13px;color:var(--dim);padding:6px 0}
+.bench{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.bench div{background:var(--bg);padding:10px 12px}.bench b{display:block;font-family:var(--mono);font-size:18px;font-weight:500;color:var(--hi)}.bench span{font-size:12px;color:var(--dim)}
+.ideaform{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}.ideaform label{flex:1;min-width:180px;display:flex;flex-direction:column;gap:4px}
+.ideaform select.q,.ideaform input.q{margin-top:0}
+.ideapts{list-style:none;display:flex;flex-direction:column;gap:8px}.ideapts li{font-size:14px;line-height:1.6;padding:10px 12px;border-left:2px solid var(--amber);background:var(--panel)}.ideapts b{color:var(--hi)}
+@media (max-width:1150px){.cols3{grid-template-columns:1fr}table.opp th:nth-child(n+6),table.opp td:nth-child(n+6){display:none}}
 .loading{padding:40px;text-align:center;color:var(--dim);font-family:var(--mono)}
 </style>
 </head>
@@ -257,10 +282,12 @@ select.q option{background:var(--panel)}
     <section class="col center">
       <div class="tabs" id="tabs">
         <button class="tab on" data-v="table">Leaderboard</button>
+        <button class="tab" data-v="opp">Opportunities</button>
+        <button class="tab" data-v="idea">Idea checker</button>
         <button class="tab" data-v="cats">Categories</button>
-        <button class="tab" data-v="map">Quadrant map</button>
-        <button class="tab" data-v="fresh">Breakout radar</button>
-        <div class="opts"><button class="tbtn" id="groupBtn">Group by category</button><button class="tbtn" id="proBtn">More columns</button></div>
+        <button class="tab" data-v="map">Map</button>
+        <button class="tab" data-v="fresh">Breakout</button>
+        <div class="opts"><button class="tbtn" id="groupBtn">Group</button><button class="tbtn" id="proBtn">More cols</button></div>
       </div>
       <div class="activebar" id="activebar"></div>
       <div class="view on" id="v-table"><div class="scroll"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"><tr><td class="loading">Loading live data…</td></tr></tbody></table></div></div>
@@ -268,6 +295,13 @@ select.q option{background:var(--panel)}
         <div class="note">Click a category to filter the whole console by it. Games can belong to more than one. Categories are BLOCKWATCH's own tags (set in <b>collector/tags.json</b>), separate from Roblox's official genres, which you can filter on the left.</div></div>
       <div class="view" id="v-map"><div class="chartwrap"><svg id="mapSvg"></svg></div>
         <div class="note"><b>Across</b> = players online now (log scale) · <b>Up</b> = like ratio · <b>Bubble size</b> = favorites · <b>Orange</b> = rising, <b>red</b> = falling over 24h.</div></div>
+      <div class="view" id="v-opp"><div class="scroll"><div id="oppBox" class="pad"></div></div></div>
+      <div class="view" id="v-idea"><div class="scroll"><div class="pad">
+        <div class="oppnote">Describe your game idea and BLOCKWATCH finds who you'd be up against, whether they're rising or fading, and what success looks like in that space.</div>
+        <div class="ideaform"><label><span class="lbl">Main category</span><select class="q" id="ideaCat"><option value="">— pick one —</option></select></label>
+          <label><span class="lbl">Mixed with (optional)</span><select class="q" id="ideaCat2"><option value="">— none —</option></select></label>
+          <label style="flex:2"><span class="lbl">Hook words (optional)</span><input class="q" id="ideaKw" placeholder="e.g. throw, animals   or   barber" autocomplete="off"></label></div>
+        <div id="ideaOut"></div></div></div></div>
       <div class="view" id="v-fresh"><div class="chartwrap"><svg id="freshSvg"></svg></div>
         <div class="note"><b>Breakout index</b> = players online per 1M lifetime visits. Old giants score low; a new hit pulls a crowd before visits pile up, so it scores high.</div></div>
     </section>
@@ -293,6 +327,9 @@ select.q option{background:var(--panel)}
     <li><b>Breakout index</b>: players now per 1M lifetime visits. High = new game taking off.</li>
     <li><b>Peak time</b>: the hour the game is usually busiest, shown in your local time.</li>
     <li><b>Categories</b>: BLOCKWATCH tags like "Incremental / +1 Sim" or "Hangout & Social". <b>Roblox genre</b> is Roblox's own label.</li>
+    <li><b>Opportunity finder</b>: ranks categories for a <i>new</i> game. "Outside top 3" is the players not in the 3 biggest games (the realistic market); "New hits" are games under 4 months old with 3K+ players. Verdicts: Open, Competitive, Dominated (one game has 45%+), Shrinking, Hard to break in.</li>
+    <li><b>Idea checker</b>: pick a category and hook words to see your closest competitors, whether the hook is crowded or hot, and benchmarks to aim for.</li>
+    <li><b>Stage</b>: New (≤14 days old), Rising (+25% week over week), Steady, Cooling (−10%), Fading (−25%), using 24h averages so day/night swings don't count.</li>
     <li><b>Signal feed</b>: automatically detected surges, drops, updates, new chart entries, milestones and record highs.</li>
   </ul>
   <p class="src">Data: Roblox's public web APIs, collected by the BLOCKWATCH collector on GitHub. Not affiliated with Roblox.</p>
@@ -414,7 +451,7 @@ const narrow=()=>matchMedia('(max-width:1150px)').matches;
 // ---------- state ----------
 let G=[],TOTAL=0,EVENTS=[],SERIES=null,META={},MODE='live',CSTAT={},CAT_ORDER=[],AR={};
 const S={q:'',cats:new Set(),mom:'',size:'',genre:'',sort:'players',dir:-1,sel:null,view:'table',group:false,pro:false,range:'24h'};
-function momOf(g){const c=g.d24h??(g.d1h!=null?g.d1h*1.5:null)??g.chg; if(c==null)return 'stable'; return c>=15?'rising':c<=-15?'declining':'stable';}
+function momOf(g){ if(g.stage) return (g.stage==='rising'||(g.stage==='new'&&(g.trend7??g.d24h??0)>=0))?'rising':g.stage==='fading'?'declining':'stable';const c=g.d24h??(g.d1h!=null?g.d1h*1.5:null)??g.chg; if(c==null)return 'stable'; return c>=15?'rising':c<=-15?'declining':'stable';}
 function finish(){
   TOTAL=G.reduce((a,g)=>a+g.players,0);
   G.forEach((g,i)=>{g.rank=i+1; g.share=g.players/TOTAL*100; g.cat=g.cats[0]; g.mom=momOf(g); g.fresh=g.visits?g.players/(g.visits/1e6):0; g.favRate=g.visits?g.favs/g.visits*100:0;});
@@ -422,6 +459,7 @@ function finish(){
   CAT_ORDER=Object.keys(CATS).filter(k=>CSTAT[k].n).sort((a,b)=>CSTAT[b].p-CSTAT[a].p);
   AR={players:G.map(g=>g.players),like:G.filter(g=>g.like!=null).map(g=>g.like),fresh:G.map(g=>g.fresh),favRate:G.map(g=>g.favRate),chg:G.map(g=>g.d24h??g.chg??0)};
   if(!S.sel||!G.find(g=>g.id===S.sel.id)) S.sel=G[0]; else S.sel=G.find(g=>g.id===S.sel.id);
+  ['ideaCat','ideaCat2'].forEach(id=>{const el=document.getElementById(id), v=el.value; el.innerHTML=(id==='ideaCat'?'<option value="">— pick one —</option>':'<option value="">— none —</option>')+CAT_ORDER.filter(k=>k!=='other').map(k=>`<option value="${k}"${k===v?' selected':''}>${cn(k)}</option>`).join('');});
   const genres=[...new Set(G.map(g=>g.genre2||g.genre1).filter(Boolean))].sort();
   const sel=document.getElementById('genreSel'); sel.innerHTML='<option value="">All Roblox genres</option>'+genres.map(x=>`<option${x===S.genre?' selected':''}>${esc(x)}</option>`).join('');
 }
@@ -495,7 +533,7 @@ function spark(g){const a=seriesOf(g,24); if(!a)return ''; const v=a.filter(x=>x
   const up=v[v.length-1]>=v[0]; return `<svg class="spark" width="${w}" height="${h}"><polyline points="${pts.join(' ')}" fill="none" stroke="${up?'#46c17a':'#f06366'}" stroke-width="1.3"/></svg>`;}
 // ---------- table ----------
 const COLS=[['rank','#',0,0],['name','Game',1,0],['cat','Category',1,2],['players','Playing',0,0],['d1h','1H',0,2],['d24h','24H',0,0],['d7d','7D',0,2],['like','Likes',0,0],
-  ['visits','Visits',0,1],['favs','Favorites',0,1],['fresh','Breakout',0,1],['peak24h','24h peak',0,1],['updated','Updated',0,1],['mom','Momentum',1,2]];
+  ['visits','Visits',0,1],['favs','Favorites',0,1],['fresh','Breakout',0,1],['peak24h','24h peak',0,1],['updated','Updated',0,1],['mom','Stage',1,2]];
 function row(g,maxP){const sp=spark(g);
   return `<tr class="g${S.sel===g?' sel':''}" data-id="${g.id}">
   <td class="flat">${g.rank}</td>
@@ -507,7 +545,7 @@ function row(g,maxP){const sp=spark(g);
   <td class="pro">${f(g.visits)}</td><td class="pro">${f(g.favs)}</td>
   <td class="pro" style="color:${g.fresh>1000?'var(--amber)':'inherit'}">${f(g.fresh)}</td>
   <td class="pro">${f(g.peak24h)}</td><td class="pro flat">${g.updated?ago(Date.parse(g.updated)/1000):'—'}</td>
-  <td class="l nm"><span class="mom ${g.mom}">${g.mom==='declining'?'FALLING':g.mom.toUpperCase()}</span></td></tr>`;}
+  <td class="l nm">${g.stage?stageChip(g.stage):`<span class="mom ${g.mom}">${g.mom==='declining'?'FALLING':g.mom.toUpperCase()}</span>`}</td></tr>`;}
 function table(rows){
   document.getElementById('thead').innerHTML=COLS.map(([k,l,left,pro])=>`<th class="${left?'l':''} ${pro===1?'pro':pro===2?'nm':''} ${S.sort===k?'sorted':''}" data-k="${k}">${l}${S.sort===k?(S.dir<0?' ▾':' ▴'):''}</th>`).join('');
   const maxP=G[0]?.players||1; let h='';
@@ -617,6 +655,7 @@ function dossier(){const g=S.sel; if(!g) return; document.getElementById('dossRa
       <span>Roblox genre</span><span>${esc([g.genre1,g.genre2].filter(Boolean).join(' › ')||'—')}</span>
       <span>Max per server</span><span>${g.maxPlayers??'—'}</span>
       <span>On Roblox charts</span><span>${esc((g.charts||[]).filter(c=>!/filters|subscribe/.test(c)).slice(0,3).map(c=>c.replace(/-/g,' ')).join(', ')||'—')}${(g.charts||[]).length>3?' +'+((g.charts||[]).length-3):''}</span></div></div>`:''}
+    ${lifeSection(g)}
     <div class="sect"><span class="lbl">Percentile vs tracked games</span>
       ${meter('Size',pct(AR.players,g.players))}${g.like!=null?meter('Ratings',pct(AR.like,g.like)):''}${meter('Breakout',pct(AR.fresh,g.fresh))}${meter('Loyalty',pct(AR.favRate,g.favRate))}${meter('Momentum',pct(AR.chg,g.d24h??g.chg??0))}</div>
     <div class="sect"><span class="lbl">Analysis</span><div class="assess">${assess(g)}</div></div>
@@ -636,6 +675,139 @@ document.getElementById('helpBtn').onclick=()=>help.classList.add('on');
 document.getElementById('helpClose').onclick=()=>help.classList.remove('on');
 help.onclick=e=>{if(e.target===help) help.classList.remove('on');};
 try{ if(!localStorage.getItem('bw_seen2')){help.classList.add('on'); localStorage.setItem('bw_seen2','1');} }catch(e){}
+// ================= ANALYSIS (market-level, uses all tracked games) =================
+const med=a=>{a=a.filter(x=>x!=null&&!isNaN(x)).sort((x,y)=>x-y); return a.length?a[Math.floor(a.length/2)]:null;};
+const sum=a=>a.reduce((s,x)=>s+(x||0),0);
+const STAGE_TXT={new:'New',rising:'Rising',steady:'Steady',cooling:'Cooling',fading:'Fading'};
+const stageChip=st=>st?`<span class="stg ${st}">${STAGE_TXT[st]||st}</span>`:'';
+function catStats(k){
+  const gs=G.filter(g=>g.cats.includes(k)).sort((a,b)=>b.players-a.players); const P=sum(gs.map(g=>g.players))||1;
+  const top3=gs.slice(0,3), young=gs.filter(g=>g.ageDays!=null&&g.ageDays<=120), hits=young.filter(g=>g.players>=3000);
+  const both=gs.filter(g=>g.avg24&&g.avg24wk); const growth=both.length>=3?(sum(both.map(g=>g.avg24))/sum(both.map(g=>g.avg24wk))-1)*100:null;
+  const liked=gs.filter(g=>g.like!=null&&g.players>=1000);
+  const st={k,name:cn(k),gs,n:gs.length,P,top:gs[0],top1:gs[0]?gs[0].players/P*100:0,top3:sum(top3.map(g=>g.players))/P*100,
+    open:P-sum(top3.map(g=>g.players)),young,hits,youngShare:sum(young.map(g=>g.players))/P*100,growth,
+    typicalHit:med(hits.map(g=>g.players)),bestHit:hits[0],likes:liked.length?sum(liked.map(g=>g.like))/liked.length:null,
+    rising:gs.filter(g=>g.stage==='rising'||(g.stage==='new'&&g.players>=3000)).length,fading:gs.filter(g=>g.stage==='fading').length,
+    updEvery:med(gs.filter(g=>g.stage==='rising'||g.players>=10000).map(g=>g.updateEveryDays)),updImpact:med(gs.map(g=>g.updateImpact)),
+    breakout:med(gs.map(g=>g.breakoutDays))};
+  const gr=st.growth==null?0.5:Math.max(0,Math.min(1,(st.growth+30)/60));
+  st.score=Math.round(100*(0.25*gr+0.25*(1-st.top3/100)+0.2*Math.min(1,st.youngShare/40)+0.2*Math.min(1,st.hits.length/8)+0.1*Math.max(0,Math.min(1,((st.likes||85)-80)/15))));
+  if(st.n<4){st.verdict='thin';st.vtxt='Too few games';}
+  else if(st.top1>=45){st.verdict='dom';st.vtxt='Dominated';}
+  else if(st.growth!=null&&st.growth<=-12){st.verdict='shrink';st.vtxt='Shrinking';}
+  else if(st.hits.length>=4&&st.top3<65){st.verdict='open';st.vtxt='Open';}
+  else if(st.hits.length>=1){st.verdict='comp';st.vtxt='Competitive';}
+  else {st.verdict='hard';st.vtxt='Hard to break in';}
+  return st;}
+function catStory(st){const o=[];
+  if(st.verdict==='dom') o.push(`<b>${esc(st.top.name)}</b> alone has <b>${st.top1.toFixed(0)}%</b> of the players in this category. The headline number is mostly that one game, so a new game here is really competing for the other ${f(st.P-st.top.players)}.`);
+  else o.push(`The top 3 games hold <b>${st.top3.toFixed(0)}%</b> of players, leaving about <b>${f(st.open)}</b> spread across the other ${Math.max(0,st.n-3)} games.`);
+  if(st.growth!=null) o.push(`Players across the category are <b>${st.growth>=0?'up':'down'} ${Math.abs(st.growth).toFixed(0)}%</b> week over week (24h averages).`);
+  if(st.hits.length) o.push(`<b>${st.hits.length}</b> game${st.hits.length>1?'s':''} under 4 months old reached 3K+ players. A typical one sits around <b>${f(st.typicalHit)}</b>; the best is ${esc(st.bestHit.name)} at ${f(st.bestHit.players)}.`);
+  else o.push(`<b>No game under 4 months old</b> has reached 3K+ players here. New entrants are not breaking through.`);
+  if(st.fading>st.rising*2&&st.n>=6) o.push(`More games are fading (${st.fading}) than rising (${st.rising}), so the trend may be past its peak.`);
+  else if(st.rising>=3) o.push(`${st.rising} games are rising right now.`);
+  if(st.updEvery) o.push(`The successful games here update about <b>every ${st.updEvery.toFixed(0)} days</b>.`);
+  return o.join(' ');}
+// ---------- opportunity finder ----------
+let OPP_SORT='score', OPP_SEL=null;
+function oppView(){const cats=CAT_ORDER.filter(k=>k!=='other'&&k!=='anime').map(catStats);
+  cats.sort((a,b)=>{const v=x=>OPP_SORT==='score'?x.score:OPP_SORT==='open'?x.open:OPP_SORT==='growth'?(x.growth??-999):OPP_SORT==='hits'?x.hits.length:x.P; return v(b)-v(a);});
+  const mx=Math.max(...cats.map(c=>c.score),1);
+  const th=(k,l,t)=>`<th class="${OPP_SORT===k?'sorted':''}" data-os="${k}" title="${t}">${l}${OPP_SORT===k?' ▾':''}</th>`;
+  let h=`<div class="oppnote">Ranks every category for a <b>new</b> game: how much of the market is actually up for grabs, whether new games are breaking in, and whether it's growing. Click a category for the full breakdown.</div>
+  <table class="opp"><thead><tr><th class="l">Category</th><th class="l">Verdict</th>${th('score','Score','Combined opportunity score, 0–100')}${th('P','Playing','Total players in the category')}${th('open','Outside top 3','Players NOT in the 3 biggest games: the realistic market')}<th title="Share of players in the single biggest game">Top game share</th>${th('growth','7D growth','Week-over-week change in 24h-average players')}${th('hits','New hits','Games under 4 months old with 3K+ players')}<th title="Median players of those new hits">Typical new hit</th><th>Avg likes</th></tr></thead><tbody>`;
+  cats.forEach(c=>{h+=`<tr class="g${OPP_SEL===c.k?' sel':''}" data-ok="${c.k}"><td class="l"><span class="gname">${c.name}</span><span class="gcre">${c.n} games</span></td>
+    <td class="l"><span class="vd ${c.verdict}">${c.vtxt}</span></td>
+    <td><span class="bar" style="width:${c.score/mx*34}px;background:var(--amber)"></span>${c.score}</td>
+    <td>${f(c.P)}</td><td style="color:var(--hi)">${f(c.open)}</td>
+    <td class="${c.top1>=45?'dn':''}">${c.top1.toFixed(0)}%</td><td>${fc(c.growth)}</td>
+    <td class="${c.hits.length>=4?'up':''}">${c.hits.length}</td><td>${f(c.typicalHit)}</td><td>${c.likes?c.likes.toFixed(0)+'%':'—'}</td></tr>`;});
+  h+='</tbody></table>';
+  if(OPP_SEL) h+=deepDive(catStats(OPP_SEL));
+  document.getElementById('oppBox').innerHTML=h;}
+function gRow(g,extra){return `<div class="dr" data-id="${g.id}"><span class="dn1">${esc(g.name)}</span>${stageChip(g.stage)}<span class="dv">${extra}</span></div>`;}
+function deepDive(st){
+  const colors=['#f5a524','#45c7d1','#a78bfa','#46c17a','#f06366'];
+  const seg=st.gs.slice(0,5).map((g,i)=>`<i style="width:${g.players/st.P*100}%;background:${colors[i]}" title="${esc(g.name)} ${(g.players/st.P*100).toFixed(0)}%"></i>`).join('')+`<i style="flex:1;background:var(--line2)" title="Everyone else"></i>`;
+  const studios={}; st.gs.forEach(g=>{const s=studios[g.creator]||(studios[g.creator]={n:0,p:0,hits:0}); s.n++; s.p+=g.players; if(g.players>=5000)s.hits++;});
+  const topStudios=Object.entries(studios).sort((a,b)=>b[1].p-a[1].p).slice(0,6);
+  const risers=st.gs.filter(g=>g.stage==='rising'||g.stage==='new').slice(0,8);
+  return `<div class="deep"><div class="deeph"><h3>${st.name}</h3><span class="vd ${st.verdict}">${st.vtxt}</span><span class="lbl" style="margin-left:auto">Score ${st.score}/100</span>
+    <button class="tbtn" data-act="filter" data-c="${st.k}">Show in leaderboard</button><button class="tbtn" data-act="idea" data-c="${st.k}">Check an idea here</button></div>
+    <p class="story">${catStory(st)}</p>
+    <div class="lbl" style="margin:14px 0 6px">Who owns the players</div><div class="share">${seg}</div>
+    <div class="legend">${st.gs.slice(0,5).map((g,i)=>`<span><i style="background:${colors[i]}"></i>${esc(g.name.slice(0,24))} ${(g.players/st.P*100).toFixed(0)}%</span>`).join('')}<span><i style="background:var(--line2)"></i>Everyone else ${(100-sum(st.gs.slice(0,5).map(g=>g.players))/st.P*100).toFixed(0)}%</span></div>
+    <div class="cols3">
+      <div><div class="lbl">New games breaking in (≤4 months)</div>${st.young.slice(0,8).map(g=>gRow(g,`${f(g.players)} · ${Math.round(g.ageDays)}d old`)).join('')||'<div class="empty">None in the charts</div>'}</div>
+      <div><div class="lbl">Rising right now</div>${risers.map(g=>gRow(g,`${f(g.players)}${g.trend7!=null?' · '+(g.trend7>0?'+':'')+g.trend7.toFixed(0)+'% wk':''}`)).join('')||'<div class="empty">Nothing rising</div>'}</div>
+      <div><div class="lbl">Studios to study</div>${topStudios.map(([n,s])=>`<div class="dr"><span class="dn1">${esc(n||'unknown')}</span><span class="dv">${s.n} game${s.n>1?'s':''} · ${f(s.p)}${s.hits>1?' · '+s.hits+' hits':''}</span></div>`).join('')}</div>
+    </div>
+    <div class="lbl" style="margin:16px 0 6px">Playbook benchmarks</div>
+    <div class="bench">
+      <div><b>${f(st.typicalHit)}</b><span>players a typical new hit reaches</span></div>
+      <div><b>${st.breakout!=null?st.breakout.toFixed(0)+' days':'—'}</b><span>median time from launch to 5K players</span></div>
+      <div><b>${st.updEvery?'every '+st.updEvery.toFixed(0)+'d':'—'}</b><span>how often successful games update</span></div>
+      <div><b>${st.likes?st.likes.toFixed(0)+'%':'—'}</b><span>average likes (your bar to beat)</span></div>
+    </div></div>`;}
+document.getElementById('oppBox').onclick=e=>{const th=e.target.closest('th[data-os]'); if(th){OPP_SORT=th.dataset.os; oppView(); return;}
+  const b=e.target.closest('[data-act]'); if(b){ if(b.dataset.act==='filter'){S.cats=new Set([b.dataset.c]); switchView('table');} else {document.getElementById('ideaCat').value=b.dataset.c; switchView('idea'); ideaView();} return;}
+  const d=e.target.closest('.dr[data-id]'); if(d){select(byId(d.dataset.id)); return;}
+  const r=e.target.closest('tr[data-ok]'); if(r){OPP_SEL=OPP_SEL===r.dataset.ok?null:r.dataset.ok; oppView(); if(OPP_SEL) setTimeout(()=>document.querySelector('.deep')?.scrollIntoView({behavior:'smooth',block:'start'}),30);}};
+// ---------- idea checker ----------
+function ideaView(){const c1=document.getElementById('ideaCat').value, c2=document.getElementById('ideaCat2').value, kw=document.getElementById('ideaKw').value.toLowerCase().split(/[,\s]+/).filter(w=>w.length>=3);
+  const out=document.getElementById('ideaOut'); if(!c1&&!kw.length){out.innerHTML='<div class="empty" style="padding:20px 0">Pick a category and/or type a few words from your game idea, like <b>throw, animals</b> or <b>barber</b>.</div>';return;}
+  const kwHit=g=>kw.some(w=>g.name.toLowerCase().includes(w));
+  let comp=G.filter(g=>(c1&&g.cats.includes(c1)&&(!c2||g.cats.includes(c2)))||(kw.length&&kwHit(g)));
+  comp.forEach(g=>{g._sim=(kw.length&&kwHit(g)?2:0)+(c1&&g.cats.includes(c1)?1:0)+(c2&&g.cats.includes(c2)?1:0);});
+  comp.sort((a,b)=>b._sim-a._sim||b.players-a.players);
+  const P=sum(comp.map(g=>g.players)), kwGames=kw.length?comp.filter(kwHit):[], kwBig=kwGames.filter(g=>g.players>=5000), kwYoungRising=kwGames.filter(g=>(g.ageDays??999)<=60&&(g.stage==='rising'||g.stage==='new'));
+  const young=comp.filter(g=>g.ageDays!=null&&g.ageDays<=120), hits=young.filter(g=>g.players>=3000), rising=comp.filter(g=>g.stage==='rising'||(g.stage==='new'&&g.players>=3000)), fading=comp.filter(g=>g.stage==='fading');
+  const st=c1?catStats(c1):null; const top=comp[0];
+  const pts=[];
+  if(st) pts.push(`<li><b>Category: ${st.name}</b>: <span class="vd ${st.verdict}">${st.vtxt}</span>. ${catStory(st)}</li>`);
+  if(kw.length){ if(!kwGames.length) pts.push(`<li><b>Your hook ("${esc(kw.join(', '))}")</b>: no charting game uses it. That's either an opening or a sign of no demand. Test it cheaply first.</li>`);
+    else if(kwBig.length>=4) pts.push(`<li><b>Your hook is crowded</b>: ${kwBig.length} games using it already have 5K+ players (${kwBig.slice(0,3).map(g=>esc(g.name)).join(', ')}…). You'd need a clear twist.</li>`);
+    else if(kwYoungRising.length) pts.push(`<li><b>Your hook is hot right now</b>: ${kwYoungRising.length} game${kwYoungRising.length>1?'s':''} under 2 months old using it ${kwYoungRising.length>1?'are':'is'} rising (${kwYoungRising.slice(0,3).map(g=>esc(g.name)).join(', ')}). There's demand, but copycats will follow fast, so speed matters.</li>`);
+    else pts.push(`<li><b>Your hook</b> appears in ${kwGames.length} charting game${kwGames.length>1?'s':''}, none dominant (biggest: ${esc(kwGames[0].name)}, ${f(kwGames[0].players)}).</li>`);}
+  if(top&&P&&top.players/P>=0.4) pts.push(`<li><b>One giant in your space</b>: ${esc(top.name)} has ${(top.players/P*100).toFixed(0)}% of all players among your competitors. Don't go head-on; differentiate.</li>`);
+  if(fading.length>rising.length*2&&comp.length>=6) pts.push(`<li><b>Timing risk</b>: ${fading.length} competitors are fading vs ${rising.length} rising. This trend may be ending.</li>`);
+  else if(rising.length>=3) pts.push(`<li><b>Good timing</b>: ${rising.length} competitors are rising, so players want this right now.</li>`);
+  const upd=med(comp.filter(g=>g.stage==='rising'||g.players>=10000).map(g=>g.updateEveryDays)), brk=med(comp.map(g=>g.breakoutDays)), lk=med(comp.filter(g=>g.players>=3000).map(g=>g.like));
+  out.innerHTML=`<ul class="ideapts">${pts.join('')}</ul>
+   <div class="bench" style="margin-top:12px">
+    <div><b>${comp.length}</b><span>competitors found · ${f(P)} players</span></div>
+    <div><b>${hits.length?f(med(hits.map(g=>g.players))):'—'}</b><span>realistic target: a typical new hit (${hits.length} found)</span></div>
+    <div><b>${upd?'every '+upd.toFixed(0)+'d':'—'}</b><span>update pace of successful competitors</span></div>
+    <div><b>${lk?lk.toFixed(0)+'%+':'—'}</b><span>likes you'll need to match</span></div>
+    <div><b>${brk!=null?brk.toFixed(0)+' days':'—'}</b><span>typical launch → 5K players</span></div></div>
+   <div class="lbl" style="margin:16px 0 6px">Closest competitors</div>
+   <table class="opp"><thead><tr><th class="l">Game</th><th class="l">Stage</th><th>Playing</th><th>Age</th><th>Week</th><th>Likes</th><th>Updates</th></tr></thead><tbody>
+   ${comp.slice(0,25).map(g=>`<tr class="g" data-id="${g.id}"><td class="l"><span class="gname">${esc(g.name)}${kw.length&&kwHit(g)?' <span class="updf">● HOOK MATCH</span>':''}</span><span class="gcre">${esc(g.creator)}</span></td><td class="l">${stageChip(g.stage)}</td><td>${f(g.players)}</td><td>${g.ageDays!=null?(g.ageDays<60?Math.round(g.ageDays)+'d':(g.ageDays/30).toFixed(0)+'mo'):'—'}</td><td>${fc(g.trend7)}</td><td>${g.like!=null?g.like.toFixed(0)+'%':'—'}</td><td class="flat">${g.updateEveryDays?'every '+g.updateEveryDays.toFixed(0)+'d':g.updates14d?g.updates14d+' in 14d':'—'}</td></tr>`).join('')}</tbody></table>
+   <div class="note" style="border:none;padding:10px 0">Based on games currently on Roblox's charts, so games that flopped never show up here. Treat "typical new hit" as what success looks like, not what's guaranteed.</div>`;}
+document.getElementById('ideaOut').onclick=e=>{const tr=e.target.closest('tr[data-id]'); if(tr) select(byId(tr.dataset.id));};
+['ideaCat','ideaCat2'].forEach(id=>document.getElementById(id).onchange=ideaView); document.getElementById('ideaKw').oninput=ideaView;
+function switchView(v){S.view=v; document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.v===v)); document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v)); render();}
+// ---------- dossier extras ----------
+function lifeSection(g){ if(MODE!=='live'||!g.stage) return '';
+  const sameStudio=G.filter(x=>x.creatorId&&x.creatorId===g.creatorId||(!x.creatorId&&x.creator===g.creator));
+  const comp=G.filter(x=>x!==g&&x.cats[0]===g.cats[0]).map(x=>({x,d:Math.abs(Math.log10((x.players||1)/(g.players||1)))+Math.abs(((x.ageDays??999)-(g.ageDays??999)))/365})).sort((a,b)=>a.d-b.d).slice(0,5).map(o=>o.x);
+  return `<div class="sect"><span class="lbl">Lifecycle</span><div class="kv">
+    <span>Stage</span><span>${stageChip(g.stage)}</span>
+    <span>Age</span><span>${g.ageDays!=null?(g.ageDays<60?Math.round(g.ageDays)+' days':(g.ageDays/30).toFixed(0)+' months'):'—'}</span>
+    <span>Week over week</span><span>${fc(g.trend7)}</span>
+    <span>Below its peak</span><span>${g.offPeak!=null?Math.max(0,g.offPeak).toFixed(0)+'%':'—'}${g.daysSincePeak?' · peak '+g.daysSincePeak+'d ago':''}</span>
+    <span>Launch → 5K players</span><span>${g.breakoutDays!=null?g.breakoutDays.toFixed(0)+' days':'—'}</span></div></div>
+   <div class="sect"><span class="lbl">Updates</span><div class="kv">
+    <span>Updates (last 14 days)</span><span>${g.updates14d??0}${g.updateEveryDays?' · every '+g.updateEveryDays.toFixed(0)+'d':''}</span>
+    <span>Typical update impact</span><span>${fc(g.updateImpact)}</span>
+    <span>Last measured update</span><span>${fc(g.lastUpdateImpact)}${g.lastUpdateTs?' · '+ago(g.lastUpdateTs):''}</span></div>
+    <div class="lbl" style="text-transform:none;letter-spacing:0;margin-top:4px">Impact = average players in the 24h after vs the 24h before.</div></div>
+   <div class="sect"><span class="lbl">Studio record · ${esc(g.creator||'unknown')}</span><div class="kv">
+    <span>Games on the charts</span><span>${sameStudio.length}</span><span>Games with 5K+ players</span><span>${sameStudio.filter(x=>x.players>=5000).length}</span><span>Total players</span><span>${f(sum(sameStudio.map(x=>x.players)))}</span></div></div>
+   ${comp.length?`<div class="sect"><span class="lbl">Closest competitors</span><div class="peers">${comp.map(p=>`<div data-id="${p.id}"><span>${esc(p.name)} ${stageChip(p.stage)}</span><span>${f(p.players)}</span></div>`).join('')}</div></div>`:''}`;}
+
 // ---------- wiring ----------
 function select(g){if(!g)return; S.sel=g; if(narrow()) document.body.classList.add('showR'); render();}
 function activebar(){const el=document.getElementById('activebar'); const parts=[...S.cats].map(k=>`<span class="tag" data-c="${k}">${cn(k)} ✕</span>`);
@@ -645,8 +817,8 @@ function render(){if(!G.length)return; let rows=filtered(); const k=S.sort;
   rows.sort((a,b)=>{let x=a[k],y=b[k]; if(k==='updated'){x=x?Date.parse(x):null;y=y?Date.parse(y):null;} if(x==null)return 1; if(y==null)return -1; return (typeof x==='string'?(k==='cat'?cn(x).localeCompare(cn(y)):x.localeCompare(y)):x-y)*S.dir;});
   syncSeg(); catList(); activebar(); freshLabel();
   document.getElementById('groupBtn').classList.toggle('on',S.group); document.getElementById('proBtn').classList.toggle('on',S.pro);
-  document.body.classList.toggle('prom',S.pro); document.querySelector('.opts').style.visibility=S.view==='table'?'visible':'hidden';
-  if(S.view==='table') table(rows); if(S.view==='cats') cards(); if(S.view==='map') map(rows); if(S.view==='fresh') fresh(rows);
+  document.body.classList.toggle('prom',S.pro); document.querySelector('.opts').style.visibility=S.view==='table'?'visible':'hidden'; document.getElementById('activebar').style.display=(S.view==='opp'||S.view==='idea')?'none':'';
+  if(S.view==='opp') oppView(); if(S.view==='table') table(rows); if(S.view==='cats') cards(); if(S.view==='map') map(rows); if(S.view==='fresh') fresh(rows);
   dossier();}
 document.getElementById('tabs').onclick=e=>{const t=e.target.closest('.tab'); if(!t)return; S.view=t.dataset.v;
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t)); document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+S.view)); render();};

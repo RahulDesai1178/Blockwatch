@@ -334,6 +334,80 @@ def pct(now, then):
     return round((now - then) / then * 100, 1)
 
 
+# ---------------------------------------------------------------- lifecycle & updates
+def iso_ts(x):
+    """Roblox timestamps look like 2026-11-30T21:14:05.123Z -> unix seconds (UTC)."""
+    try:
+        return int(dt.datetime.strptime(str(x)[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=dt.timezone.utc).timestamp())
+    except Exception:
+        return None
+
+
+def load_updates():
+    ups = jload(os.path.join(DATA, "updates.json"), None)
+    if ups is None:   # first run: backfill from each game's last-publish time, plus detected UPDATE events
+        ups = []
+        for g in jload(os.path.join(DATA, "latest.json"), {}).get("games", []):
+            t = iso_ts(g.get("updated"))
+            if t and t >= TS - RAW_KEEP_DAYS * 86400:
+                ups.append({"id": g["id"], "name": g.get("name", ""), "ts": t})
+        ups += [{"id": e["id"], "name": e.get("name", ""), "ts": e["ts"]}
+                for e in jload(os.path.join(DATA, "events.json"), []) if e.get("kind") == "UPDATE"]
+    return ups
+
+
+def avg_between(s, a, b):
+    v = [x for t, x in s if a <= t < b]
+    return (sum(v) / len(v)) if len(v) >= 40 else None
+
+
+def lifecycle(g, s, r, playing):
+    """Smoothed trends (24h averages remove the day/night cycle) and a lifecycle stage."""
+    created = iso_ts(g.get("created"))
+    age = round((TS - created) / 86400, 1) if created else None
+    a24 = avg_between(s, TS - 86400, TS + 1)
+    p24 = avg_between(s, TS - 2 * 86400, TS - 86400)
+    w24 = avg_between(s, TS - 8 * 86400, TS - 7 * 86400)
+    days = {}
+    for t, v in s:
+        d = days.setdefault(t // 86400, [0, 0]); d[0] += v; d[1] += 1
+    davg = {d: tot / n for d, (tot, n) in days.items() if n >= 40}
+    peak_day = max(davg, key=davg.get) if davg else None
+    off_peak = (1 - a24 / davg[peak_day]) if (a24 and peak_day is not None and davg[peak_day]) else None
+    t7 = (a24 / w24 - 1) if (a24 and w24) else None
+    t1 = (a24 / p24 - 1) if (a24 and p24) else None
+    # stage is judged mainly on the week-over-week change of 24h averages (day/night and weekday effects cancel out)
+    if age is not None and age <= 14:
+        stage = "new"
+    elif t7 is not None:
+        stage = "rising" if t7 >= 0.25 else "fading" if t7 <= -0.25 else "cooling" if t7 <= -0.10 else "steady"
+    elif t1 is not None and t1 >= 0.15:
+        stage = "rising"
+    elif off_peak is not None and off_peak >= 0.5:
+        stage = "fading"
+    else:
+        stage = "steady"
+    # breakout age = days from creation until we first saw it reach 5,000 players (only known if we saw it below 5K first)
+    if "hit5kTs" not in r:
+        below = False
+        for t, v in s:
+            if v < 5000:
+                below = True
+            elif below:
+                r["hit5kTs"] = t
+                break
+    hit = r.get("hit5kTs")
+    breakout = round((hit - created) / 86400, 1) if (hit and created and 0 < hit - created <= 180 * 86400) else None
+    return {
+        "ageDays": age, "stage": stage,
+        "avg24": round(a24) if a24 else None, "avg24prev": round(p24) if p24 else None, "avg24wk": round(w24) if w24 else None,
+        "trend7": round(t7 * 100, 1) if t7 is not None else None,
+        "offPeak": round(off_peak * 100, 1) if off_peak is not None else None,
+        "daysSincePeak": round((TS // 86400) - peak_day) if peak_day is not None else None,
+        "breakoutDays": breakout,
+    }
+
+
 # ---------------------------------------------------------------- main
 def main():
     registry = jload(os.path.join(DATA, "registry.json"), {})        # uid -> info that persists
@@ -358,7 +432,9 @@ def main():
 
     append_history([(uid, g.get("playing") or 0) for uid, g in details.items()])
     prune_and_rollup()
-    hist = load_history(8)
+    hist = load_history(RAW_KEEP_DAYS)
+    updates = load_updates()
+    upd_by_game = {}
     peaks = daily_peaks(60)
 
     games, series = [], {"start": None, "step": 3600, "games": {}}
@@ -406,9 +482,13 @@ def main():
         updated = g.get("updated")
         pg = prev_games.get(uid)
         tags = tag(name, g)
+        # a new publish since last run -> record an Update object
+        if pg and pg.get("updated") and updated and updated != pg.get("updated"):
+            updates.append({"id": uid, "name": clean(name), "ts": iso_ts(updated) or TS})
+        life = lifecycle(g, s, r, playing)
         games.append({
             "id": uid, "placeId": g.get("rootPlaceId"), "name": clean(name), "raw": name,
-            "creator": (g.get("creator") or {}).get("name") or "", "creatorType": (g.get("creator") or {}).get("type"),
+            "creator": (g.get("creator") or {}).get("name") or "", "creatorId": (g.get("creator") or {}).get("id"), "creatorType": (g.get("creator") or {}).get("type"),
             "verified": bool((g.get("creator") or {}).get("hasVerifiedBadge")),
             "playing": playing, "visits": g.get("visits") or 0, "favs": g.get("favoritedCount") or 0,
             "up": up, "down": down, "like": round(up / (up + down) * 100, 1) if up + down else None,
@@ -424,7 +504,7 @@ def main():
             "peak7d": max(last7) if last7 else playing,
             "peakHourUTC": peak_hour, "lowHourUTC": low_hour,
             "allTimePeak": r.get("peak"), "allTimePeakTs": r.get("peakTs"), "firstSeen": r.get("firstSeen"),
-            "samples": len(s),
+            "samples": len(s), **life,
             "daily": [[d, m] for d, m in sorted(peaks.get(uid, {}).items())][-60:],
             "_prevUpdated": pg.get("updated") if pg else None, "_prevPlaying": pg.get("playing") if pg else None,
             "_prevRank": pg.get("rank") if pg else None,
@@ -433,6 +513,43 @@ def main():
     games.sort(key=lambda x: -x["playing"])
     for i, g in enumerate(games):
         g["rank"] = i + 1
+
+    # ---------------- update impact (players in the 24h after vs the 24h before)
+    seen = set()
+    clean_updates = []
+    for u in sorted(updates, key=lambda u: u["ts"]):
+        key = (u["id"], u["ts"] // 3600)          # one update per game per hour
+        if key in seen or u["ts"] < TS - 90 * 86400:
+            continue
+        seen.add(key)
+        if u.get("impact") is None:
+            sv = hist.get(u["id"], [])
+            if u.get("before") is None:
+                b = [v for t, v in sv if u["ts"] - 86400 <= t < u["ts"]]
+                if len(b) >= 60:
+                    u["before"] = round(sum(b) / len(b))
+            if u.get("before") and TS >= u["ts"] + 86400:
+                a = [v for t, v in sv if u["ts"] <= t < u["ts"] + 86400]
+                if len(a) >= 60:
+                    u["after"] = round(sum(a) / len(a))
+                    u["impact"] = round((u["after"] / u["before"] - 1) * 100, 1)
+                elif TS > u["ts"] + 3 * 86400:
+                    u["impact"] = None; u["noData"] = True
+        clean_updates.append(u)
+        upd_by_game.setdefault(u["id"], []).append(u)
+    updates = clean_updates
+    track_days = max(1.0, (TS - min((r.get("firstSeen", TS) for r in registry.values()), default=TS)) / 86400)
+    for g in games:
+        us = upd_by_game.get(g["id"], [])
+        recent14 = [u for u in us if u["ts"] >= TS - 14 * 86400]
+        window = min(14.0, track_days)
+        imps = sorted(u["impact"] for u in us if u.get("impact") is not None)
+        g["updates14d"] = len(recent14)
+        g["updateEveryDays"] = round(window / len(recent14), 1) if len(recent14) >= 2 else None
+        g["updateImpact"] = imps[len(imps) // 2] if imps else None          # median
+        last = next((u for u in reversed(us) if u.get("impact") is not None), None)
+        g["lastUpdateImpact"] = last["impact"] if last else None
+        g["lastUpdateTs"] = us[-1]["ts"] if us else None
 
     # ---------------- events
     events = jload(os.path.join(DATA, "events.json"), [])
@@ -482,6 +599,7 @@ def main():
         "games": games})
     jsave(os.path.join(DATA, "series.json"), series)
     jsave(os.path.join(DATA, "events.json"), events)
+    jsave(os.path.join(DATA, "updates.json"), updates)
     jsave(os.path.join(DATA, "platform.json"), plat)
     jsave(os.path.join(DATA, "registry.json"), registry)
     log(f"saved {len(games)} games, total {total:,} players, {len(new_ev)} new events")
