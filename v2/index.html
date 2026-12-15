@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLOCKWATCH — Roblox Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b14;--bg2:#0a1020;--glass:rgba(148,170,220,.045);--glass2:rgba(148,170,220,.075);--glass3:rgba(148,170,220,.11);
+  --line:rgba(148,170,220,.08);--line2:rgba(148,170,220,.14);--line3:rgba(148,170,220,.22);
+  --text:#c3cde0;--dim:#7d8aa5;--faint:#4b5772;--hi:#eef2fa;
+  --blue:#6d8cff;--blue2:#8fa6ff;--cyan:#5cc8e6;--green:#4ade80;--red:#f87171;--amber:#fbbf24;--violet:#a78bfa;
+  --r:14px;--r2:10px;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);font-size:13.5px;color:var(--text);background:var(--bg);overflow:hidden;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1,"cv11" 1}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 420px at 55% -120px,rgba(90,120,255,.30),transparent 70%),radial-gradient(700px 500px at -10% 20%,rgba(70,100,220,.12),transparent 70%),linear-gradient(180deg,#0a1124 0%,var(--bg) 60%)}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:inherit}
+.lbl{font-size:10.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+.up{color:var(--green)}.dn{color:var(--red)}.flat{color:var(--faint)}
+.scroll{overflow:auto;min-height:0;flex:1}
+.scroll::-webkit-scrollbar{width:8px;height:8px}.scroll::-webkit-scrollbar-thumb{background:rgba(148,170,220,.12);border-radius:8px}
+/* ---------- frame ---------- */
+.shell{position:relative;z-index:1;display:grid;grid-template-columns:64px 1fr;height:100vh}
+.rail{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 0;border-right:1px solid var(--line);background:rgba(8,12,24,.55);backdrop-filter:blur(12px)}
+.logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;margin-bottom:14px;background:linear-gradient(135deg,#6d8cff,#3b5bdb);box-shadow:0 6px 20px rgba(80,110,255,.35)}
+.logo i{width:12px;height:12px;border:2px solid #fff;transform:rotate(45deg);border-radius:2px}
+#tabs{display:flex;flex-direction:column;gap:4px}
+.tab{position:relative;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--dim);transition:.15s}
+.tab:hover{color:var(--hi);background:var(--glass2)}
+.tab.on{color:var(--hi);background:var(--glass3)}
+.tab.on::before{content:"";position:absolute;left:-12px;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--blue)}
+.tab svg,.railb svg{width:18px;height:18px}
+.tab[data-tip]:hover::after,.railb[data-tip]:hover::after{content:attr(data-tip);position:absolute;left:50px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#121a2e;border:1px solid var(--line2);padding:5px 9px;border-radius:7px;font-size:12px;color:var(--hi);z-index:50}
+.railb{position:relative;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--dim)}
+.railb:hover{color:var(--hi);background:var(--glass2)}
+.rail .sp{flex:1}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-width:0;min-height:0}
+.center{display:flex;flex-direction:column;min-width:0;min-height:0;padding:18px 20px 16px 24px;gap:14px;overflow:auto}
+.center>*{flex-shrink:0}
+.center::-webkit-scrollbar{width:8px}.center::-webkit-scrollbar-thumb{background:rgba(148,170,220,.12);border-radius:8px}
+.panel{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(10px)}
+/* ---------- header ---------- */
+.head{display:flex;align-items:center;gap:12px}
+.head h1{font-size:19px;font-weight:600;color:var(--hi);letter-spacing:-.01em}
+.head .sub{font-size:12.5px;color:var(--dim)}
+.head .sp{flex:1}
+.live{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);padding:6px 11px;border:1px solid var(--line);border-radius:20px;background:var(--glass)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(74,222,128,.5);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.45)}50%{box-shadow:0 0 0 5px rgba(74,222,128,0)}}
+.live.stale{color:var(--red)}.live.stale .dot{background:var(--red);animation:none}
+.tbtn{font-size:12.5px;padding:7px 12px;border:1px solid var(--line2);border-radius:9px;color:var(--text);background:var(--glass);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.tbtn:hover{border-color:var(--line3);color:var(--hi)}
+.tbtn.on{background:rgba(109,140,255,.16);border-color:rgba(109,140,255,.45);color:var(--hi)}
+.tbtn svg{width:14px;height:14px}
+.banner{display:none;font-size:12.5px;padding:9px 14px;border-radius:var(--r2);border:1px solid rgba(109,140,255,.25);background:rgba(109,140,255,.08);color:var(--text)}
+.banner.on{display:block}.banner.warn{border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.07)}.banner b{color:var(--hi)}
+/* ---------- category strip ---------- */
+.strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity}
+.strip::-webkit-scrollbar{height:6px}.strip::-webkit-scrollbar-thumb{background:rgba(148,170,220,.12);border-radius:6px}
+.sc{flex:0 0 172px;scroll-snap-align:start;text-align:left;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--glass);transition:.15s}
+.sc:hover{border-color:var(--line2);background:var(--glass2)}
+.sc.on{border-color:rgba(109,140,255,.55);background:rgba(109,140,255,.12);box-shadow:0 0 0 1px rgba(109,140,255,.15),0 8px 24px rgba(60,90,220,.18)}
+.sc .n{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc .v{font-size:15px;font-weight:600;color:var(--hi);margin-top:5px}
+.sc .v span{font-size:12px;font-weight:500;margin-left:6px}
+.sc .vd{margin-top:7px;display:inline-block}
+/* ---------- kpis ---------- */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr)}
+.kpi{padding:15px 18px;border-right:1px solid var(--line);min-width:0}
+.kpi:last-child{border-right:none}
+.kpi .v{font-size:22px;font-weight:600;color:var(--hi);margin-top:7px;letter-spacing:-.02em}
+.kpi .s{font-size:12px;color:var(--dim);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ---------- content panel ---------- */
+.content{display:flex;flex-direction:column;min-height:520px}
+.content .bar0{display:flex;align-items:center;gap:8px;padding:14px 16px 10px}
+.content .bar0 h2{font-size:15px;font-weight:600;color:var(--hi)}
+.content .bar0 .cnt{font-size:11.5px;color:var(--dim);padding:2px 8px;border-radius:20px;background:var(--glass2)}
+.content .bar0 .sp{flex:1}
+.opts{display:flex;gap:6px}
+.activebar{display:none;padding:0 16px 10px;font-size:12.5px;color:var(--dim);gap:6px;align-items:center;flex-wrap:wrap}
+.activebar.on{display:flex}
+.activebar .tag{color:var(--hi);background:rgba(109,140,255,.14);border:1px solid rgba(109,140,255,.35);padding:3px 9px;border-radius:20px;font-size:12px;cursor:pointer}
+.clear{font-size:12px;color:var(--blue2)}
+.view{display:none;flex:1;min-height:0}
+.view.on{display:flex;flex-direction:column}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{position:sticky;top:0;z-index:2;background:#0c1222;color:var(--faint);font-weight:500;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;text-align:right;padding:9px 12px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap}
+thead th:hover{color:var(--text)}
+thead th.sorted{color:var(--blue2)}
+th.l,td.l{text-align:left}
+tbody td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr.g{cursor:pointer;transition:background .12s}
+tbody tr.g:hover td{background:rgba(148,170,220,.04)}
+tbody tr.sel td{background:rgba(109,140,255,.09)}
+tbody tr.sel td:first-child{box-shadow:inset 2px 0 0 var(--blue)}
+tr.grp td{text-align:left;padding:16px 12px 8px;border-bottom:1px solid var(--line2);background:transparent}
+tr.grp .gt{font-size:14px;font-weight:600;color:var(--hi)}
+tr.grp .gs{font-size:12px;color:var(--dim);margin-left:10px}
+.gname{font-size:13.5px;color:var(--hi);font-weight:500;max-width:230px;overflow:hidden;text-overflow:ellipsis;display:block}
+.gcre{font-size:12px;color:var(--faint);display:block;max-width:230px;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.bar{display:inline-block;height:4px;border-radius:4px;background:var(--blue);opacity:.7;vertical-align:middle;margin-right:8px}
+.spark{vertical-align:middle;margin-right:10px}
+.ctag{display:inline-block;font-size:11.5px;padding:3px 9px;border-radius:20px;background:var(--glass2);border:1px solid var(--line);color:var(--text);margin-right:4px;cursor:pointer}
+.ctag:hover{border-color:rgba(109,140,255,.5);color:var(--hi)}
+.ctag.sec{color:var(--dim);padding:3px 7px}
+.updf{font-size:10px;font-weight:500;color:var(--cyan);margin-left:8px;letter-spacing:.04em}
+.mom{font-size:11px;padding:3px 8px;border-radius:20px;background:var(--glass2);color:var(--dim)}
+.mom.rising{color:var(--amber)}.mom.declining{color:var(--red)}
+.pro{display:none}body.prom .pro{display:table-cell}
+.pill{display:inline-block;min-width:38px;text-align:center;font-size:12px;font-weight:600;padding:3px 8px;border-radius:8px}
+.pill.g{color:#86efac;background:rgba(74,222,128,.12)}.pill.y{color:#fcd34d;background:rgba(251,191,36,.12)}.pill.r{color:#fca5a5;background:rgba(248,113,113,.12)}.pill.n{color:var(--dim);background:var(--glass2)}
+/* stage + verdict chips */
+.stg{display:inline-block;font-size:11px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.stg::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:1px;background:currentColor}
+.stg.new{color:#c4b5fd;background:rgba(167,139,250,.12)}.stg.rising{color:#fcd34d;background:rgba(251,191,36,.12)}
+.stg.steady{color:var(--dim);background:var(--glass2)}.stg.cooling{color:#fdba74;background:rgba(251,146,60,.1)}.stg.fading{color:#fca5a5;background:rgba(248,113,113,.12)}
+.vd{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.vd.open{color:#86efac;background:rgba(74,222,128,.12)}.vd.comp{color:#93c5fd;background:rgba(96,165,250,.12)}
+.vd.dom,.vd.shrink{color:#fca5a5;background:rgba(248,113,113,.12)}.vd.hard,.vd.thin{color:var(--dim);background:var(--glass2)}
+/* cards (categories view) */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;padding:4px 16px 16px}
+.card{border:1px solid var(--line);background:var(--glass);border-radius:12px;padding:15px;cursor:pointer;transition:.15s}
+.card:hover{border-color:var(--line2);background:var(--glass2)}
+.card.on{border-color:rgba(109,140,255,.55);background:rgba(109,140,255,.1)}
+.card h3{font-size:15px;font-weight:600;color:var(--hi)}
+.card .d{font-size:12.5px;color:var(--dim);margin-top:4px;line-height:1.45;min-height:36px}
+.card .st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 10px;padding:11px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.card .st b{display:block;font-size:16px;font-weight:600;color:var(--hi)}.card .st span{font-size:11px;color:var(--dim)}
+.card .tl div{display:flex;justify-content:space-between;font-size:12.5px;padding:3px 0}.card .tl div span:last-child{color:var(--dim)}
+.card .ris{font-size:11.5px;color:var(--amber);margin-top:8px}
+/* charts */
+.chartwrap{flex:1;min-height:0;padding:6px 14px 10px;display:flex;flex-direction:column}
+.chartwrap svg{flex:1;width:100%;min-height:440px}
+.note{font-size:12.5px;color:var(--dim);padding:12px 16px;border-top:1px solid var(--line);line-height:1.55}
+.note b{color:var(--text);font-weight:600}
+svg text{font-family:var(--sans);fill:var(--faint);font-size:11px}
+.tip{position:fixed;pointer-events:none;background:rgba(14,20,38,.96);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:12px;z-index:60;display:none;max-width:280px;line-height:1.55;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.tip b{color:var(--hi);font-size:13px}
+/* opportunity + idea */
+.pad{padding:2px 16px 18px}
+.oppnote{font-size:13px;color:var(--dim);margin-bottom:12px;line-height:1.55}.oppnote b{color:var(--text)}
+table.opp td{padding:11px 9px} table.opp th{padding:9px;white-space:normal;line-height:1.3;vertical-align:bottom} table.opp .gname{max-width:180px}
+.deep{margin-top:16px;border:1px solid var(--line2);background:rgba(109,140,255,.05);border-radius:12px;padding:18px}
+.deeph{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.deeph h3{font-size:17px;color:var(--hi);font-weight:600}
+.story{font-size:13.5px;line-height:1.7;margin-top:10px}.story b{color:var(--hi);font-weight:600}
+.share{display:flex;height:10px;border-radius:10px;overflow:hidden;background:var(--glass2)}.share i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12px;color:var(--dim)}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:18px}
+.cols3>div>.lbl{display:block;margin-bottom:6px}
+.dr{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer}.dr:hover .dn1{color:var(--blue2)}
+.dn1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;color:var(--hi)}.dv{margin-left:auto;font-size:12px;color:var(--dim);white-space:nowrap}
+.empty{font-size:13px;color:var(--dim);padding:6px 0}.empty b{color:var(--text)}
+.bench{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bench div{background:var(--glass);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.bench b{display:block;font-size:18px;font-weight:600;color:var(--hi)}.bench span{font-size:12px;color:var(--dim);line-height:1.4;display:block;margin-top:3px}
+.ideaform{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}.ideaform label{flex:1;min-width:180px;display:flex;flex-direction:column;gap:6px}
+.ideapts{list-style:none;display:flex;flex-direction:column;gap:8px}.ideapts li{font-size:13.5px;line-height:1.65;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--glass)}.ideapts b{color:var(--hi);font-weight:600}
+input.q,select.q{width:100%;background:rgba(8,12,24,.6);border:1px solid var(--line2);color:var(--hi);font-size:13px;padding:9px 12px;border-radius:9px;outline:none;font-family:var(--sans)}
+input.q:focus,select.q:focus{border-color:rgba(109,140,255,.6)}
+select.q{cursor:pointer;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+select.q option{background:#0e1426}
+/* ---------- right panel ---------- */
+.right{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--line);background:rgba(8,12,24,.5);backdrop-filter:blur(14px)}
+.rtabs{display:flex;gap:18px;padding:16px 20px 0;border-bottom:1px solid var(--line)}
+.rtab{font-size:13px;color:var(--dim);padding-bottom:11px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.rtab:hover{color:var(--text)}.rtab.on{color:var(--hi);border-bottom-color:var(--blue)}
+.rtabs .sp{flex:1}
+.rpane{display:none;flex:1;min-height:0}.rpane.on{display:flex;flex-direction:column}
+.close{display:none;font-size:12px;color:var(--dim);padding-bottom:11px}
+.dossier{padding:18px 20px 24px}
+.dossier h2{font-size:20px;font-weight:600;color:var(--hi);line-height:1.25;margin:10px 0 3px;letter-spacing:-.01em}
+.dossier .by{font-size:12.5px;color:var(--dim)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.cell{padding:12px 14px;background:#0b1121}
+.cell .v{font-size:18px;font-weight:600;color:var(--hi);margin-top:5px}
+.cell .s{font-size:11.5px;color:var(--dim);margin-top:2px}
+.sect{margin-top:22px}
+.sect>.lbl{display:block;margin-bottom:10px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:13px}
+.kv span:nth-child(odd){color:var(--dim)}.kv span:nth-child(even){text-align:right;color:var(--hi)}
+.meter{display:grid;grid-template-columns:84px 1fr 30px;align-items:center;gap:10px;margin:8px 0;font-size:12.5px}
+.meter .trk{height:6px;background:var(--glass2);border-radius:6px;position:relative;overflow:hidden}
+.meter .fil{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#4f6cf0,#8fa6ff)}
+.meter .n{text-align:right;color:var(--hi)}
+.peers div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.peers div span:last-child{color:var(--dim);white-space:nowrap}.peers div:hover span:first-child{color:var(--blue2)}
+.btn{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:13px;font-weight:500;padding:9px 14px;border-radius:9px;background:var(--blue);color:#fff;text-decoration:none}
+.btn:hover{background:#5a7bff}
+.chartbox{border:1px solid var(--line);border-radius:12px;padding:10px 8px 6px;background:rgba(8,12,24,.5)}
+.chartbox svg{width:100%;height:150px;display:block}
+.rng{display:flex;gap:4px;margin-bottom:8px}
+.rng button{font-size:11.5px;padding:4px 10px;border-radius:7px;color:var(--dim);background:var(--glass)}
+.rng button.on{background:rgba(109,140,255,.18);color:var(--hi)}
+.summary{font-size:13.5px;line-height:1.65;color:var(--text);padding:12px 14px;border-left:2px solid var(--blue);background:rgba(109,140,255,.06);border-radius:0 10px 10px 0}
+.summary b{color:var(--hi);font-weight:600}
+.fd{padding:12px 0;border-bottom:1px solid var(--line)}
+.fd:last-child{border-bottom:none}
+.fd .ft{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--hi)}
+.fd .ft .num{color:var(--dim);font-weight:500}
+.fd p{font-size:13px;line-height:1.6;margin-top:5px;color:var(--text)}
+.sv{font-size:10px;font-weight:600;letter-spacing:.06em;padding:2px 7px;border-radius:5px}
+.sv.risk{color:#fca5a5;background:rgba(248,113,113,.14)}.sv.watch{color:#fcd34d;background:rgba(251,191,36,.13)}
+.sv.good{color:#86efac;background:rgba(74,222,128,.13)}.sv.info{color:#93c5fd;background:rgba(96,165,250,.13)}
+/* feed */
+#feed{padding:6px 0}
+.ev{padding:12px 20px;border-bottom:1px solid var(--line);cursor:pointer}
+.ev:hover{background:rgba(148,170,220,.04)}
+.ev .t{font-size:13px;color:var(--hi);margin-top:6px;line-height:1.4}
+.ev .m{font-size:12px;color:var(--dim);margin-top:2px}
+.ev .ago{font-size:11px;color:var(--faint);margin-left:8px}
+.sev{font-size:10px;font-weight:600;letter-spacing:.06em;padding:2px 7px;border-radius:5px}
+.sev.hi{color:#fcd34d;background:rgba(251,191,36,.13)}.sev.up{color:#86efac;background:rgba(74,222,128,.13)}
+.sev.dn{color:#fca5a5;background:rgba(248,113,113,.14)}.sev.in{color:#93c5fd;background:rgba(96,165,250,.13)}
+/* filters drawer */
+.drawer{position:fixed;top:0;bottom:0;left:64px;width:300px;z-index:40;transform:translateX(-24px);opacity:0;visibility:hidden;transition:transform .22s ease,opacity .2s,visibility .2s;background:rgba(10,15,30,.96);border-right:1px solid var(--line2);backdrop-filter:blur(16px);display:flex;flex-direction:column;box-shadow:20px 0 50px rgba(0,0,0,.35)}
+body.showL .drawer{transform:none;opacity:1;visibility:visible}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 12px}
+.dhead h3{font-size:15px;color:var(--hi);font-weight:600}
+.side{padding:6px 18px 16px;border-bottom:1px solid var(--line)}
+.side .lbl{display:block;margin:12px 0 7px}
+.seg{display:flex;padding:3px;border-radius:9px;background:rgba(8,12,24,.6);border:1px solid var(--line)}
+.seg button{flex:1;font-size:12px;padding:6px 0;border-radius:7px;color:var(--dim)}
+.seg button.on{background:var(--glass3);color:var(--hi)}
+.catrow{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:8px 10px;margin:0 -10px;border-radius:8px;cursor:pointer}
+.catrow:hover{background:var(--glass2)}
+.catrow.on{background:rgba(109,140,255,.13)}
+.catrow .n{font-size:13px;color:var(--hi)}.catrow .c{font-size:12px;color:var(--dim)}
+.catrow .b{grid-column:1/3;height:3px;border-radius:3px;background:var(--glass2);overflow:hidden}
+.catrow .b i{display:block;height:100%;background:rgba(109,140,255,.6)}
+.scrim{display:none}
+body.showL .scrim,body.showR .scrim{display:block;position:fixed;inset:0;background:rgba(2,4,10,.45);z-index:35}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(2,4,10,.65);backdrop-filter:blur(4px);z-index:80;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.mbox{background:#0d1426;border:1px solid var(--line2);border-radius:16px;max-width:640px;width:100%;max-height:85vh;overflow:auto;padding:26px 28px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.mbox h2{font-size:19px;color:var(--hi);margin-bottom:6px;font-weight:600}
+.mbox p,.mbox li{font-size:13.5px;line-height:1.65}
+.mbox ul{margin:12px 0 0 18px}.mbox li{margin-bottom:7px}.mbox b{color:var(--hi);font-weight:600}
+.mbox .src{margin-top:14px;font-size:12.5px;color:var(--dim)}
+.loading{padding:40px;text-align:center;color:var(--dim)}
+.mob{display:none}
+/* ---------- responsive ---------- */
+@media (max-width:1200px){.main{grid-template-columns:minmax(0,1fr) 340px}.kpis{grid-template-columns:repeat(3,1fr)}.kpi:nth-child(n+4){display:none}}
+@media (max-width:980px){
+  body{overflow:auto}.shell{grid-template-columns:1fr;height:auto;min-height:100vh;padding-bottom:64px}
+  .rail{position:fixed;bottom:0;left:0;right:0;top:auto;flex-direction:row;justify-content:space-around;padding:8px;z-index:30;border-right:none;border-top:1px solid var(--line2);background:rgba(8,12,24,.92)}
+  .rail .logo,.rail .sp{display:none}#tabs{flex-direction:row}.tab.on::before{display:none}
+  .tab[data-tip]:hover::after,.railb[data-tip]:hover::after{display:none}
+  .main{grid-template-columns:1fr}.center{padding:14px;overflow:visible}
+  .right{position:fixed;top:0;right:0;bottom:0;width:min(400px,94vw);z-index:45;transform:translateX(105%);transition:transform .22s;background:#0b1121}
+  body.showR .right{transform:none}.close{display:inline-block}
+  .drawer{left:0;width:min(320px,90vw)}
+  .kpis{grid-template-columns:repeat(2,1fr)}.kpi:nth-child(n+3){display:none}.kpi:nth-child(2){border-right:none}
+  .nm{display:none!important}.bar{display:none}.gname,.gcre{max-width:150px}.updf{display:none}
+  tbody td,thead th{padding:10px 7px}.cols3{grid-template-columns:1fr}
+  table.opp th:nth-child(n+6),table.opp td:nth-child(n+6){display:none}
+  .head .sub{display:none}.opts{display:none}
+  .spark{display:none}.head h1{font-size:17px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="rail">
+    <div class="logo" title="BLOCKWATCH"><i></i></div>
+    <div id="tabs">
+      <button class="tab on" data-v="table" data-tip="Leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
+      <button class="tab" data-v="opp" data-tip="Opportunities"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></button>
+      <button class="tab" data-v="idea" data-tip="Idea checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button>
+      <button class="tab" data-v="cats" data-tip="Categories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></button>
+      <button class="tab" data-v="map" data-tip="Market map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3v18h18"/><circle cx="9" cy="14" r="2"/><circle cx="15" cy="8" r="3"/><circle cx="18" cy="15" r="1.5"/></svg></button>
+    </div>
+    <div class="sp"></div>
+    <button class="railb" id="openL" data-tip="Filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button>
+    <button class="railb" id="helpBtn" data-tip="How to read this"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg></button>
+  </nav>
+
+  <div class="main">
+    <section class="center">
+      <div class="head">
+        <div><h1>BLOCKWATCH</h1><div class="sub">Roblox intelligence · what's growing, who's winning, where there's room</div></div>
+        <div class="sp"></div>
+        <span class="live"><span class="dot"></span><span id="fresh">loading…</span></span>
+      </div>
+      <div class="banner" id="banner"></div>
+      <div class="strip" id="strip"></div>
+      <section class="kpis panel" id="kpis"></section>
+
+      <section class="content panel">
+        <div class="bar0"><h2 id="vt">Leaderboard</h2><span class="cnt" id="vcnt"></span><div class="sp"></div>
+          <div class="opts"><button class="tbtn" id="groupBtn">Group by category</button><button class="tbtn" id="proBtn">More columns</button></div></div>
+        <div class="activebar" id="activebar"></div>
+        <div class="view on" id="v-table"><div class="scroll"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"><tr><td class="loading">Loading live data…</td></tr></tbody></table></div></div>
+        <div class="view" id="v-opp"><div id="oppBox" class="pad"></div></div>
+        <div class="view" id="v-idea"><div class="pad">
+          <div class="oppnote">Describe your game idea and BLOCKWATCH finds who you'd be up against, whether they're rising or fading, and what success looks like in that space.</div>
+          <div class="ideaform"><label><span class="lbl">Main category</span><select class="q" id="ideaCat"><option value="">Pick one</option></select></label>
+            <label><span class="lbl">Mixed with (optional)</span><select class="q" id="ideaCat2"><option value="">None</option></select></label>
+            <label style="flex:2"><span class="lbl">Hook words (optional)</span><input class="q" id="ideaKw" placeholder="e.g. throw, animals   or   barber" autocomplete="off"></label></div>
+          <div id="ideaOut"></div></div></div>
+        <div class="view" id="v-cats"><div class="cards" id="cards"></div>
+          <div class="note">Click a category to filter everything by it. Games can belong to more than one. Categories are BLOCKWATCH's own tags; Roblox's official genres are in Filters.</div></div>
+        <div class="view" id="v-map"><div class="chartwrap"><svg id="mapSvg"></svg></div>
+          <div class="note"><b>Across</b> = players now (log scale) · <b>Up</b> = like ratio · <b>Size</b> = favorites · <b>Color</b> = stage: amber rising, red fading, blue steady.</div></div>
+      </section>
+    </section>
+
+    <aside class="right">
+      <div class="rtabs"><button class="rtab on" data-p="doss">Analysis</button><button class="rtab" data-p="sig">Signals <span id="evcount" style="color:var(--faint)"></span></button><div class="sp"></div><span class="lbl" id="dossRank" style="padding-bottom:11px"></span><button class="close" id="closeR">Close ✕</button></div>
+      <div class="rpane on scroll" id="p-doss"><div id="dossier"></div></div>
+      <div class="rpane scroll" id="p-sig"><div id="feed"></div></div>
+    </aside>
+  </div>
+</div>
+
+<aside class="drawer">
+  <div class="dhead"><h3>Filters</h3><div><button class="clear" id="clearAll">Reset</button> &nbsp; <button class="clear" id="closeL" style="color:var(--dim)">Close ✕</button></div></div>
+  <div class="scroll">
+    <div class="side">
+      <input class="q" id="q" placeholder="Search a game or creator…" autocomplete="off">
+      <span class="lbl">Momentum</span>
+      <div class="seg" id="momSeg"><button data-v="" class="on">All</button><button data-v="rising">Rising</button><button data-v="stable">Stable</button><button data-v="declining">Falling</button></div>
+      <span class="lbl">Size</span>
+      <div class="seg" id="sizeSeg"><button data-v="" class="on">All</button><button data-v="new">New &lt;50M</button><button data-v="big">Giants 1B+</button></div>
+      <span class="lbl">Roblox genre</span>
+      <select class="q" id="genreSel"><option value="">All Roblox genres</option></select>
+    </div>
+    <div class="side" style="border-bottom:none">
+      <span class="lbl" style="display:flex;justify-content:space-between"><span>Categories</span><span>games · players</span></span>
+      <div id="catList"></div>
+    </div>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="tip" id="tip"></div>
+<div class="modal" id="help"><div class="mbox">
+  <h2>How to read BLOCKWATCH</h2>
+  <p>A live console for the games on Roblox's charts, refreshed about every 10 minutes. Use the icons on the left to switch views, click any game for its analysis, or click a category card to narrow everything down.</p>
+  <ul>
+    <li><b>Playing</b>: people in the game right now. The little line next to it is the last 24 hours.</li>
+    <li><b>1H / 24H / 7D</b>: change in players vs 1 hour, 1 day and 1 week ago.</li>
+    <li><b>Likes</b>: thumbs-up share of all votes. Green 95%+, amber 80–94%, red under 80%.</li>
+    <li><b>Stage</b>: New (≤14 days old), Rising (+25% week over week), Steady, Cooling (−10%), Fading (−25%), using 24h averages so day/night swings don't count.</li>
+    <li><b>Opportunities</b>: ranks categories for a <i>new</i> game. "Outside top 3" is the players not in the 3 biggest games, which is the realistic market. "New hits" are games under 4 months old with 3K+ players.</li>
+    <li><b>Idea checker</b>: pick a category and hook words to see your closest competitors, whether the hook is crowded or hot, and targets to aim for.</li>
+    <li><b>Analysis findings</b>: numbered takeaways for the selected game, tagged Risk, Watch, Good or Info.</li>
+    <li><b>Signals</b>: automatically detected surges, drops, updates, new chart entries, milestones and record highs.</li>
+  </ul>
+  <p class="src">Data: Roblox's public web APIs, collected by the BLOCKWATCH collector on GitHub. Not affiliated with Roblox.</p>
+  <button class="btn" id="helpClose">Got it</button>
+</div></div>
+<script>
+const DATA_BASE='https://raw.githubusercontent.com/RahulDesai1178/Blockwatch/data/';
+const CATS={"inc": ["Incremental / +1 Sim", "Number-go-up games: +1 every second, tapping, upgrading, rebirths."], "steal": ["Steal-a-Thing", "Build a base, collect items, steal from other players' bases."], "collect": ["Pets, Eggs & Collecting", "Hatch, catch or feed for animals, pets and eggs to complete a collection."], "rng": ["RNG & Gacha", "Roll, spin or open for rare drops."], "farm": ["Farming & Gardening", "Plant, grow and sell."], "tycoon": ["Tycoon", "Build up a business or base that earns over time."], "hang": ["Hangout & Social", "Low-pressure places to chill, chat and show off."], "rp": ["Roleplay & Life Sim", "Houses, jobs, families, towns."], "fashion": ["Avatar & Fashion", "Outfits, avatar editors, runway and dress-up."], "horror": ["Horror", "Scary games, chases, killer-vs-survivors."], "surv": ["Survival & Co-op", "Team up, gather supplies and last as long as you can."], "party": ["Party & Minigames", "Short rounds, social deduction, quick chaos."], "arpg": ["Action RPG", "Level up, quest, grind bosses."], "td": ["Tower Defense", "Place units, hold the waves."], "bg": ["Battlegrounds & Fighting", "Melee combat, abilities, duels."], "fps": ["Shooter & PVP", "Guns, arenas, competitive PVP."], "phys": ["Physics & Ragdoll", "Ragdoll, destruction and physics sandboxes."], "sport": ["Sports", "Soccer, volleyball, basketball and more."], "fish": ["Fishing", "Cast, catch, upgrade the rod."], "obby": ["Obby & Parkour", "Obstacle courses and climbing."], "drive": ["Driving & Vehicles", "Cars, racing, drifting."], "build": ["Building & Sandbox", "Build things: worlds, tracks, bases."], "mine": ["Mining & Digging", "Dig down, find ores, upgrade the pickaxe."], "puzzle": ["Puzzle & Strategy", "Think-y games, puzzles, strategy."], "anime": ["Anime-Inspired", "Games themed on anime styles or series."], "music": ["Music & Rhythm", "Listen, perform, DJ or play along to music."], "adventure": ["Adventure & Story", "Explore, follow a story, hunt for things."], "sim": ["Other Simulators", "Simulation games that don't fit a more specific category."], "other": ["Uncategorized", "Not tagged yet."]};
+const SNAP=`Steal An Egg|—|634.4K|0.5|91|11.6B|10.1M|stable|steal;collect
+[🥤] Adopt Me!|Uplift Games|229.4K|1.5|86|45.5B|29.9M|stable|rp;hang
+Throw Food For Animals|Goofy Chupacabra|209.7K|-4.6|94|344.3M|334K|stable|collect;inc
+Brookhaven 🏡RP|Voldex|199.4K|2.4|86|89.6B|31.1M|stable|rp;hang
+[🎃] Blox Fruits|Gamer Robot Inc|181.7K|-9.6|92|65.6B|20.3M|stable|arpg;anime
+99 Nights in the Forest 🔦|Grandma's Favourite Games|130.1K|9.7|91|30.6B|10.3M|stable|surv;horror
+Break and Steal an Egg|ILGames x Eggs|89.4K|20.6|97|464.3M|824.1K|rising|steal;collect
+[🎯] RIVALS|Nosniy Games|82K|-2.6|94|19.4B|97.8M|stable|fps
+[🏝️UPD] Fish It! 🐟|Fish Atelier|64.5K|0.7|83|4.8B|1.3M|stable|fish
+[☀️UPD 21🏖️] Anime Adventures|Gomu|60.8K|-4.8|92|2.6B|2.3M|stable|td;anime
+Murder Mystery 2|Nikilis|60.8K|2.4|91|32.3B|24.9M|stable|party;fps
+Hyper Realistic Ragdoll|Emo Playworks|60.2K|14.9|91|30.6M|127K|stable|phys
+[🎃] Jujutsu Shenanigans|Jujutsu Shenanigans!|52.1K|4.8|86|8B|3.3M|stable|bg;anime
+🌻 Dandy's World [ALPHA]|BlushCrunch Studio|52.1K|21.3|89|8B|4.9M|rising|horror;surv
+[RELEASE] Anime Crusaders X|X32x|45.7K|5.5|98|124.5M|468.5K|stable|td;anime
+Catalog Avatar Creator|Muneeb|45.6K|1.1|94|8.3B|6.1M|stable|fashion;hang
+Fisch 🎩 [COMPANION HATS]|Fisching|43.4K|-0.9|91|5.2B|3.7M|stable|fish
+[🏰] Tap Simulator REBORN|Cursor Makers|38.1K|5.9|94|62.7M|190.1K|stable|inc
+[WEEK 4 🎃 x BUTCHER] Violence District|VIOLENCE DISTRICT|37.9K|0.9|93|1.7B|1.8M|stable|horror
+[KENDURI] MALAM SAMA OPAH|Sabun Studios|37.8K|3.6|84|77.1M|2.2M|stable|horror;surv
+🍁 [TYCOON] Pet Simulator 99! 🍀|BIG Games Pets|37.1K|-0.2|95|2.7B|2.2M|stable|collect;inc
+[HALLOWEEN] The Strongest Battlegrounds|Yielding Arts|35.3K|5.9|84|19.7B|7.8M|stable|bg;anime
+Bee Swarm Simulator|Onett|34.4K|2.3|96|4.7B|6.6M|stable|collect;inc
+Sol's RNG [ Part 2 🎃 ]|Sol's Studio|34.3K|-1.6|91|2.3B|1M|stable|rng
+Forsaken|Forsaken Dev Team|34.3K|1.6|84|6B|3.3M|stable|horror
+[🐉UPD 11 PART 1🎃] King Legacy|Sea King Games|33.6K|-2.1|92|4.1B|2.8M|stable|arpg;anime
+[🎃HLWN🎃] Evade|Hexagon Development Community|32.7K|4.8|94|9.5B|9M|stable|horror;party
+Attack on Titan Revolution|AoTR [PI]|32.5K|-4.9|96|1.2B|1.6M|stable|arpg;anime
+[🐜] Ant Evolution|tiny ants to big ants|32.3K|35.0|93|11.1M|37.2K|rising|inc
+Survive Your Ideas|Survive Your Ideas|30.1K|-5.0|89|137.1M|233.5K|stable|surv;party
+[🎃] Dress To Impress|Dress To Impress Group|27.3K|0.9|91|11.4B|7.8M|stable|fashion;hang
+[💀] Steal a Brainrot|BRAZILIAN SPYDER|26.4K|-4.1|85|74.5B|29.8M|stable|steal;collect
+(TOWING x LIMITED UPDATE 🎃) Drag Drive Simulator|ADV Gamers Team|25.8K|-5.9|96|704.7M|3.4M|stable|drive
+[UPD] Volleyball Legends|Volleyball Game Group|25.8K|3.8|95|4.2B|5.9M|stable|sport;anime
+Ragdoll Soccer|Ragdoll Athletics|23.1K|-4.4|74|47.4M|69.2K|stable|sport;phys
+100 Miles Down the River|goin with the flow|22.4K|15.1|93|5.2M|121.3K|rising|surv
+BloxNG [CRASH PHYSICS] 💥|Deform Dynamics|22.1K|-5.8|90|16.6M|59.2K|stable|phys;drive
+[💀DUELS] Murderers VS Sheriffs|MVS Duels Community|21.6K|1.8|86|2.1B|16.8M|stable|fps
+STAND OUT|Studio Umbra: Europa|21.3K|-7.2|97|16.2M|419.5K|stable|bg;anime
+Illegal Soccer|Repotted|21.1K|2.8|87|343.4M|369.5K|stable|sport
+Driving Empire [✨LIMITED + DRIFT✨]|Voldex|20.4K|1.8|93|3.5B|31.8M|stable|drive;rp
+DONT SPLASH|Bacon Theory|19.8K|-2.5|86|343.5M|753.2K|stable|obby
+Fling Things and People|Horomori|19.8K|2.1|80|3.8B|2.7M|stable|phys;hang
+[ALPHA] Practical Basketball|Practical's Games|19.6K|-9.5|93|150.7M|189.5K|stable|sport
+[🐟] Net a Fish!|UpdatesDev|19.2K|-6.9|93|19.2M|467.5K|stable|fish;collect
+[PATCH🎉] Cameraman Tower Defense|Aligators Games|19.1K|-5.7|98|149.2M|305.6K|stable|td
+[🦃EVENT] Toilet Tower Defense|Telanthric Development|18.9K|1.8|86|6.2B|1.6M|stable|td
+Throw a Seed|Fish Time Studios|17.9K|16.8|95|6.7M|10.6K|rising|farm;inc
+[🏹] Shoot Arrows For Animals!|+1 Games Club|17.4K|21.7|99|2.4M|185.8K|rising|collect;inc
+Clean The Ballpit!|Mutrix Games|17.4K|-2.2|92|5.6M|28.5K|stable|inc
+Anime Dice|More & More Games|16.9K|-8.0|99|179.9M|210.1K|stable|rng;anime
+100 Days at Sea|Stranded Devs|16.4K|1.7|97|444.3M|10.3M|stable|surv
+[UPD] Lethal Ape Experience|Breet Studios|16.3K|8.2|93|182.9M|426.1K|stable|surv;horror
+[🏆] Huss Valley|Huss Valley Official|16.2K|-2.1|87|293.7M|428.1K|stable|rp
+The Forge [🪽x👹]|The Forge Community|16.1K|-2.6|94|1.1B|1.1M|stable|arpg;mine
+Mukbang Game [Testing]🥤🎍|sorynn22|15.6K|24.8|93|600.1M|1.2M|rising|hang;party
+[🏺] Grow a Garden 🌶️|The Garden Game|15K|-2.6|90|36B|11.5M|stable|farm;collect
+Berry Avenue 🏠 RP|Amberry Games|14.7K|-0.7|86|9B|3.8M|stable|rp;hang
+Voxel Wars|Voxel Front|14.6K|-2.8|80|14.6M|76.7K|stable|fps;build
+Build Your World! 🔨|Cozy Games!|14.3K|11.1|70|10.8M|24.1K|stable|build;hang
+Bloody Ragdoll Physics 🩸|blablablablabla123123|14.2K||87|29.3M|923.7K|declining|phys
+🔥Hypershot|Frosted Studio|14.1K|-0.6|94|1.4B|24.5M|stable|fps
+🦖 Creatures of Sonaria ✨ Survive Kaiju Animals|Sonar Studios|14K|-2.2|92|2.3B|11.6M|stable|surv;rp
+Steal an Anime Pack|Anime Tuff Games|13.9K|-3.7|96|21M|707K|stable|steal;anime
+[⚔️] Kit PVP FFA|MC PVP Community|13.9K|136.9|79|2.5M|5.1K|rising|fps
+Realistic Ragdoll MMA 🥊|Ultimate Champion|13.9K|-15.8|76|14.5M|38.1K|declining|phys;bg
+Unstable SMP FFA [JAVA PVP!][IS]|Insomnia Studios|13.9K|-3.1|85|34M|67K|stable|fps;build
+🛍️ My Avatar!|THINK DIFFERENT.|13.8K|6.6|91|522.2M|6.2M|stable|fashion;hang
+Vox Seas|Vox Seas!|13.6K|14.4|94|32.6M|647.6K|stable|arpg
+Tower Defense Simulator|Paradoxum Games|13.6K|6.4|94|5.1B|3.5M|stable|td
+Dead Rails|RCM Games|13.4K|6.7|93|6.7B|6.2M|stable|surv
+LifeTogether 🏠 RP|Cinnamon Software|13.4K|-0.5|90|4.1B|16.3M|stable|rp;hang
+🏁 Build A Racetrack|Fun² Games|13.4K|2.6|79|7.9M|15.4K|stable|build;drive
+[🛏️] BedWars|Easy.gg|12.5K|-0.2|82|11.9B|4.7M|stable|fps;build
+[🏝️ISLAND] Criminal Simulator 💰|Pigged Out Studios|12.5K|-8.5|93|31.9M|426.4K|stable|inc
+Volley Bomb|is peaaaaak|12.5K|5.7|92|14.4M|21.7K|stable|sport;party
+Tower of Hell|YXceptional Studios|12K|0.8|74|29.5B|12.1M|stable|obby
+🎀 Catalog Avatar Runway|Context Works|12K|0.5|92|91.9M|271.6K|stable|fashion;hang
+Vanguards: Trail of the Saint|Kitawari|12K|-6.5|97|2.1B|2M|stable|td;anime
+Climb For Animals Eggs🥚|100% GRIND|11.7K|9.5|99|101M|191.5K|stable|obby;collect;inc
+13 Days to Escape [ALPHA]|RoDark Studios|11.7K|-8.8|82|32.3M|113.3K|stable|surv;horror
+[🕰️] Kick a Lucky Block|No More Flops|11.7K|2.4|95|2B|27.2M|stable|rng;inc
+Fish for Secret Animals!|Chill Shark|11.5K|54.4|93|804.7K|3.3K|rising|fish;collect
+Project Slayers 2|Ouw Productions|11.2K|-4.7|97|158.9M|553.4K|stable|arpg;anime
+Stop The Tsunami!|Beach Defenders!|11.2K|-7.8|86|22.6M|353.5K|stable|surv;party
+🎃Flee the Facility🍁|A.W. Apps|11K|4.2|92|6.2B|9.8M|stable|horror;party
+🎃 KRN: Crosshair|Frist's Clothing|10.9K|11.5|78|20.6M|891.9K|stable|fps
++1 Speed Keyboard Escape | Candy & Chocolate|Secret Verse Studio|10.8K|-1.0|97|6.7B|7.3M|stable|inc;obby
+⛏️ My Anime Mine|Cursedddd Games|10.8K|-6.8|99|37.5M|72.4K|stable|mine;inc;anime
+Sandworm Playground|Kami Stuff.|10.6K|-5.3|87|15.3M|38.6K|stable|phys
+Blade Ball|Wiggity.|10.5K|-0.6|93|6.5B|13.1M|stable|bg;party
+[📱] Welcome to Bloxburg|Bloxburg Development|10.4K|11.0|89|10.2B|14M|stable|rp;build
+[🦑] Squid Game X|redifi|10.4K|9.2|94|2.4B|2M|stable|party
+[OTOYA 🥷] Blue Lock: Rivals|Blue Lock Rivals Unofficial Fans|10.4K|2.9|97|5B|6.4M|stable|sport;anime
+[UPD6 🎉] Depth Incremental|Core Loop|10K|-13.5|97|17.3M|223.1K|stable|inc;mine
+[👊UPD] Heavyweight Fishing|Unknown Journey|10K|5.6|96|83.8M|125.7K|stable|fish;inc
+[🦃] 🧈 Stack A Butter Squishy [ASMR]|Team Lychee!|10K|-3.7|89|53.5M|1.3M|stable|hang;inc
+Lethal Ape (The Mines)|gub_dev|9.8K|9.1|88|425.2M|363K|stable|surv;mine
+Bike For Egg!|Huron Games|9.8K|-0.8|94|76.2M|1.4M|stable|inc;collect
+Do Not Stop.|make sure to drive fast|9.8K|-8.8|88|34.1M|339.1K|stable|drive;obby`;   // fallback snapshot (2026-11-20) used only if live data can't load
+// ---------- helpers ----------
+const f=n=>n==null?'—':n>=1e9?(n/1e9).toFixed(1)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':Math.round(n).toString();
+const fc=c=>c==null?'<span class="flat">—</span>':`<span class="${c>0.05?'up':c<-0.05?'dn':'flat'}">${c>0?'+':''}${Math.abs(c)>=100?c.toFixed(0):c.toFixed(1)}%</span>`;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cn=k=>(CATS[k]||CATS.other)[0];
+const ago=ts=>{const s=Date.now()/1000-ts; return s<90?'just now':s<3600?Math.round(s/60)+' min ago':s<86400?Math.round(s/3600)+' h ago':Math.round(s/86400)+' d ago';};
+const hourLocal=h=>{if(h==null)return '—'; const d=new Date(); d.setUTCHours(h,0,0,0); return d.toLocaleTimeString([], {hour:'numeric'});};
+const pct=(arr,v)=>arr.length?arr.filter(x=>x<=v).length/arr.length*100:0;
+const narrow=()=>matchMedia('(max-width:980px)').matches;
+// ---------- state ----------
+let G=[],TOTAL=0,EVENTS=[],SERIES=null,META={},MODE='live',CSTAT={},CAT_ORDER=[],AR={};
+const S={q:'',cats:new Set(),mom:'',size:'',genre:'',sort:'players',dir:-1,sel:null,view:'table',group:false,pro:false,range:'24h'};
+function momOf(g){ if(g.stage) return (g.stage==='rising'||(g.stage==='new'&&(g.trend7??g.d24h??0)>=0))?'rising':g.stage==='fading'?'declining':'stable';const c=g.d24h??(g.d1h!=null?g.d1h*1.5:null)??g.chg; if(c==null)return 'stable'; return c>=15?'rising':c<=-15?'declining':'stable';}
+function finish(){
+  TOTAL=G.reduce((a,g)=>a+g.players,0);
+  G.forEach((g,i)=>{g.rank=i+1; g.share=g.players/TOTAL*100; g.cat=g.cats[0]; g.mom=momOf(g); g.fresh=g.visits?g.players/(g.visits/1e6):0; g.favRate=g.visits?g.favs/g.visits*100:0;});
+  CSTAT={}; Object.keys(CATS).forEach(k=>{const gs=G.filter(g=>g.cats.includes(k)); CSTAT[k]={gs,n:gs.length,p:gs.reduce((a,g)=>a+g.players,0)};});
+  CAT_ORDER=Object.keys(CATS).filter(k=>CSTAT[k].n).sort((a,b)=>CSTAT[b].p-CSTAT[a].p);
+  AR={players:G.map(g=>g.players),like:G.filter(g=>g.like!=null).map(g=>g.like),fresh:G.map(g=>g.fresh),favRate:G.map(g=>g.favRate),chg:G.map(g=>g.d24h??g.chg??0)};
+  if(!S.sel||!G.find(g=>g.id===S.sel.id)) S.sel=G[0]; else S.sel=G.find(g=>g.id===S.sel.id);
+  ['ideaCat','ideaCat2'].forEach(id=>{const el=document.getElementById(id), v=el.value; el.innerHTML=(id==='ideaCat'?'<option value="">— pick one —</option>':'<option value="">— none —</option>')+CAT_ORDER.filter(k=>k!=='other').map(k=>`<option value="${k}"${k===v?' selected':''}>${cn(k)}</option>`).join('');});
+  const genres=[...new Set(G.map(g=>g.genre2||g.genre1).filter(Boolean))].sort();
+  const sel=document.getElementById('genreSel'); sel.innerHTML='<option value="">All Roblox genres</option>'+genres.map(x=>`<option${x===S.genre?' selected':''}>${esc(x)}</option>`).join('');
+}
+// ---------- loading ----------
+async function getJSON(name){const r=await fetch(DATA_BASE+name+'?t='+Math.floor(Date.now()/60000),{cache:'no-store'}); if(!r.ok) throw new Error(name+' '+r.status); return r.json();}
+async function loadLive(){
+  const [latest,events]=await Promise.all([getJSON('latest.json'),getJSON('events.json').catch(()=>[])]);
+  META=latest; EVENTS=events; MODE='live';
+  G=latest.games.map(g=>({...g,players:g.playing,upd:g.event,chg:null}));
+  finish();
+  getJSON('series.json').then(s=>{SERIES=s; render();}).catch(()=>{});
+}
+function loadSnapshot(){
+  const num=s=>{const m=(s||'').match(/([\d.]+)\s*([KMB]?)/); return m? +m[1]*({K:1e3,M:1e6,B:1e9}[m[2]]||1):null;};
+  const clean=n=>(n.replace(/\[[^\]]*\]|\([^)]*\)/g,' ').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{2B00}-\u{2BFF}]/gu,' ').replace(/\s+/g,' ').trim())||n;
+  G=SNAP.trim().split('\n').map((line,i)=>{const p=line.split('|'); const cats=p.pop().split(';'), mom=p.pop(), fav=p.pop(), vis=p.pop(), like=p.pop(), chg=p.pop(), ply=p.pop(), cre=p.pop(); const raw=p.join('|').trim();
+    return {id:-(i+1),raw,name:clean(raw),creator:cre,players:num(ply),chg:chg===''?null:+chg,d1h:null,d24h:null,d7d:null,like:+like,visits:num(vis),favs:num(fav),cats,upd:/UPD|EVENT|RELEASE|PATCH|PART|WEEK|HALLOWEEN|HLWN|LIMITED/i.test(raw)};});
+  MODE='snapshot'; META={ts:Date.UTC(2026,10,20,5,45)/1000}; EVENTS=[]; finish();
+}
+async function load(first){
+  try{ await loadLive(); }catch(e){ console.warn('live data unavailable',e); if(first||!G.length) loadSnapshot(); }
+  banner(); kpis(); feed(); render();
+}
+function banner(){const b=document.getElementById('banner');
+  if(MODE==='snapshot'){b.className='banner on warn'; b.innerHTML='<b>Offline snapshot.</b> Live data couldn\'t load here, so this shows the 20 Nov 2026 snapshot. For live numbers, open <a href="https://rahuldesai1178.github.io/Blockwatch/" target="_blank" rel="noopener" style="color:var(--amber)">the live BLOCKWATCH site ↗</a>.'; return;}
+  const age=Date.now()/1000-(META.trackingSince||META.ts);
+  if(age<7*86400){b.className='banner on'; b.innerHTML=`<b>Building history.</b> Tracking since ${new Date(META.trackingSince*1000).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}. 1H changes appear after an hour, 24H after a day, 7D after a week.`;}
+  else b.className='banner';}
+function freshLabel(){const el=document.getElementById('fresh'), live=el.parentElement, stale=MODE==='live'&&Date.now()/1000-META.ts>30*60;
+  el.textContent=MODE!=='live'?'SNAPSHOT':(stale?'STALE · ':'LIVE · ')+'updated '+ago(META.ts); live.classList.toggle('stale',stale||MODE!=='live');}
+// ---------- filtering ----------
+function filtered(){const q=S.q.toLowerCase();
+  return G.filter(g=>(!q||g.name.toLowerCase().includes(q)||(g.creator||'').toLowerCase().includes(q))
+    &&(!S.cats.size||g.cats.some(c=>S.cats.has(c)))&&(!S.mom||g.mom===S.mom)
+    &&(!S.size||(S.size==='new'?g.visits<50e6:g.visits>=1e9))&&(!S.genre||(g.genre2||g.genre1)===S.genre));}
+// ---------- kpis ----------
+function kpis(){if(!G.length)return; const top=G[0], bc=CAT_ORDER[0];
+  const big=G.filter(g=>g.players>=2000), key=MODE==='live'?'d24h':'chg';
+  const hot=[...big].filter(g=>g[key]!=null).sort((a,b)=>b[key]-a[key])[0];
+  const newb=MODE==='live'?G.filter(g=>META.ts-(g.firstSeen||0)<86400&&META.ts-(META.trackingSince||0)>86400):G.filter(g=>g.visits<50e6);
+  const items=[['Players tracked',f(TOTAL),`across ${G.length} games`],['#1 game',f(top.players),top.name],
+    ['Biggest category',(CSTAT[bc].p/TOTAL*100).toFixed(0)+'%',cn(bc)+' · '+CSTAT[bc].n+' games'],
+    ['Fastest riser'+(MODE==='live'?' (24h)':''),hot?(hot[key]>0?'+':'')+hot[key].toFixed(0)+'%':'—',hot?hot.name:'needs 24h of data'],
+    MODE==='live'?['New on charts (24h)',newb.length,'games first seen today']:['New games in top 100',newb.length,'under 50M lifetime visits']];
+  document.getElementById('kpis').innerHTML=items.map(([l,v,s])=>`<div class="kpi"><div class="lbl">${l}</div><div class="v">${v}</div><div class="s">${esc(s)}</div></div>`).join('');}
+// ---------- sidebar ----------
+function catList(){const mx=Math.max(1,...CAT_ORDER.map(k=>CSTAT[k].p));
+  document.getElementById('catList').innerHTML=CAT_ORDER.map(k=>`<div class="catrow${S.cats.has(k)?' on':''}" data-c="${k}"><span class="n">${cn(k)}</span><span class="c">${CSTAT[k].n} · ${f(CSTAT[k].p)}</span><span class="b"><i style="width:${CSTAT[k].p/mx*100}%"></i></span></div>`).join('');}
+function toggleCat(k){S.cats.has(k)?S.cats.delete(k):S.cats.add(k); render();}
+document.getElementById('catList').onclick=e=>{const r=e.target.closest('.catrow'); if(r) toggleCat(r.dataset.c);};
+function seg(id,key){document.getElementById(id).onclick=e=>{const b=e.target.closest('button'); if(!b)return; S[key]=b.dataset.v; render();};}
+seg('momSeg','mom'); seg('sizeSeg','size');
+document.getElementById('genreSel').onchange=e=>{S.genre=e.target.value; render();};
+function syncSeg(){[['momSeg','mom'],['sizeSeg','size']].forEach(([id,k])=>document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',b.dataset.v===S[k])));}
+document.getElementById('clearAll').onclick=()=>{S.cats.clear();S.mom='';S.size='';S.q='';S.genre='';document.getElementById('q').value='';document.getElementById('genreSel').value='';render();};
+// ---------- feed ----------
+function feed(){let ev=[];
+  if(MODE==='live'){ev=EVENTS.slice(0,150).map(e=>({s:e.sev,k:e.kind,id:e.id,t:e.text,m:`${f(e.playing)} playing`,ts:e.ts}));}
+  G.forEach(g=>{
+    if(false) ev.push({s:'in',k:'BREAKOUT',id:g.id,t:`${g.name} is a new game taking off`,m:`${f(g.players)} playing with only ${f(g.visits)} lifetime visits`,w:1});
+    if(g.like!=null&&g.like<=76&&g.players>8000) ev.push({s:'dn',k:'RISK',id:g.id,t:`${g.name} has weak ratings (${g.like}%)`,m:`${f(g.players)} playing despite low likes`,w:1});
+    if(MODE==='snapshot'&&g.chg!=null&&g.chg>=20) ev.push({s:'hi',k:'RISING',id:g.id,t:`${g.name} up ${g.chg.toFixed(0)}%`,m:`${f(g.players)} playing`,w:2});
+  });
+  document.getElementById('evcount').textContent=ev.length+' alerts';
+  document.getElementById('feed').innerHTML=ev.length?ev.map(e=>`<div class="ev" data-id="${e.id}"><span class="sev ${e.s||'in'}">${esc(e.k)}</span>${e.ts?`<span class="ago">${ago(e.ts)}</span>`:''}<div class="t">${esc(e.t)}</div><div class="m">${esc(e.m)}</div></div>`).join(''):'<div class="ev"><div class="m">Alerts appear here as the collector spots surges, drops, updates and new games.</div></div>';}
+document.getElementById('feed').onclick=e=>{const d=e.target.closest('.ev[data-id]'); if(!d)return; const g=G.find(x=>String(x.id)===d.dataset.id); if(g){closeL(); select(g);}};
+// ---------- sparkline ----------
+function seriesOf(g,hours){if(!SERIES||!SERIES.games)return null; const a=SERIES.games[String(g.id)]; if(!a)return null; return a.slice(-hours);}
+function spark(g){const a=seriesOf(g,24); if(!a)return ''; const v=a.filter(x=>x!=null); if(v.length<3)return '';
+  const mn=Math.min(...v),mx=Math.max(...v),w=54,h=16; let pts=[]; a.forEach((x,i)=>{if(x!=null)pts.push(`${(i/(a.length-1)*w).toFixed(1)},${(h-1-(mx===mn?.5:(x-mn)/(mx-mn))*(h-2)).toFixed(1)}`)});
+  const up=v[v.length-1]>=v[0]; return `<svg class="spark" width="${w}" height="${h}"><polyline points="${pts.join(' ')}" fill="none" stroke="${up?'#4ade80':'#f87171'}" stroke-width="1.3"/></svg>`;}
+// ---------- table ----------
+const COLS=[['rank','#',0,0],['name','Game',1,0],['cat','Category',1,2],['players','Playing',0,0],['d1h','1H',0,2],['d24h','24H',0,0],['d7d','7D',0,2],['like','Likes',0,0],
+  ['visits','Visits',0,1],['favs','Favorites',0,1],['peak24h','24h peak',0,1],['updated','Updated',0,1],['mom','Stage',1,2]];
+function row(g,maxP){const sp=spark(g);
+  return `<tr class="g${S.sel===g?' sel':''}" data-id="${g.id}">
+  <td class="flat">${g.rank}</td>
+  <td class="l"><span class="gname">${esc(g.name)}${g.upd?'<span class="updf">● EVENT</span>':''}</span><span class="gcre">${esc(g.creator)}</span></td>
+  <td class="l nm"><span class="ctag" data-c="${g.cats[0]}">${cn(g.cats[0])}</span>${g.cats.length>1?`<span class="ctag sec" data-c="${g.cats[1]}" title="${esc(g.cats.slice(1).map(cn).join(', '))}">+${g.cats.length-1}</span>`:''}</td>
+  <td>${sp||`<span class="bar" style="width:${Math.max(3,g.players/maxP*56)}px"></span>`}${f(g.players)}</td>
+  <td class="nm">${fc(g.d1h)}</td><td>${fc(MODE==='live'?g.d24h:g.chg)}</td><td class="nm">${fc(g.d7d)}</td>
+  <td>${g.like==null?'<span class="pill n">—</span>':`<span class="pill ${g.like>=95?'g':g.like>=80?'y':'r'}">${g.like.toFixed(0)}%</span>`}</td>
+  <td class="pro">${f(g.visits)}</td><td class="pro">${f(g.favs)}</td>
+  <td class="pro">${f(g.peak24h)}</td><td class="pro flat">${g.updated?ago(Date.parse(g.updated)/1000):'—'}</td>
+  <td class="l nm">${g.stage?stageChip(g.stage):`<span class="mom ${g.mom}">${g.mom==='declining'?'FALLING':g.mom.toUpperCase()}</span>`}</td></tr>`;}
+function table(rows){
+  document.getElementById('thead').innerHTML=COLS.map(([k,l,left,pro])=>`<th class="${left?'l':''} ${pro===1?'pro':pro===2?'nm':''} ${S.sort===k?'sorted':''}" data-k="${k}">${l}${S.sort===k?(S.dir<0?' ▾':' ▴'):''}</th>`).join('');
+  const maxP=G[0]?.players||1; let h='';
+  if(S.group){const keys=S.cats.size?CAT_ORDER.filter(k=>S.cats.has(k)):CAT_ORDER;
+    keys.forEach(k=>{const gs=rows.filter(g=>g.cats.includes(k)); if(!gs.length)return; const p=gs.reduce((a,g)=>a+g.players,0), lk=gs.filter(g=>g.like!=null);
+      h+=`<tr class="grp"><td colspan="14"><span class="gt">${cn(k)}</span><span class="gs">${gs.length} games · ${f(p)} playing · ${lk.length?(lk.reduce((a,g)=>a+g.like,0)/lk.length).toFixed(0)+'% avg likes':''}</span></td></tr>`+gs.map(g=>row(g,maxP)).join('');});
+  } else h=rows.map(g=>row(g,maxP)).join('');
+  document.getElementById('tbody').innerHTML=h||'<tr><td colspan="14" class="l flat" style="padding:24px">No games match these filters.</td></tr>';}
+document.getElementById('thead').onclick=e=>{const th=e.target.closest('th'); if(!th)return; const k=th.dataset.k;
+  if(S.sort===k) S.dir*=-1; else {S.sort=k; S.dir=['name','cat','mom','rank'].includes(k)?1:-1;} render();};
+document.getElementById('tbody').onclick=e=>{const t=e.target.closest('.ctag'); if(t){e.stopPropagation(); toggleCat(t.dataset.c); return;}
+  const tr=e.target.closest('tr.g'); if(tr) select(G.find(g=>String(g.id)===tr.dataset.id));};
+// ---------- category cards ----------
+function cards(){const sv=S.cats; S.cats=new Set(); const ids=new Set(filtered().map(g=>g.id)); S.cats=sv;
+  document.getElementById('cards').innerHTML=CAT_ORDER.map(k=>{const gs=CSTAT[k].gs.filter(g=>ids.has(g.id)); if(!gs.length) return ''; const lk=gs.filter(g=>g.like!=null), ris=gs.filter(g=>g.mom==='rising');
+    return `<div class="card${S.cats.has(k)?' on':''}" data-c="${k}"><h3>${cn(k)}</h3><div class="d">${esc(CATS[k][1])}</div>
+    <div class="st"><div><b>${f(gs.reduce((a,g)=>a+g.players,0))}</b><span>playing</span></div><div><b>${gs.length}</b><span>games</span></div><div><b>${lk.length?(lk.reduce((a,g)=>a+g.like,0)/lk.length).toFixed(0)+'%':'—'}</b><span>avg likes</span></div></div>
+    <div class="tl">${gs.slice(0,4).map(g=>`<div><span>${esc(g.name.slice(0,30))}</span><span>${f(g.players)}</span></div>`).join('')}</div>
+    ${ris.length?`<div class="ris">▲ ${ris.length} rising: ${ris.slice(0,3).map(g=>esc(g.name)).join(', ')}</div>`:''}</div>`;}).join('');}
+document.getElementById('cards').onclick=e=>{const c=e.target.closest('.card'); if(c) toggleCat(c.dataset.c);};
+// ---------- svg views ----------
+const tip=document.getElementById('tip');
+function showTip(e,g){tip.style.display='block';tip.innerHTML=`<b>${esc(g.name)}</b><br>${esc(cn(g.cat))}<br>${f(g.players)} playing · 24h ${g.d24h==null?'—':(g.d24h>0?'+':'')+g.d24h+'%'}<br>${g.like==null?'—':g.like+'%'} likes · ${f(g.favs)} favorites<br>${f(g.visits)} visits`;
+  tip.style.left=Math.min(e.clientX+14,innerWidth-290)+'px'; tip.style.top=Math.min(e.clientY+14,innerHeight-130)+'px';}
+const hideTip=()=>tip.style.display='none';
+const byId=id=>G.find(g=>String(g.id)===String(id));
+function bindSvg(svg){svg.onmousemove=e=>{const t=e.target.closest('[data-id]'); t?showTip(e,byId(t.dataset.id)):hideTip();}; svg.onmouseleave=hideTip;
+  svg.onclick=e=>{const t=e.target.closest('[data-id]'); if(t){hideTip(); select(byId(t.dataset.id));}};}
+const momCol={rising:'#fbbf24',declining:'#f87171',stable:'#6d8cff'};
+function map(rows){const svg=document.getElementById('mapSvg'); const W=svg.clientWidth||800,H=svg.clientHeight||500,m={l:50,r:20,t:18,b:36};
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`); rows=rows.filter(g=>g.like!=null&&g.players>=1000); if(!rows.length){svg.innerHTML='';return;}
+  const minP=Math.max(500,Math.min(...rows.map(g=>g.players))), lx0=Math.log10(minP*.9),lx1=Math.log10(Math.max(...rows.map(g=>g.players),minP*10)*1.15),y0=Math.max(40,Math.floor(Math.min(...rows.map(g=>g.like))/5)*5),y1=100;
+  const X=v=>m.l+(Math.log10(Math.max(v,minP*.9))-lx0)/(lx1-lx0)*(W-m.l-m.r),Y=v=>H-m.b-(Math.max(v,y0)-y0)/(y1-y0)*(H-m.t-m.b),R=v=>3.5+Math.sqrt(v/1e8)*30;
+  let s=''; [1e3,2e3,5e3,1e4,2e4,5e4,1e5,2e5,5e5,1e6,2e6].filter(v=>v>=minP*.9&&Math.log10(v)<=lx1).forEach(v=>{s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="rgba(148,170,220,.07)"/><text x="${X(v)}" y="${H-m.b+16}" text-anchor="middle">${f(v)}</text>`});
+  for(let v=y0;v<=100;v+=5) s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(148,170,220,.07)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v}%</text>`;
+  const med=[...rows].sort((a,b)=>a.players-b.players)[Math.floor(rows.length*.75)]?.players||5e4, mx=X(med),my=Y(90);
+  s+=`<line x1="${mx}" x2="${mx}" y1="${m.t}" y2="${H-m.b}" stroke="rgba(148,170,220,.22)" stroke-dasharray="3 4"/><line x1="${m.l}" x2="${W-m.r}" y1="${my}" y2="${my}" stroke="rgba(148,170,220,.22)" stroke-dasharray="3 4"/>
+  <text x="${W-m.r-6}" y="${m.t+14}" text-anchor="end" style="fill:#4ade80;letter-spacing:.1em">BIG &amp; LOVED</text><text x="${m.l+8}" y="${m.t+14}" style="fill:#fbbf24;letter-spacing:.1em">HIDDEN GEMS</text>
+  <text x="${W-m.r-6}" y="${H-m.b-8}" text-anchor="end" style="fill:#f87171;letter-spacing:.1em">BIG BUT SHAKY</text><text x="${m.l+8}" y="${H-m.b-8}" style="letter-spacing:.1em">LONG TAIL</text>`;
+  const labelCut=[...rows].sort((a,b)=>b.players-a.players)[7]?.players||0, placed=[];
+  [...rows].sort((a,b)=>b.favs-a.favs).forEach(g=>{const cx=X(g.players),cy=Y(g.like),sel=S.sel===g,r=R(g.favs);
+    s+=`<circle data-id="${g.id}" cx="${cx}" cy="${cy}" r="${r}" fill="${momCol[g.mom]}" fill-opacity="${sel?.6:.24}" stroke="${sel?'#fff':momCol[g.mom]}" stroke-width="${sel?2:.9}" style="cursor:pointer"/>`;
+    if((g.players>=labelCut||sel)&&!placed.some(([px,py])=>Math.abs(px-cx)<130&&Math.abs(py-cy)<15)){placed.push([cx,cy]); const right=cx>W-170; s+=`<text x="${right?cx-r-5:cx+r+5}" y="${cy+4}" text-anchor="${right?'end':'start'}" style="fill:${sel?'#fff':'#c3cde0'};font-size:12px;pointer-events:none">${esc(g.name.slice(0,22))}</text>`;}});
+  svg.innerHTML=s; bindSvg(svg);}
+// ---------- dossier chart ----------
+function lineChart(g){
+  let pts=[], unit='';
+  if(S.range==='60d'){pts=(g.daily||[]).map(([d,v])=>[Date.parse(d+'T12:00:00Z'),v]); unit='daily peak';}
+  else{const hrs=S.range==='24h'?24:168, a=seriesOf(g,hrs); if(a&&SERIES){const end=SERIES.start+(SERIES.games[String(g.id)].length-1)*3600; a.forEach((v,i)=>{if(v!=null) pts.push([(end-(a.length-1-i)*3600)*1000,v]);});} unit='hourly average';}
+  if(pts.length<2) return `<div class="chartbox"><div class="loading" style="padding:30px 10px;font-size:12px">${MODE==='live'?(SERIES?'Not enough history yet for this range. It fills in as the collector runs.':'Loading chart…'):'Charts need live data.'}</div></div>`;
+  const W=320,H=150,m={l:38,r:6,t:8,b:20}; const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]); const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys)*.92,y1=Math.max(...ys)*1.04;
+  const X=v=>m.l+(v-x0)/(x1-x0||1)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0||1)*(H-m.t-m.b);
+  let s=''; [y0+(y1-y0)*.1,(y0+y1)/2,y1-(y1-y0)*.1].forEach(v=>s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(148,170,220,.07)"/><text x="${m.l-5}" y="${Y(v)+3}" text-anchor="end" style="font-size:9.5px">${f(v)}</text>`);
+  const fmt=t=>{const d=new Date(t); return S.range==='24h'?d.toLocaleTimeString([], {hour:'numeric'}):d.toLocaleDateString([], {month:'short',day:'numeric'});};
+  [x0,(x0+x1)/2,x1].forEach((t,i)=>s+=`<text x="${X(t)}" y="${H-5}" text-anchor="${['start','middle','end'][i]}" style="font-size:9.5px">${fmt(t)}</text>`);
+  const d=pts.map((p,i)=>`${i?'L':'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('');
+  s+=`<path d="${d}L${X(x1)},${H-m.b}L${X(x0)},${H-m.b}Z" fill="rgba(109,140,255,.16)"/><path d="${d}" fill="none" stroke="#8fa6ff" stroke-width="1.8"/>`;
+  const mxp=pts[ys.indexOf(Math.max(...ys))]; s+=`<circle cx="${X(mxp[0])}" cy="${Y(mxp[1])}" r="3" fill="#f5a524"/>`;
+  return `<div class="chartbox"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${s}</svg></div><div class="lbl" style="margin-top:5px;text-transform:none;letter-spacing:0">${unit} · <span style="color:var(--amber)">●</span> peak ${f(mxp[1])}</div>`;}
+// ---------- dossier ----------
+function assess(g){const o=[]; const sp=G.filter(x=>x.cat===g.cat), sr=sp.indexOf(g)+1;
+  const tier=g.visits>5e9?'An established giant':g.visits>5e8?'A mature game':g.visits>5e7?'A growing game':'A new game';
+  o.push(`<p><span class="k">PROFILE</span>${tier} with ${f(g.visits)} lifetime visits. #${sr} of ${sp.length} in ${cn(g.cat)}, with ${g.share.toFixed(1)}% of all tracked players.</p>`);
+  if(g.d24h!=null){ if(g.d24h>=15) o.push(`<p><span class="k">MOMENTUM</span>Up ${g.d24h.toFixed(0)}% on this time yesterday. That's real growth, not the daily cycle.${g.updated&&Date.now()-Date.parse(g.updated)<3*86400e3?' It updated in the last 3 days, which is the likely cause.':''}</p>`);
+    else if(g.d24h<=-15) o.push(`<p><span class="k">MOMENTUM</span>Down ${Math.abs(g.d24h).toFixed(0)}% on this time yesterday, so it's losing players.</p>`);
+    else o.push(`<p><span class="k">MOMENTUM</span>Steady: within ${Math.abs(g.d24h).toFixed(0)}% of this time yesterday.</p>`);}
+  if(g.d7d!=null&&Math.abs(g.d7d)>=25) o.push(`<p><span class="k">TREND</span>${g.d7d>0?'Up':'Down'} ${Math.abs(g.d7d).toFixed(0)}% on a week ago.</p>`);
+  if(g.peakHourUTC!=null) o.push(`<p><span class="k">RHYTHM</span>Busiest around ${hourLocal(g.peakHourUTC)} and quietest around ${hourLocal(g.lowHourUTC)} (your time).${g.peak24h&&g.low24h?` Over the last day it swung between ${f(g.low24h)} and ${f(g.peak24h)}.`:''}</p>`);
+  if(g.like!=null&&g.like>=95) o.push(`<p><span class="k">SENTIMENT</span>${g.like.toFixed(0)}% likes, better than ${pct(AR.like,g.like-0.01).toFixed(0)}% of tracked games.</p>`);
+  else if(g.like!=null&&g.like<80) o.push(`<p><span class="k">SENTIMENT</span>${g.like.toFixed(0)}% likes is on the weak end. Watch for drop-off.</p>`);
+  if(g.favRate>5) o.push(`<p><span class="k">LOYALTY</span>${g.favRate.toFixed(1)}% of visits ended in a favorite, which points to a strong returning-player base.</p>`);
+  if(g.upd) o.push(`<p><span class="k">EVENT</span>The title shows an update or event tag, which may be boosting current numbers.</p>`);
+  return o.join('');}
+const meter=(l,v)=>`<div class="meter"><span>${l}</span><div class="trk"><div class="fil" style="width:${v}%"></div></div><span class="n">${v.toFixed(0)}</span></div>`;
+function dossier(){const g=S.sel; if(!g) return; document.getElementById('dossRank').textContent='Rank #'+g.rank;
+  const peers=G.filter(x=>x.cats.includes(g.cat)&&x!==g).slice(0,5), same=g.creator?G.filter(x=>x.creator===g.creator&&x!==g):[];
+  const evs=EVENTS.filter(e=>e.id===g.id).slice(0,5);
+  const link=g.placeId?`https://www.roblox.com/games/${g.placeId}`:`https://www.roblox.com/discover/?Keyword=${encodeURIComponent(g.name)}`;
+  document.getElementById('dossier').innerHTML=`<div class="dossier">
+    ${g.cats.map(c=>`<span class="ctag" data-c="${c}">${cn(c)}</span>`).join('')} <span class="mom ${g.mom}">${g.mom==='declining'?'FALLING':g.mom.toUpperCase()}</span>
+    <h2>${esc(g.name)}</h2><div class="by">by ${esc(g.creator||'unknown creator')}${g.verified?' ✓':''}</div>
+    <div class="grid2">
+      <div class="cell"><div class="lbl">Playing now</div><div class="v">${f(g.players)}</div><div class="s">${g.share.toFixed(1)}% of tracked</div></div>
+      <div class="cell"><div class="lbl">24h change</div><div class="v">${fc(MODE==='live'?g.d24h:g.chg)}</div><div class="s">1h ${MODE==='live'?fc(g.d1h):'—'} · 7d ${fc(g.d7d)}</div></div>
+      <div class="cell"><div class="lbl">Visits</div><div class="v">${f(g.visits)}</div><div class="s">all time</div></div>
+      <div class="cell"><div class="lbl">Favorites</div><div class="v">${f(g.favs)}</div><div class="s">${g.favRate.toFixed(2)}% of visits</div></div>
+      <div class="cell"><div class="lbl">Likes</div><div class="v">${g.like==null?'—':g.like.toFixed(0)+'%'}</div><div class="s">${g.up?f(g.up)+' 👍 · '+f(g.down)+' 👎':'thumbs-up share'}</div></div>
+      <div class="cell"><div class="lbl">Stage</div><div class="v" style="font-size:15px;margin-top:8px">${g.stage?stageChip(g.stage):'—'}</div><div class="s">${g.ageDays!=null?(g.ageDays<60?Math.round(g.ageDays)+' days old':(g.ageDays/30).toFixed(0)+' months old'):''}</div></div>
+    </div>
+    ${findingsHtml(g)}
+    <div class="sect"><span class="lbl">Players over time</span>
+      <div class="rng" id="rng">${['24h','7d','60d'].map(r=>`<button data-r="${r}" class="${S.range===r?'on':''}">${r.toUpperCase()}</button>`).join('')}</div>${lineChart(g)}</div>
+    ${MODE==='live'?`<div class="sect"><span class="lbl">Key facts</span><div class="kv">
+      <span>24h peak / low</span><span>${f(g.peak24h)} / ${f(g.low24h)}</span>
+      <span>Busiest time (yours)</span><span>${hourLocal(g.peakHourUTC)}</span>
+      <span>Highest seen</span><span>${f(g.allTimePeak)}${g.allTimePeakTs?' · '+ago(g.allTimePeakTs):''}</span>
+      <span>Last game update</span><span>${g.updated?ago(Date.parse(g.updated)/1000):'—'}</span>
+      <span>Created</span><span>${g.created?new Date(g.created).toLocaleDateString([], {year:'numeric',month:'short',day:'numeric'}):'—'}</span>
+      <span>Roblox genre</span><span>${esc([g.genre1,g.genre2].filter(Boolean).join(' › ')||'—')}</span>
+      <span>Max per server</span><span>${g.maxPlayers??'—'}</span>
+      <span>On Roblox charts</span><span>${esc((g.charts||[]).filter(c=>!/filters|subscribe/.test(c)).slice(0,3).map(c=>c.replace(/-/g,' ')).join(', ')||'—')}${(g.charts||[]).length>3?' +'+((g.charts||[]).length-3):''}</span></div></div>`:''}
+    ${lifeSection(g)}
+    <div class="sect"><span class="lbl">Percentile vs tracked games</span>
+      ${meter('Size',pct(AR.players,g.players))}${g.like!=null?meter('Ratings',pct(AR.like,g.like)):''}${meter('Loyalty',pct(AR.favRate,g.favRate))}${meter('Momentum',pct(AR.chg,g.d24h??g.chg??0))}</div>
+    ${evs.length?`<div class="sect"><span class="lbl">Recent signals</span><div class="peers">${evs.map(e=>`<div><span>${esc(e.kind)}: ${esc(e.text.replace(g.name,'').trim())}</span><span>${ago(e.ts)}</span></div>`).join('')}</div></div>`:''}
+    ${same.length?`<div class="sect"><span class="lbl">Same creator</span><div class="peers">${same.map(p=>`<div data-id="${p.id}"><span>${esc(p.name)}</span><span>${f(p.players)}</span></div>`).join('')}</div></div>`:''}
+    <div class="sect"><span class="lbl">Similar games · ${cn(g.cat)}</span><div class="peers">${peers.map(p=>`<div data-id="${p.id}"><span>${esc(p.name)}</span><span>${f(p.players)}${p.like!=null?' · '+p.like.toFixed(0)+'%':''}</span></div>`).join('')||'<div>None tracked</div>'}</div></div>
+    <a class="btn" href="${link}" target="_blank" rel="noopener">Open on Roblox ↗</a></div>`;}
+document.getElementById('dossier').onclick=e=>{const r=e.target.closest('#rng button'); if(r){S.range=r.dataset.r; dossier(); return;}
+  const t=e.target.closest('.ctag'); if(t){closeR(); toggleCat(t.dataset.c); return;} const d=e.target.closest('[data-id]'); if(d) select(byId(d.dataset.id));};
+// ---------- drawers / modal ----------
+const closeL=()=>document.body.classList.remove('showL'), closeR=()=>document.body.classList.remove('showR');
+document.getElementById('openL').onclick=()=>document.body.classList.toggle('showL');
+document.getElementById('closeL').onclick=closeL; document.getElementById('closeR').onclick=closeR;
+document.getElementById('scrim').onclick=()=>{closeL();closeR();};
+const help=document.getElementById('help');
+document.getElementById('helpBtn').onclick=()=>help.classList.add('on');
+document.getElementById('helpClose').onclick=()=>help.classList.remove('on');
+help.onclick=e=>{if(e.target===help) help.classList.remove('on');};
+try{ if(!localStorage.getItem('bw_seen_v2')){help.classList.add('on'); localStorage.setItem('bw_seen_v2','1');} }catch(e){}
+// ================= ANALYSIS (market-level, uses all tracked games) =================
+const med=a=>{a=a.filter(x=>x!=null&&!isNaN(x)).sort((x,y)=>x-y); return a.length?a[Math.floor(a.length/2)]:null;};
+const sum=a=>a.reduce((s,x)=>s+(x||0),0);
+const STAGE_TXT={new:'New',rising:'Rising',steady:'Steady',cooling:'Cooling',fading:'Fading'};
+const stageChip=st=>st?`<span class="stg ${st}">${STAGE_TXT[st]||st}</span>`:'';
+function catStats(k){
+  const gs=G.filter(g=>g.cats.includes(k)).sort((a,b)=>b.players-a.players); const P=sum(gs.map(g=>g.players))||1;
+  const top3=gs.slice(0,3), young=gs.filter(g=>g.ageDays!=null&&g.ageDays<=120), hits=young.filter(g=>g.players>=3000);
+  const both=gs.filter(g=>g.avg24&&g.avg24wk); const growth=both.length>=3?(sum(both.map(g=>g.avg24))/sum(both.map(g=>g.avg24wk))-1)*100:null;
+  const liked=gs.filter(g=>g.like!=null&&g.players>=1000);
+  const st={k,name:cn(k),gs,n:gs.length,P,top:gs[0],top1:gs[0]?gs[0].players/P*100:0,top3:sum(top3.map(g=>g.players))/P*100,
+    open:P-sum(top3.map(g=>g.players)),young,hits,youngShare:sum(young.map(g=>g.players))/P*100,growth,
+    typicalHit:med(hits.map(g=>g.players)),bestHit:hits[0],likes:liked.length?sum(liked.map(g=>g.like))/liked.length:null,
+    rising:gs.filter(g=>g.stage==='rising'||(g.stage==='new'&&g.players>=3000)).length,fading:gs.filter(g=>g.stage==='fading').length,
+    updEvery:med(gs.filter(g=>g.stage==='rising'||g.players>=10000).map(g=>g.updateEveryDays)),updImpact:med(gs.map(g=>g.updateImpact)),
+    breakout:med(gs.map(g=>g.breakoutDays))};
+  const gr=st.growth==null?0.5:Math.max(0,Math.min(1,(st.growth+30)/60));
+  st.score=Math.round(100*(0.25*gr+0.25*(1-st.top3/100)+0.2*Math.min(1,st.youngShare/40)+0.2*Math.min(1,st.hits.length/8)+0.1*Math.max(0,Math.min(1,((st.likes||85)-80)/15))));
+  if(st.n<4){st.verdict='thin';st.vtxt='Too few games';}
+  else if(st.top1>=45){st.verdict='dom';st.vtxt='Dominated';}
+  else if(st.growth!=null&&st.growth<=-12){st.verdict='shrink';st.vtxt='Shrinking';}
+  else if(st.hits.length>=4&&st.top3<65){st.verdict='open';st.vtxt='Open';}
+  else if(st.hits.length>=1){st.verdict='comp';st.vtxt='Competitive';}
+  else {st.verdict='hard';st.vtxt='Hard to break in';}
+  return st;}
+function catStory(st){const o=[];
+  if(st.verdict==='dom') o.push(`<b>${esc(st.top.name)}</b> alone has <b>${st.top1.toFixed(0)}%</b> of the players in this category. The headline number is mostly that one game, so a new game here is really competing for the other ${f(st.P-st.top.players)}.`);
+  else o.push(`The top 3 games hold <b>${st.top3.toFixed(0)}%</b> of players, leaving about <b>${f(st.open)}</b> spread across the other ${Math.max(0,st.n-3)} games.`);
+  if(st.growth!=null) o.push(`Players across the category are <b>${st.growth>=0?'up':'down'} ${Math.abs(st.growth).toFixed(0)}%</b> week over week (24h averages).`);
+  if(st.hits.length) o.push(`<b>${st.hits.length}</b> game${st.hits.length>1?'s':''} under 4 months old reached 3K+ players. A typical one sits around <b>${f(st.typicalHit)}</b>; the best is ${esc(st.bestHit.name)} at ${f(st.bestHit.players)}.`);
+  else o.push(`<b>No game under 4 months old</b> has reached 3K+ players here. New entrants are not breaking through.`);
+  if(st.fading>st.rising*2&&st.n>=6) o.push(`More games are fading (${st.fading}) than rising (${st.rising}), so the trend may be past its peak.`);
+  else if(st.rising>=3) o.push(`${st.rising} games are rising right now.`);
+  if(st.updEvery) o.push(`The successful games here update about <b>every ${st.updEvery.toFixed(0)} days</b>.`);
+  return o.join(' ');}
+// ---------- opportunity finder ----------
+let OPP_SORT='score', OPP_SEL=null;
+function oppView(){const cats=CAT_ORDER.filter(k=>k!=='other'&&k!=='anime').map(catStats);
+  cats.sort((a,b)=>{const v=x=>OPP_SORT==='score'?x.score:OPP_SORT==='open'?x.open:OPP_SORT==='growth'?(x.growth??-999):OPP_SORT==='hits'?x.hits.length:x.P; return v(b)-v(a);});
+  const mx=Math.max(...cats.map(c=>c.score),1);
+  const th=(k,l,t)=>`<th class="${OPP_SORT===k?'sorted':''}" data-os="${k}" title="${t}">${l}${OPP_SORT===k?' ▾':''}</th>`;
+  let h=`<div class="oppnote">Ranks every category for a <b>new</b> game: how much of the market is actually up for grabs, whether new games are breaking in, and whether it's growing. Click a category for the full breakdown.</div>
+  <table class="opp"><thead><tr><th class="l">Category</th><th class="l">Verdict</th>${th('score','Score','Combined opportunity score, 0–100')}${th('P','Playing','Total players in the category')}${th('open','Outside top 3','Players NOT in the 3 biggest games: the realistic market')}<th title="Share of players in the single biggest game">Top game share</th>${th('growth','7D growth','Week-over-week change in 24h-average players')}${th('hits','New hits','Games under 4 months old with 3K+ players')}<th title="Median players of those new hits">Typical new hit</th><th>Avg likes</th></tr></thead><tbody>`;
+  cats.forEach(c=>{h+=`<tr class="g${OPP_SEL===c.k?' sel':''}" data-ok="${c.k}"><td class="l"><span class="gname">${c.name}</span><span class="gcre">${c.n} games</span></td>
+    <td class="l"><span class="vd ${c.verdict}">${c.vtxt}</span></td>
+    <td><span class="pill ${c.score>=65?'g':c.score>=50?'y':'r'}">${c.score}</span></td>
+    <td>${f(c.P)}</td><td style="color:var(--hi)">${f(c.open)}</td>
+    <td class="${c.top1>=45?'dn':''}">${c.top1.toFixed(0)}%</td><td>${fc(c.growth)}</td>
+    <td class="${c.hits.length>=4?'up':''}">${c.hits.length}</td><td>${f(c.typicalHit)}</td><td>${c.likes?c.likes.toFixed(0)+'%':'—'}</td></tr>`;});
+  h+='</tbody></table>';
+  if(OPP_SEL) h+=deepDive(catStats(OPP_SEL));
+  document.getElementById('oppBox').innerHTML=h;}
+function gRow(g,extra){return `<div class="dr" data-id="${g.id}"><span class="dn1">${esc(g.name)}</span>${stageChip(g.stage)}<span class="dv">${extra}</span></div>`;}
+function deepDive(st){
+  const colors=['#6d8cff','#5cc8e6','#a78bfa','#4ade80','#fbbf24'];
+  const seg=st.gs.slice(0,5).map((g,i)=>`<i style="width:${g.players/st.P*100}%;background:${colors[i]}" title="${esc(g.name)} ${(g.players/st.P*100).toFixed(0)}%"></i>`).join('')+`<i style="flex:1;background:var(--line2)" title="Everyone else"></i>`;
+  const studios={}; st.gs.forEach(g=>{const s=studios[g.creator]||(studios[g.creator]={n:0,p:0,hits:0}); s.n++; s.p+=g.players; if(g.players>=5000)s.hits++;});
+  const topStudios=Object.entries(studios).sort((a,b)=>b[1].p-a[1].p).slice(0,6);
+  const risers=st.gs.filter(g=>g.stage==='rising'||g.stage==='new').slice(0,8);
+  return `<div class="deep"><div class="deeph"><h3>${st.name}</h3><span class="vd ${st.verdict}">${st.vtxt}</span><span class="lbl" style="margin-left:auto">Score ${st.score}/100</span>
+    <button class="tbtn" data-act="filter" data-c="${st.k}">Show in leaderboard</button><button class="tbtn" data-act="idea" data-c="${st.k}">Check an idea here</button></div>
+    <p class="story">${catStory(st)}</p>
+    <div class="lbl" style="margin:14px 0 6px">Who owns the players</div><div class="share">${seg}</div>
+    <div class="legend">${st.gs.slice(0,5).map((g,i)=>`<span><i style="background:${colors[i]}"></i>${esc(g.name.slice(0,24))} ${(g.players/st.P*100).toFixed(0)}%</span>`).join('')}<span><i style="background:var(--line2)"></i>Everyone else ${(100-sum(st.gs.slice(0,5).map(g=>g.players))/st.P*100).toFixed(0)}%</span></div>
+    <div class="cols3">
+      <div><div class="lbl">New games breaking in (≤4 months)</div>${st.young.slice(0,8).map(g=>gRow(g,`${f(g.players)} · ${Math.round(g.ageDays)}d old`)).join('')||'<div class="empty">None in the charts</div>'}</div>
+      <div><div class="lbl">Rising right now</div>${risers.map(g=>gRow(g,`${f(g.players)}${g.trend7!=null?' · '+(g.trend7>0?'+':'')+g.trend7.toFixed(0)+'% wk':''}`)).join('')||'<div class="empty">Nothing rising</div>'}</div>
+      <div><div class="lbl">Studios to study</div>${topStudios.map(([n,s])=>`<div class="dr"><span class="dn1">${esc(n||'unknown')}</span><span class="dv">${s.n} game${s.n>1?'s':''} · ${f(s.p)}${s.hits>1?' · '+s.hits+' hits':''}</span></div>`).join('')}</div>
+    </div>
+    <div class="lbl" style="margin:16px 0 6px">Playbook benchmarks</div>
+    <div class="bench">
+      <div><b>${f(st.typicalHit)}</b><span>players a typical new hit reaches</span></div>
+      <div><b>${st.breakout!=null?st.breakout.toFixed(0)+' days':'—'}</b><span>median time to reach 5K players</span></div>
+      <div><b>${st.updEvery?'every '+st.updEvery.toFixed(0)+'d':'—'}</b><span>how often successful games update</span></div>
+      <div><b>${st.likes?st.likes.toFixed(0)+'%':'—'}</b><span>average likes (your bar to beat)</span></div>
+    </div></div>`;}
+document.getElementById('oppBox').onclick=e=>{const th=e.target.closest('th[data-os]'); if(th){OPP_SORT=th.dataset.os; oppView(); return;}
+  const b=e.target.closest('[data-act]'); if(b){ if(b.dataset.act==='filter'){S.cats=new Set([b.dataset.c]); switchView('table');} else {document.getElementById('ideaCat').value=b.dataset.c; switchView('idea'); ideaView();} return;}
+  const d=e.target.closest('.dr[data-id]'); if(d){select(byId(d.dataset.id)); return;}
+  const r=e.target.closest('tr[data-ok]'); if(r){OPP_SEL=OPP_SEL===r.dataset.ok?null:r.dataset.ok; oppView(); if(OPP_SEL) setTimeout(()=>document.querySelector('.deep')?.scrollIntoView({behavior:'smooth',block:'start'}),30);}};
+// ---------- idea checker ----------
+function ideaView(){const c1=document.getElementById('ideaCat').value, c2=document.getElementById('ideaCat2').value, kw=document.getElementById('ideaKw').value.toLowerCase().split(/[,\s]+/).filter(w=>w.length>=3);
+  const out=document.getElementById('ideaOut'); if(!c1&&!kw.length){out.innerHTML='<div class="empty" style="padding:20px 0">Pick a category and/or type a few words from your game idea, like <b>throw, animals</b> or <b>barber</b>.</div>';return;}
+  const kwHit=g=>kw.some(w=>g.name.toLowerCase().includes(w));
+  let comp=G.filter(g=>(c1&&g.cats.includes(c1)&&(!c2||g.cats.includes(c2)))||(kw.length&&kwHit(g)));
+  comp.forEach(g=>{g._sim=(kw.length&&kwHit(g)?2:0)+(c1&&g.cats.includes(c1)?1:0)+(c2&&g.cats.includes(c2)?1:0);});
+  comp.sort((a,b)=>b._sim-a._sim||b.players-a.players);
+  const P=sum(comp.map(g=>g.players)), kwGames=kw.length?comp.filter(kwHit):[], kwBig=kwGames.filter(g=>g.players>=5000), kwYoungRising=kwGames.filter(g=>(g.ageDays??999)<=60&&(g.stage==='rising'||g.stage==='new'));
+  const young=comp.filter(g=>g.ageDays!=null&&g.ageDays<=120), hits=young.filter(g=>g.players>=3000), rising=comp.filter(g=>g.stage==='rising'||(g.stage==='new'&&g.players>=3000)), fading=comp.filter(g=>g.stage==='fading');
+  const st=c1?catStats(c1):null; const top=comp[0];
+  const pts=[];
+  if(st) pts.push(`<li><b>Category: ${st.name}</b>: <span class="vd ${st.verdict}">${st.vtxt}</span>. ${catStory(st)}</li>`);
+  if(kw.length){ if(!kwGames.length) pts.push(`<li><b>Your hook ("${esc(kw.join(', '))}")</b>: no charting game uses it. That's either an opening or a sign of no demand. Test it cheaply first.</li>`);
+    else if(kwBig.length>=4) pts.push(`<li><b>Your hook is crowded</b>: ${kwBig.length} games using it already have 5K+ players (${kwBig.slice(0,3).map(g=>esc(g.name)).join(', ')}…). You'd need a clear twist.</li>`);
+    else if(kwYoungRising.length) pts.push(`<li><b>Your hook is hot right now</b>: ${kwYoungRising.length} game${kwYoungRising.length>1?'s':''} under 2 months old using it ${kwYoungRising.length>1?'are':'is'} rising (${kwYoungRising.slice(0,3).map(g=>esc(g.name)).join(', ')}). There's demand, but copycats will follow fast, so speed matters.</li>`);
+    else pts.push(`<li><b>Your hook</b> appears in ${kwGames.length} charting game${kwGames.length>1?'s':''}, none dominant (biggest: ${esc(kwGames[0].name)}, ${f(kwGames[0].players)}).</li>`);}
+  if(top&&P&&top.players/P>=0.4) pts.push(`<li><b>One giant in your space</b>: ${esc(top.name)} has ${(top.players/P*100).toFixed(0)}% of all players among your competitors. Don't go head-on; differentiate.</li>`);
+  if(fading.length>rising.length*2&&comp.length>=6) pts.push(`<li><b>Timing risk</b>: ${fading.length} competitors are fading vs ${rising.length} rising. This trend may be ending.</li>`);
+  else if(rising.length>=3) pts.push(`<li><b>Good timing</b>: ${rising.length} competitors are rising, so players want this right now.</li>`);
+  const upd=med(comp.filter(g=>g.stage==='rising'||g.players>=10000).map(g=>g.updateEveryDays)), brk=med(comp.map(g=>g.breakoutDays)), lk=med(comp.filter(g=>g.players>=3000).map(g=>g.like));
+  out.innerHTML=`<ul class="ideapts">${pts.join('')}</ul>
+   <div class="bench" style="margin-top:12px">
+    <div><b>${comp.length}</b><span>competitors found · ${f(P)} players</span></div>
+    <div><b>${hits.length?f(med(hits.map(g=>g.players))):'—'}</b><span>realistic target: a typical new hit (${hits.length} found)</span></div>
+    <div><b>${upd?'every '+upd.toFixed(0)+'d':'—'}</b><span>update pace of successful competitors</span></div>
+    <div><b>${lk?lk.toFixed(0)+'%+':'—'}</b><span>likes you'll need to match</span></div>
+    <div><b>${brk!=null?brk.toFixed(0)+' days':'—'}</b><span>typical time to reach 5K players</span></div></div>
+   <div class="lbl" style="margin:16px 0 6px">Closest competitors</div>
+   <table class="opp"><thead><tr><th class="l">Game</th><th class="l">Stage</th><th>Playing</th><th>Age</th><th>Week</th><th>Likes</th><th>Updates</th></tr></thead><tbody>
+   ${comp.slice(0,25).map(g=>`<tr class="g" data-id="${g.id}"><td class="l"><span class="gname">${esc(g.name)}${kw.length&&kwHit(g)?' <span class="updf">● HOOK MATCH</span>':''}</span><span class="gcre">${esc(g.creator)}</span></td><td class="l">${stageChip(g.stage)}</td><td>${f(g.players)}</td><td>${g.ageDays!=null?(g.ageDays<60?Math.round(g.ageDays)+'d':(g.ageDays/30).toFixed(0)+'mo'):'—'}</td><td>${fc(g.trend7)}</td><td>${g.like!=null?g.like.toFixed(0)+'%':'—'}</td><td class="flat">${g.updateEveryDays?'every '+g.updateEveryDays.toFixed(0)+'d':g.updates14d?g.updates14d+' in 14d':'—'}</td></tr>`).join('')}</tbody></table>
+   <div class="note" style="border:none;padding:10px 0">Based on games currently on Roblox's charts, so games that flopped never show up here. Treat "typical new hit" as what success looks like, not what's guaranteed.</div>`;}
+document.getElementById('ideaOut').onclick=e=>{const tr=e.target.closest('tr[data-id]'); if(tr) select(byId(tr.dataset.id));};
+['ideaCat','ideaCat2'].forEach(id=>document.getElementById(id).onchange=ideaView); document.getElementById('ideaKw').oninput=ideaView;
+function switchView(v){S.view=v; document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.v===v)); document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v)); render();}
+// ---------- dossier extras ----------
+function lifeSection(g){ if(MODE!=='live'||!g.stage) return '';
+  const sameStudio=G.filter(x=>x.creatorId&&x.creatorId===g.creatorId||(!x.creatorId&&x.creator===g.creator));
+  const comp=G.filter(x=>x!==g&&x.cats[0]===g.cats[0]).map(x=>({x,d:Math.abs(Math.log10((x.players||1)/(g.players||1)))+Math.abs(((x.ageDays??999)-(g.ageDays??999)))/365})).sort((a,b)=>a.d-b.d).slice(0,5).map(o=>o.x);
+  return `<div class="sect"><span class="lbl">Lifecycle</span><div class="kv">
+    <span>Stage</span><span>${stageChip(g.stage)}</span>
+    <span>Age</span><span>${g.ageDays!=null?(g.ageDays<60?Math.round(g.ageDays)+' days':(g.ageDays/30).toFixed(0)+' months'):'—'}</span>
+    <span>Week over week</span><span>${fc(g.trend7)}</span>
+    <span>Below its peak</span><span>${g.offPeak!=null?Math.max(0,g.offPeak).toFixed(0)+'%':'—'}${g.daysSincePeak?' · peak '+g.daysSincePeak+'d ago':''}</span>
+    <span>Time to reach 5K players</span><span>${g.breakoutDays!=null?g.breakoutDays.toFixed(0)+' days':'—'}</span></div></div>
+   <div class="sect"><span class="lbl">Updates</span><div class="kv">
+    <span>Updates (last 14 days)</span><span>${g.updates14d??0}${g.updateEveryDays?' · every '+g.updateEveryDays.toFixed(0)+'d':''}</span>
+    <span>Typical update impact</span><span>${fc(g.updateImpact)}</span>
+    <span>Last measured update</span><span>${fc(g.lastUpdateImpact)}${g.lastUpdateTs?' · '+ago(g.lastUpdateTs):''}</span></div>
+    <div class="lbl" style="text-transform:none;letter-spacing:0;margin-top:4px">Impact = average players in the 24h after vs the 24h before.</div></div>
+   <div class="sect"><span class="lbl">Studio record · ${esc(g.creator||'unknown')}</span><div class="kv">
+    <span>Games on the charts</span><span>${sameStudio.length}</span><span>Games with 5K+ players</span><span>${sameStudio.filter(x=>x.players>=5000).length}</span><span>Total players</span><span>${f(sum(sameStudio.map(x=>x.players)))}</span></div></div>
+   ${comp.length?`<div class="sect"><span class="lbl">Closest competitors</span><div class="peers">${comp.map(p=>`<div data-id="${p.id}"><span>${esc(p.name)} ${stageChip(p.stage)}</span><span>${f(p.players)}</span></div>`).join('')}</div></div>`:''}`;}
+
+// ================= v2 additions =================
+const VIEW_TITLES={table:'Leaderboard',opp:'Opportunities',idea:'Idea checker',cats:'Categories',map:'Market map'};
+function strip(){const el=document.getElementById('strip'); const cs=CAT_ORDER.filter(k=>k!=='other'&&k!=='anime').map(catStats);
+  el.innerHTML=cs.map(c=>`<button class="sc${S.cats.has(c.k)?' on':''}" data-c="${c.k}"><div class="n">${c.name}</div><div class="v">${f(c.P)}${c.growth!=null?`<span class="${c.growth>=0?'up':'dn'}">${c.growth>=0?'+':''}${c.growth.toFixed(0)}%</span>`:''}</div><span class="vd ${c.verdict}">${c.vtxt}</span></button>`).join('');}
+document.getElementById('strip').onclick=e=>{const b=e.target.closest('.sc'); if(!b)return; const k=b.dataset.c; if(S.cats.has(k)&&S.cats.size===1) S.cats.clear(); else S.cats=new Set([k]); render();};
+function findingsHtml(g){
+  const F=[]; const add=(sev,title,text)=>F.push({sev,title,text}); const cs=catStats(g.cat);
+  if(g.stage==='fading') add('risk','Losing players',`Down ${Math.abs(g.trend7??0).toFixed(0)}% on last week${g.offPeak!=null&&g.offPeak>5?` and ${g.offPeak.toFixed(0)}% below its peak`:''}.`);
+  else if(g.stage==='rising') add('good','Growing fast',g.trend7!=null?`Up ${g.trend7.toFixed(0)}% on the same time last week.`:'Up strongly over the last day.');
+  else if(g.stage==='new') add('info','Brand new',`Only ${Math.round(g.ageDays)} days old, too early to judge staying power.`);
+  else if(g.stage==='cooling') add('watch','Cooling off',`Down ${Math.abs(g.trend7??0).toFixed(0)}% on last week.`);
+  if(g.offPeak!=null&&g.offPeak>=50&&g.stage!=='fading') add('watch','Far below its peak',`${g.offPeak.toFixed(0)}% under its best day${g.daysSincePeak?` (${g.daysSincePeak} days ago)`:''}.`);
+  if(g.like!=null){ if(g.like>=95) add('good','Players love it',`${g.like.toFixed(0)}% likes, in the top ${Math.max(1,100-pct(AR.like,g.like)+1).toFixed(0)}% of tracked games.`); else if(g.like<80) add('risk','Weak ratings',`${g.like.toFixed(0)}% likes. Players may leave once the novelty wears off.`);}
+  if(g.updateImpact!=null){ if(g.updateImpact>=10) add('good','Updates pay off',`Its updates typically add ${g.updateImpact.toFixed(0)}% players over the next 24h.`); else if(g.updateImpact<=-10) add('watch',"Updates aren't helping",`Players typically move ${g.updateImpact.toFixed(0)}% in the 24h after an update.`);}
+  if(g.updateEveryDays&&g.updateEveryDays<=4) add('info','Updates constantly',g.updateEveryDays<1.5?'Ships updates about every day, sometimes more.':`Ships an update roughly every ${g.updateEveryDays.toFixed(0)} days.`);
+  if(cs.top===g&&cs.top1>=35) add('info','Category leader',`Holds ${cs.top1.toFixed(0)}% of all ${cn(g.cat)} players.`);
+  else if(cs.verdict==='dom') add('risk','Crowded category',`${esc(cs.top.name)} owns ${cs.top1.toFixed(0)}% of ${cn(g.cat)} players.`);
+  if(g.breakoutDays!=null&&g.breakoutDays<=21) add('good','Fast breakout',`Reached 5K players ${g.breakoutDays.toFixed(0)} days after launch.`);
+  if(g.favRate>5) add('good','Loyal players',`${g.favRate.toFixed(1)}% of visits ended in a favorite.`);
+  if(g.upd) add('info','Event running','The title shows an update or event tag, which may be boosting current numbers.');
+  const ord={risk:0,watch:1,good:2,info:3}; F.sort((a,b)=>ord[a.sev]-ord[b.sev]);
+  const SV={risk:'Risk',watch:'Watch',good:'Good',info:'Info'};
+  const sp=G.filter(x=>x.cat===g.cat), sr=sp.indexOf(g)+1;
+  const tier=g.visits>5e9?'An established giant':g.visits>5e8?'A mature game':g.visits>5e7?'A growing game':'A new game';
+  const stageTxt={rising:'and climbing',fading:'and losing players',cooling:'and cooling off',steady:'and holding steady',new:'just launched'}[g.stage]||'';
+  return `<div class="sect"><span class="lbl">Summary</span><div class="summary">${tier}, <b>#${sr} of ${sp.length}</b> in ${cn(g.cat)}, with <b>${f(g.players)}</b> playing ${stageTxt}.${g.d24h!=null?` ${g.d24h>=0?'Up':'Down'} ${Math.abs(g.d24h).toFixed(0)}% on this time yesterday.`:''}</div></div>
+   ${F.length?`<div class="sect"><span class="lbl">Findings</span>${F.slice(0,5).map((x,i)=>`<div class="fd"><div class="ft"><span class="num">${i+1}.</span>${x.title}<span class="sv ${x.sev}">${SV[x.sev]}</span></div><p>${x.text}</p></div>`).join('')}</div>`:''}`;}
+document.querySelector('.rtabs').addEventListener('click',e=>{const t=e.target.closest('.rtab'); if(!t)return; rpane(t.dataset.p);});
+function rpane(p){document.querySelectorAll('.rtab').forEach(x=>x.classList.toggle('on',x.dataset.p===p)); document.querySelectorAll('.rpane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));}
+
+// ---------- wiring ----------
+function select(g){if(!g)return; S.sel=g; rpane('doss'); if(narrow()) document.body.classList.add('showR'); render();}
+function activebar(){const el=document.getElementById('activebar'); const parts=[...S.cats].map(k=>`<span class="tag" data-c="${k}">${cn(k)} ✕</span>`);
+  el.classList.toggle('on',parts.length>0); el.innerHTML='Showing: '+parts.join('')+' <button class="clear" id="clrCats">clear</button>';
+  el.onclick=e=>{const t=e.target.closest('.tag'); if(t) toggleCat(t.dataset.c); if(e.target.id==='clrCats'){S.cats.clear();render();}};}
+function render(){if(!G.length)return; let rows=filtered(); const k=S.sort;
+  rows.sort((a,b)=>{let x=a[k],y=b[k]; if(k==='updated'){x=x?Date.parse(x):null;y=y?Date.parse(y):null;} if(x==null)return 1; if(y==null)return -1; return (typeof x==='string'?(k==='cat'?cn(x).localeCompare(cn(y)):x.localeCompare(y)):x-y)*S.dir;});
+  syncSeg(); catList(); activebar(); freshLabel(); strip();
+  document.getElementById('vt').textContent=VIEW_TITLES[S.view]||''; document.getElementById('vcnt').textContent=['table','map','cats'].includes(S.view)?rows.length+' games':''; document.getElementById('vcnt').style.display=['table','map','cats'].includes(S.view)?'':'none';
+  document.getElementById('groupBtn').classList.toggle('on',S.group); document.getElementById('proBtn').classList.toggle('on',S.pro);
+  document.body.classList.toggle('prom',S.pro); document.querySelector('.opts').style.visibility=S.view==='table'?'visible':'hidden'; document.getElementById('activebar').style.display=(S.view==='opp'||S.view==='idea')?'none':'';
+  if(S.view==='opp') oppView(); if(S.view==='table') table(rows); if(S.view==='cats') cards(); if(S.view==='map') map(rows);
+  dossier();}
+document.getElementById('tabs').onclick=e=>{const t=e.target.closest('.tab'); if(!t)return; S.view=t.dataset.v;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t)); document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+S.view)); render();};
+document.getElementById('groupBtn').onclick=()=>{S.group=!S.group; render();};
+document.getElementById('proBtn').onclick=()=>{S.pro=!S.pro; render();};
+document.getElementById('q').oninput=e=>{S.q=e.target.value; render();};
+addEventListener('resize',()=>{if(S.view==='map') render();});
+setInterval(freshLabel,30000);
+setInterval(()=>load(false),5*60*1000);   // pull new data every 5 minutes
+load(true);
+</script>
+</body>
+</html>
