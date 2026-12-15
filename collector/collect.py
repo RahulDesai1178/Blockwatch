@@ -600,6 +600,13 @@ def main():
     jsave(os.path.join(DATA, "series.json"), series)
     jsave(os.path.join(DATA, "events.json"), events)
     jsave(os.path.join(DATA, "updates.json"), updates)
+    # how much has the market moved since the latest "Game ideas" edition?
+    try:
+        sys.path.insert(0, HERE)
+        import ideas_tools
+        jsave(os.path.join(DATA, "shift.json"), ideas_tools.shift(jload(os.path.join(DATA, "latest.json"), {})), compact=False)
+    except Exception as e:
+        err("ideas shift check", e)
     jsave(os.path.join(DATA, "platform.json"), plat)
     jsave(os.path.join(DATA, "registry.json"), registry)
     log(f"saved {len(games)} games, total {total:,} players, {len(new_ev)} new events")
