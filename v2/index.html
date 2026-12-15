@@ -274,7 +274,6 @@ body.showL .scrim,body.showR .scrim{display:block;position:fixed;inset:0;backgro
       <button class="tab" data-v="opp" data-tip="Opportunities"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></button>
       <button class="tab" data-v="idea" data-tip="Idea checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button>
       <button class="tab" data-v="cats" data-tip="Categories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></button>
-      <button class="tab" data-v="map" data-tip="Market map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3v18h18"/><circle cx="9" cy="14" r="2"/><circle cx="15" cy="8" r="3"/><circle cx="18" cy="15" r="1.5"/></svg></button>
     </div>
     <div class="sp"></div>
     <button class="railb" id="openL" data-tip="Filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button>
@@ -306,8 +305,6 @@ body.showL .scrim,body.showR .scrim{display:block;position:fixed;inset:0;backgro
           <div id="ideaOut"></div></div></div>
         <div class="view" id="v-cats"><div class="cards" id="cards"></div>
           <div class="note">Click a category to filter everything by it. Games can belong to more than one. Categories are BLOCKWATCH's own tags; Roblox's official genres are in Filters.</div></div>
-        <div class="view" id="v-map"><div class="chartwrap"><svg id="mapSvg"></svg></div>
-          <div class="note"><b>Across</b> = players now (log scale) · <b>Up</b> = like ratio · <b>Size</b> = favorites · <b>Color</b> = stage: amber rising, red fading, grey steady.</div></div>
       </section>
     </section>
 
@@ -858,7 +855,7 @@ function render(){if(!G.length)return; let rows=filtered(); const k=S.sort;
   document.getElementById('vt').textContent=VIEW_TITLES[S.view]||''; document.getElementById('vcnt').textContent=['table','map','cats'].includes(S.view)?rows.length+' games':''; document.getElementById('vcnt').style.display=['table','map','cats'].includes(S.view)?'':'none';
   document.getElementById('groupBtn').classList.toggle('on',S.group); document.getElementById('proBtn').classList.toggle('on',S.pro);
   document.body.classList.toggle('prom',S.pro); document.querySelector('.opts').style.visibility=S.view==='table'?'visible':'hidden'; document.getElementById('activebar').style.display=(S.view==='opp'||S.view==='idea')?'none':'';
-  if(S.view==='opp') oppView(); if(S.view==='table') table(rows); if(S.view==='cats') cards(); if(S.view==='map') map(rows);
+  if(S.view==='opp') oppView(); if(S.view==='table') table(rows); if(S.view==='cats') cards();
   dossier();}
 document.getElementById('tabs').onclick=e=>{const t=e.target.closest('.tab'); if(!t)return; S.view=t.dataset.v;
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t)); document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+S.view)); render();};
