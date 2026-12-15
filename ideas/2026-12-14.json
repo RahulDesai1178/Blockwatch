@@ -1,0 +1,447 @@
+{
+ "edition": "2026-12-14",
+ "title": "Ideas · Dec 14, 2026",
+ "dataAsOf": "2026-12-15T04:03Z",
+ "headline": "The strongest openings right now are simple one-action tycoons that feed a collection, \"DON'T ___\" co-op challenges, and road-trip adventures. All three have new games breaking 10K+ players within about a month, and no single giant owns them.",
+ "method": "Written from 25 days of BLOCKWATCH data: which new games (under 4 months old) reached 3K+ players, which formats are rising week over week, how crowded each category is, and how fast hits fade. The numbers below are frozen as of this edition, so they won't change.",
+ "ideas": [
+  {
+   "id": "hatch-tycoon",
+   "rank": 1,
+   "title": "One action → eggs → critters tycoon",
+   "workingName": "Bounce a Slime, Hatch a Critter",
+   "cats": [
+    "tycoon",
+    "collect"
+   ],
+   "hook": "slime, hatch, egg",
+   "pitch": "Players repeat one satisfying physical action (bounce a slime as high as possible). Every bounce drops eggs; eggs hatch critters that make the next bounce stronger. Build a base of conveyors and hatcheries around it.",
+   "loop": [
+    "Bounce → earn eggs",
+    "Hatch eggs → collect critters (rarities)",
+    "Critters boost bounce height → reach new sky zones",
+    "Rebirth for a permanent multiplier"
+   ],
+   "confidence": "High",
+   "build": "Easy–Medium · 2–4 weeks",
+   "target": "~6K players is what a typical new tycoon hit reaches; the best are 50K–175K",
+   "evidence": [
+    "Snipe For Animals reached 174K players in 30 days with the same \"action feeds a collection\" loop (96% likes).",
+    "Throw An Egg Into Space (34 days old) is at 61K and still rising (+29% week over week).",
+    "Chop a Tree and Grow an Egg is up 264% in a week at 52K players.",
+    "Tycoon is growing (+11% week over week), 21 games under 4 months old have 3K+ players, and the biggest game holds only 35%."
+   ],
+   "risks": [
+    "Clones fade fast: Throw Food For Animals is down 50% in a week at 87 days old, and Steal with Spider Arms is down 44% at 31 days.",
+    "The winners update about daily. Plan 6–8 small updates (new zone, new critter set) before launch."
+   ],
+   "tips": [
+    "Your title should name the action and the reward in under 6 words.",
+    "Make the first rebirth reachable in under 10 minutes.",
+    "Aim for 95%+ likes: the top games here all sit at 95–97%."
+   ],
+   "competitors": [
+    {
+     "id": 10776692342,
+     "name": "Snipe For Animals",
+     "players": 173950,
+     "stage": "steady",
+     "trend7": 4.8,
+     "ageDays": 30,
+     "like": 95.8
+    },
+    {
+     "id": 10775691788,
+     "name": "Throw An Egg Into Space",
+     "players": 60819,
+     "stage": "rising",
+     "trend7": 29.0,
+     "ageDays": 34,
+     "like": 95.4
+    },
+    {
+     "id": 10774649708,
+     "name": "Chop a Tree and Grow an Egg",
+     "players": 52202,
+     "stage": "rising",
+     "trend7": 264.2,
+     "ageDays": 41,
+     "like": 97.5
+    },
+    {
+     "id": 10766972131,
+     "name": "Throw Food For Animals",
+     "players": 25666,
+     "stage": "fading",
+     "trend7": -50.0,
+     "ageDays": 87,
+     "like": 93.9
+    },
+    {
+     "id": 10776408857,
+     "name": "Steal with Spider Arms",
+     "players": 15536,
+     "stage": "fading",
+     "trend7": -44.5,
+     "ageDays": 31,
+     "like": 96.4
+    }
+   ]
+  },
+  {
+   "id": "dont-challenge",
+   "rank": 2,
+   "title": "\"DON'T ___\" co-op challenge",
+   "workingName": "DON'T WAKE THE GIANT",
+   "cats": [
+    "surv",
+    "party"
+   ],
+   "hook": "don't, dont",
+   "pitch": "A short co-op run where the whole server has to sneak across a sleeping giant's house. Any noise fills the giant's wake meter; one mistake wakes it and everyone runs. Friends can secretly make noise to troll each other.",
+   "loop": [
+    "Sneak through rooms (5–8 min run)",
+    "Loot items to unlock cosmetics and new houses",
+    "Wake meter = shared tension",
+    "Ending: escape or get caught (funny ragdoll)"
+   ],
+   "confidence": "High",
+   "build": "Easy · 1–3 weeks",
+   "target": "~8K players is typical for new Survival & Co-op hits",
+   "evidence": [
+    "DONT SLIP is up 598% in a week, at 18.7K players after 30 days.",
+    "DON'T TRUST YOUR FRIENDS (45 days) is at 16.7K and up 41%.",
+    "DON'T BRAKE and DONT SWIM are also rising: the format itself is the hook.",
+    "Survival & Co-op is growing (+18%), with 22 new hits and no dominant game (top game 21%)."
+   ],
+   "risks": [
+    "The \"DON'T ___\" naming is getting copied quickly; launch soon or pick a verb nobody has used.",
+    "Short-round games need a reason to replay: unlockable houses or modes."
+   ],
+   "tips": [
+    "The trolling mechanic is what makes clips; design for streamers.",
+    "Keep rounds under 8 minutes."
+   ],
+   "competitors": [
+    {
+     "id": 10776720353,
+     "name": "DONT SLIP",
+     "players": 18720,
+     "stage": "rising",
+     "trend7": 598.2,
+     "ageDays": 30,
+     "like": 89.7
+    },
+    {
+     "id": 10773898062,
+     "name": "DON'T TRUST YOUR FRIENDS",
+     "players": 16652,
+     "stage": "rising",
+     "trend7": 41.4,
+     "ageDays": 45,
+     "like": 86.3
+    },
+    {
+     "id": 10777400233,
+     "name": "DON'T BRAKE",
+     "players": 5889,
+     "stage": "rising",
+     "trend7": 29.5,
+     "ageDays": 27,
+     "like": 93.5
+    },
+    {
+     "id": 10773014494,
+     "name": "DONT SWIM",
+     "players": 4270,
+     "stage": "rising",
+     "trend7": 28.7,
+     "ageDays": 50,
+     "like": 79.8
+    }
+   ]
+  },
+  {
+   "id": "road-trip",
+   "rank": 3,
+   "title": "Co-op road trip to a mysterious destination",
+   "workingName": "Last Gas Station",
+   "cats": [
+    "adventure",
+    "surv"
+   ],
+   "hook": "road, drive, trip, miles",
+   "pitch": "A group drives a beat-up van across an endless strange desert toward a rumored place at the end of the map. Scavenge fuel and parts, repair the van, and survive weird night events. Each run's road is different.",
+   "loop": [
+    "Drive → scavenge stops → repair",
+    "Night events (storms, creatures, mirages)",
+    "Distance milestones unlock van upgrades",
+    "Reach the end → a new region"
+   ],
+   "confidence": "High",
+   "build": "Medium · 3–6 weeks",
+   "target": "~12K players is typical for new Adventure hits",
+   "evidence": [
+    "Road to Area 51 is at 82K players after just 30 days, up 236% in a week.",
+    "Cross Country is up 375% at 17K players (25 days old).",
+    "Adventure & Story is the fastest-growing category this week (+58%)."
+   ],
+   "risks": [
+    "100 Miles Down the River (same idea on a river) peaked and is now down 45% in a week at 64 days: these need steady new content.",
+    "Road to Area 51 holds 40% of the category, so don't clone its theme; pick a different destination and vibe."
+   ],
+   "tips": [
+    "Vehicle damage and repair is the satisfying part; make it physical.",
+    "Daily or weekly \"new road\" events keep people coming back."
+   ],
+   "competitors": [
+    {
+     "id": 10776816185,
+     "name": "Road to Area 51",
+     "players": 81678,
+     "stage": "rising",
+     "trend7": 236.4,
+     "ageDays": 30,
+     "like": 94.3
+    },
+    {
+     "id": 10777975337,
+     "name": "Cross Country",
+     "players": 17440,
+     "stage": "rising",
+     "trend7": 375.0,
+     "ageDays": 25,
+     "like": 82.7
+    },
+    {
+     "id": 10770526777,
+     "name": "100 Miles Down the River",
+     "players": 12665,
+     "stage": "fading",
+     "trend7": -44.6,
+     "ageDays": 64,
+     "like": 95.3
+    }
+   ]
+  },
+  {
+   "id": "do-it-to-everything",
+   "rank": 4,
+   "title": "\"Do X to everything\" incremental",
+   "workingName": "Melt Every Snowman",
+   "cats": [
+    "inc"
+   ],
+   "hook": "every, melt, burn, flood, clean",
+   "pitch": "A simple satisfying goal across the whole map: melt every snowman in a frozen town. Each melted snowman pays coins; upgrade from a hairdryer to a flamethrower to a sun ray. A winter theme fits the season right now.",
+   "loop": [
+    "Melt → coins",
+    "Upgrade heat tool and range",
+    "Unlock bigger, tougher snowmen and new towns",
+    "Leaderboard: % of the world melted"
+   ],
+   "confidence": "Medium",
+   "build": "Easy · 1–2 weeks",
+   "target": "~7K players is typical; the satisfying ones reach 8–20K",
+   "evidence": [
+    "Burn Every Pixel (+82% in a week), Flood a House (96% likes, rising), Clean a Pool! (20.8K) and Hammer Million Nails (+120%) all use this format.",
+    "20 incremental games under 4 months old have 3K+ players, and no game dominates (top game 16%)."
+   ],
+   "risks": [
+    "Incremental overall is down 30% this week, so it's a crowded field with a smaller ceiling.",
+    "Easy to make means easy to copy, so polish (sounds, particles) is your edge."
+   ],
+   "tips": [
+    "The very first action must feel great: particles, sound, numbers flying.",
+    "A seasonal theme gives a launch window, but plan a non-winter world for January."
+   ],
+   "competitors": [
+    {
+     "id": 10776973448,
+     "name": "Burn Every Pixel",
+     "players": 8172,
+     "stage": "rising",
+     "trend7": 82.3,
+     "ageDays": 29,
+     "like": 93.7
+    },
+    {
+     "id": 10774945867,
+     "name": "Flood a House",
+     "players": 12876,
+     "stage": "rising",
+     "trend7": 26.4,
+     "ageDays": 39,
+     "like": 96.4
+    },
+    {
+     "id": 10774538332,
+     "name": "Clean a Pool!",
+     "players": 20787,
+     "stage": "steady",
+     "trend7": null,
+     "ageDays": 41,
+     "like": 83.7
+    },
+    {
+     "id": 10776574667,
+     "name": "Hammer Million Nails",
+     "players": 4421,
+     "stage": "rising",
+     "trend7": 120.2,
+     "ageDays": 31,
+     "like": 72.3
+    },
+    {
+     "id": 10775296835,
+     "name": "+1 Heat a Knife",
+     "players": 7191,
+     "stage": "rising",
+     "trend7": 33.7,
+     "ageDays": 37,
+     "like": 86.5
+    }
+   ]
+  },
+  {
+   "id": "crash-sim",
+   "rank": 5,
+   "title": "Hyper-realistic crash sim, but well made",
+   "workingName": "Realistic Train Derailments",
+   "cats": [
+    "phys",
+    "drive"
+   ],
+   "hook": "realistic, crash, damage",
+   "pitch": "Set up tracks, speed and obstacles, then watch trains derail with detailed physics and damage. Players share their best crashes; unlock new trains, bridges and weather.",
+   "loop": [
+    "Build a track / ramp",
+    "Launch → watch damage",
+    "Earn from destruction score",
+    "Unlock trains, maps, slow-motion replay"
+   ],
+   "confidence": "Medium",
+   "build": "Hard · 4–8 weeks (physics + damage)",
+   "target": "~8.6K players is typical for new Physics hits",
+   "evidence": [
+    "Hyper Realistic Ragdoll is at 72K and still rising.",
+    "Real Plane Damage reached 18.6K in 23 days; Realistic Bike Crashes 15K in 20 days.",
+    "16 physics games under 4 months old have 3K+ players, but average likes are only 81% (Ragdoll Prison is at 58%). Players want this and most versions are mediocre, which is a quality gap."
+   ],
+   "risks": [
+    "Hardest to build well; performance on phones matters.",
+    "Growth in the category is flat (+4%)."
+   ],
+   "tips": [
+    "Slow-motion replay and a share button are what make it spread.",
+    "Make sure it runs smoothly on phones, where most players are."
+   ],
+   "competitors": [
+    {
+     "id": 10773618503,
+     "name": "Hyper Realistic Ragdoll",
+     "players": 72122,
+     "stage": "rising",
+     "trend7": 32.1,
+     "ageDays": 47,
+     "like": 91.6
+    },
+    {
+     "id": 10778312932,
+     "name": "Real Plane Damage",
+     "players": 18610,
+     "stage": "steady",
+     "trend7": null,
+     "ageDays": 23,
+     "like": 89.4
+    },
+    {
+     "id": 10778887318,
+     "name": "Realistic Bike Crashes",
+     "players": 15365,
+     "stage": "steady",
+     "trend7": 23.4,
+     "ageDays": 20,
+     "like": 77.5
+    },
+    {
+     "id": 10780320827,
+     "name": "Ragdoll Prison",
+     "players": 17939,
+     "stage": "new",
+     "trend7": null,
+     "ageDays": 13,
+     "like": 57.9
+    }
+   ]
+  },
+  {
+   "id": "brain-duel",
+   "rank": 6,
+   "title": "Quick-fire 1v1 brain duel",
+   "workingName": "Emoji Duel",
+   "cats": [
+    "puzzle",
+    "party"
+   ],
+   "hook": "duel, quiz, word, think",
+   "pitch": "Two players race to guess a movie, song or phrase from emoji clues. Best of five, ranked ladder, custom emoji packs. Fast rounds, easy to understand, very clip-able.",
+   "loop": [
+    "Matchmake 1v1 → 5 quick rounds",
+    "Win → rank up",
+    "Unlock emoji packs and themes",
+    "Friends mode / private rooms"
+   ],
+   "confidence": "Medium",
+   "build": "Easy–Medium · 2–3 weeks",
+   "target": "~4.5K players is typical; a smaller ceiling, but a cheap bet",
+   "evidence": [
+    "Think Fast! Word Duel is up 174% in a week (22 days old).",
+    "Chess Battle is up 110%.",
+    "Puzzle & Strategy is the least concentrated category: the biggest game has only 10% of players."
+   ],
+   "risks": [
+    "Smaller audience; the typical new hit is about 4.5K.",
+    "Needs a large clue database from day one."
+   ],
+   "tips": [
+    "Keep each round under 20 seconds.",
+    "Use your own clue sets; don't rely on copyrighted movie stills or images."
+   ],
+   "competitors": [
+    {
+     "id": 10778659040,
+     "name": "Think Fast! Word Duel",
+     "players": 4981,
+     "stage": "rising",
+     "trend7": 173.8,
+     "ageDays": 22,
+     "like": 87.8
+    },
+    {
+     "id": 10775514530,
+     "name": "Chess Battle",
+     "players": 3343,
+     "stage": "rising",
+     "trend7": 110.1,
+     "ageDays": 36,
+     "like": 86.0
+    }
+   ]
+  }
+ ],
+ "avoid": [
+  {
+   "title": "Steal-a-Thing",
+   "why": "Steal An Egg alone holds 77% of the category; the top 3 hold 96%."
+  },
+  {
+   "title": "Roleplay & Life Sim / Hangout",
+   "why": "Down 31–35% this week, and the top 3 games hold 71–76% of players."
+  },
+  {
+   "title": "Action RPG",
+   "why": "Anime Pixel Legends holds 67% of the category; big games here also take months to build."
+  }
+ ]
+}

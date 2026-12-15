@@ -165,6 +165,27 @@ input.q,select.q{width:100%;background:rgba(12,12,14,.6);border:1px solid var(--
 input.q:focus,select.q:focus{border-color:rgba(255,255,255,.3)}
 select.q{cursor:pointer;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
 select.q option{background:#121214}
+/* ideas */
+.idhead{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}.idnote{flex:1;min-width:240px;font-size:12.5px;color:var(--dim);line-height:1.55}
+.ideas{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.idea{border:1px solid var(--line);background:var(--glass);border-radius:14px;padding:18px 20px}
+.ih{display:flex;align-items:flex-start;gap:14px}.ih h3{font-size:16.5px;font-weight:600;color:var(--hi);line-height:1.3}
+.irank{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:600;color:var(--hi);background:var(--glass3);border:1px solid var(--line2)}
+.iwn{font-size:12.5px;color:var(--dim);margin-top:3px}.iwn b{color:var(--text);font-weight:500}
+.ichips{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ipitch{font-size:14px;line-height:1.65;margin-top:10px;color:var(--text)}
+.icols{display:grid;grid-template-columns:1fr 1.3fr;gap:22px;margin-top:16px}
+.iloop{margin:8px 0 0 18px;font-size:13px;line-height:1.7}.itarget{font-size:13px;margin-top:6px;color:var(--hi)}
+.ilist{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.ilist li{font-size:13px;line-height:1.55;padding-left:16px;position:relative}
+.ilist li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%}
+.ilist.good li::before{background:var(--green)}.ilist.risk li::before{background:var(--red)}.ilist.tps li::before{background:var(--dim)}
+.icomp{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.icomp summary{cursor:pointer;font-size:12.5px;color:var(--dim)}.icomp summary:hover{color:var(--hi)}
+.iact{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.avoid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.avoid div{border:1px solid rgba(248,113,113,.2);background:rgba(248,113,113,.05);border-radius:10px;padding:12px 14px}
+.avoid b{display:block;color:var(--hi);font-size:13.5px;font-weight:600}.avoid span{display:block;font-size:12.5px;color:var(--dim);margin-top:4px;line-height:1.5}
+@media (max-width:980px){.icols{grid-template-columns:1fr}.ih{flex-wrap:wrap}.ichips{margin-left:44px;justify-content:flex-start}}
 /* ---------- right panel ---------- */
 .right{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--line);background:rgba(12,12,14,.5);backdrop-filter:blur(14px)}
 .rtabs{display:flex;gap:18px;padding:16px 20px 0;border-bottom:1px solid var(--line)}
@@ -271,6 +292,7 @@ body.showL .scrim,body.showR .scrim{display:block;position:fixed;inset:0;backgro
     <div class="logo" title="BLOCKWATCH"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></div>
     <div id="tabs">
       <button class="tab on" data-v="table" data-tip="Leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
+      <button class="tab" data-v="ideas" data-tip="Game ideas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button>
       <button class="tab" data-v="opp" data-tip="Opportunities"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></button>
       <button class="tab" data-v="idea" data-tip="Idea checker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button>
       <button class="tab" data-v="cats" data-tip="Categories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></button>
@@ -296,6 +318,7 @@ body.showL .scrim,body.showR .scrim{display:block;position:fixed;inset:0;backgro
           <div class="opts"><button class="tbtn" id="groupBtn">Group by category</button><button class="tbtn" id="proBtn">More columns</button></div></div>
         <div class="activebar" id="activebar"></div>
         <div class="view on" id="v-table"><div class="scroll"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"><tr><td class="loading">Loading live data…</td></tr></tbody></table></div></div>
+        <div class="view" id="v-ideas"><div id="ideasBox" class="pad"></div></div>
         <div class="view" id="v-opp"><div id="oppBox" class="pad"></div></div>
         <div class="view" id="v-idea"><div class="pad">
           <div class="oppnote">Describe your game idea and BLOCKWATCH finds who you'd be up against, whether they're rising or fading, and what success looks like in that space.</div>
@@ -346,6 +369,7 @@ body.showL .scrim,body.showR .scrim{display:block;position:fixed;inset:0;backgro
     <li><b>Stage</b>: New (≤14 days old), Rising (+25% week over week), Steady, Cooling (−10%), Fading (−25%), using 24h averages so day/night swings don't count.</li>
     <li><b>Opportunities</b>: ranks categories for a <i>new</i> game. "Outside top 3" is the players not in the 3 biggest games, which is the realistic market. "New hits" are games under 4 months old with 3K+ players.</li>
     <li><b>Idea checker</b>: pick a category and hook words to see your closest competitors, whether the hook is crowded or hot, and targets to aim for.</li>
+    <li><b>Game ideas</b>: game ideas written in fixed editions from the data, each with evidence, risks, targets and games to study. They only change when a new edition is published.</li>
     <li><b>Analysis findings</b>: numbered takeaways for the selected game, tagged Risk, Watch, Good or Info.</li>
     <li><b>Signals</b>: automatically detected surges, drops, updates, new chart entries, milestones and record highs.</li>
   </ul>
@@ -580,7 +604,7 @@ function cards(){const sv=S.cats; S.cats=new Set(); const ids=new Set(filtered()
     <div class="st"><div><b>${f(gs.reduce((a,g)=>a+g.players,0))}</b><span>playing</span></div><div><b>${gs.length}</b><span>games</span></div><div><b>${lk.length?(lk.reduce((a,g)=>a+g.like,0)/lk.length).toFixed(0)+'%':'—'}</b><span>avg likes</span></div></div>
     <div class="tl">${gs.slice(0,4).map(g=>`<div><span>${esc(g.name.slice(0,30))}</span><span>${f(g.players)}</span></div>`).join('')}</div>
     ${ris.length?`<div class="ris">▲ ${ris.length} rising: ${ris.slice(0,3).map(g=>esc(g.name)).join(', ')}</div>`:''}</div>`;}).join('');}
-document.getElementById('cards').onclick=e=>{const c=e.target.closest('.card'); if(c) toggleCat(c.dataset.c);};
+document.getElementById('cards').onclick=e=>{const c=e.target.closest('.card'); if(!c)return; const k=c.dataset.c; if(S.focus===k&&S.cats.has(k)){S.cats.delete(k); S.focus=null; render();} else focusCat(k);};
 // ---------- svg views ----------
 const tip=document.getElementById('tip');
 function showTip(e,g){tip.style.display='block';tip.innerHTML=`<b>${esc(g.name)}</b><br>${esc(cn(g.cat))}<br>${f(g.players)} playing · 24h ${g.d24h==null?'—':(g.d24h>0?'+':'')+g.d24h+'%'}<br>${g.like==null?'—':g.like+'%'} likes · ${f(g.favs)} favorites<br>${f(g.visits)} visits`;
@@ -635,7 +659,7 @@ function assess(g){const o=[]; const sp=G.filter(x=>x.cat===g.cat), sr=sp.indexO
   if(g.upd) o.push(`<p><span class="k">EVENT</span>The title shows an update or event tag, which may be boosting current numbers.</p>`);
   return o.join('');}
 const meter=(l,v)=>`<div class="meter"><span>${l}</span><div class="trk"><div class="fil" style="width:${v}%"></div></div><span class="n">${v.toFixed(0)}</span></div>`;
-function dossier(){const g=S.sel; if(!g) return; document.getElementById('dossRank').textContent='Rank #'+g.rank;
+function dossier(){ if(S.focus&&S.cats.has(S.focus)){catPanel(S.focus); return;} const g=S.sel; if(!g) return; document.getElementById('dossRank').textContent='Rank #'+g.rank;
   const peers=G.filter(x=>x.cats.includes(g.cat)&&x!==g).slice(0,5), same=g.creator?G.filter(x=>x.creator===g.creator&&x!==g):[];
   const evs=EVENTS.filter(e=>e.id===g.id).slice(0,5);
   const link=g.placeId?`https://www.roblox.com/games/${g.placeId}`:`https://www.roblox.com/discover/?Keyword=${encodeURIComponent(g.name)}`;
@@ -790,7 +814,7 @@ function ideaView(){const c1=document.getElementById('ideaCat').value, c2=docume
     <div><b>${brk!=null?brk.toFixed(0)+' days':'—'}</b><span>typical time to reach 5K players</span></div></div>
    <div class="lbl" style="margin:16px 0 6px">Closest competitors</div>
    <table class="opp"><thead><tr><th class="l">Game</th><th class="l">Stage</th><th>Playing</th><th>Age</th><th>Week</th><th>Likes</th><th>Updates</th></tr></thead><tbody>
-   ${comp.slice(0,25).map(g=>`<tr class="g" data-id="${g.id}"><td class="l"><span class="gname">${esc(g.name)}${kw.length&&kwHit(g)?' <span class="updf">● HOOK MATCH</span>':''}</span><span class="gcre">${esc(g.creator)}</span></td><td class="l">${stageChip(g.stage)}</td><td>${f(g.players)}</td><td>${g.ageDays!=null?(g.ageDays<60?Math.round(g.ageDays)+'d':(g.ageDays/30).toFixed(0)+'mo'):'—'}</td><td>${fc(g.trend7)}</td><td>${g.like!=null?g.like.toFixed(0)+'%':'—'}</td><td class="flat">${g.updateEveryDays?'every '+g.updateEveryDays.toFixed(0)+'d':g.updates14d?g.updates14d+' in 14d':'—'}</td></tr>`).join('')}</tbody></table>
+   ${comp.slice(0,25).map(g=>`<tr class="g" data-id="${g.id}"><td class="l"><span class="gname">${esc(g.name)}${kw.length&&kwHit(g)?' <span class="updf">● HOOK MATCH</span>':''}</span><span class="gcre">${esc(g.creator)}</span></td><td class="l">${stageChip(g.stage)}</td><td>${f(g.players)}</td><td>${g.ageDays!=null?(g.ageDays<60?Math.round(g.ageDays)+'d':(g.ageDays/30).toFixed(0)+'mo'):'—'}</td><td>${fc(g.trend7)}</td><td>${g.like!=null?g.like.toFixed(0)+'%':'—'}</td><td class="flat">${g.updateEveryDays?(g.updateEveryDays<1.5?'daily':'every '+g.updateEveryDays.toFixed(0)+'d'):g.updates14d?g.updates14d+' in 14d':'—'}</td></tr>`).join('')}</tbody></table>
    <div class="note" style="border:none;padding:10px 0">Based on games currently on Roblox's charts, so games that flopped never show up here. Treat "typical new hit" as what success looks like, not what's guaranteed.</div>`;}
 document.getElementById('ideaOut').onclick=e=>{const tr=e.target.closest('tr[data-id]'); if(tr) select(byId(tr.dataset.id));};
 ['ideaCat','ideaCat2'].forEach(id=>document.getElementById(id).onchange=ideaView); document.getElementById('ideaKw').oninput=ideaView;
@@ -815,10 +839,10 @@ function lifeSection(g){ if(MODE!=='live'||!g.stage) return '';
    ${comp.length?`<div class="sect"><span class="lbl">Closest competitors</span><div class="peers">${comp.map(p=>`<div data-id="${p.id}"><span>${esc(p.name)} ${stageChip(p.stage)}</span><span>${f(p.players)}</span></div>`).join('')}</div></div>`:''}`;}
 
 // ================= v2 additions =================
-const VIEW_TITLES={table:'Leaderboard',opp:'Opportunities',idea:'Idea checker',cats:'Categories',map:'Market map'};
+const VIEW_TITLES={ideas:'Game ideas',table:'Leaderboard',opp:'Opportunities',idea:'Idea checker',cats:'Categories',map:'Market map'};
 function strip(){const el=document.getElementById('strip'); const cs=CAT_ORDER.filter(k=>k!=='other'&&k!=='anime').map(catStats);
   el.innerHTML=cs.map(c=>`<button class="sc${S.cats.has(c.k)?' on':''}" data-c="${c.k}"><div class="n">${c.name}</div><div class="v">${f(c.P)}${c.growth!=null?`<span class="${c.growth>=0?'up':'dn'}">${c.growth>=0?'+':''}${c.growth.toFixed(0)}%</span>`:''}</div><span class="vd ${c.verdict}">${c.vtxt}</span></button>`).join('');}
-document.getElementById('strip').onclick=e=>{const b=e.target.closest('.sc'); if(!b)return; const k=b.dataset.c; if(S.cats.has(k)&&S.cats.size===1) S.cats.clear(); else S.cats=new Set([k]); render();};
+document.getElementById('strip').onclick=e=>{const b=e.target.closest('.sc'); if(!b)return; const k=b.dataset.c; if(S.cats.has(k)&&S.cats.size===1){S.cats.clear(); S.focus=null; render();} else focusCat(k);};
 function findingsHtml(g){
   const F=[]; const add=(sev,title,text)=>F.push({sev,title,text}); const cs=catStats(g.cat);
   if(g.stage==='fading') add('risk','Losing players',`Down ${Math.abs(g.trend7??0).toFixed(0)}% on last week${g.offPeak!=null&&g.offPeak>5?` and ${g.offPeak.toFixed(0)}% below its peak`:''}.`);
@@ -844,8 +868,95 @@ function findingsHtml(g){
 document.querySelector('.rtabs').addEventListener('click',e=>{const t=e.target.closest('.rtab'); if(!t)return; rpane(t.dataset.p);});
 function rpane(p){document.querySelectorAll('.rtab').forEach(x=>x.classList.toggle('on',x.dataset.p===p)); document.querySelectorAll('.rpane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));}
 
+// ================= IDEAS (fixed editions) =================
+const IDEAS_BASE='https://raw.githubusercontent.com/RahulDesai1178/Blockwatch/main/ideas/';
+let IDEAS_INDEX=null, IDEAS_ED=null, IDEAS_SEL=null;
+async function loadIdeas(file){
+  try{ if(!IDEAS_INDEX){const r=await fetch(IDEAS_BASE+'index.json?t='+Math.floor(Date.now()/3e5)); IDEAS_INDEX=await r.json();}
+    const ed=file||IDEAS_INDEX.editions[0].file; const r=await fetch(IDEAS_BASE+ed+'?t='+Math.floor(Date.now()/3e5)); IDEAS_ED=await r.json(); IDEAS_SEL=ed;
+  }catch(e){ IDEAS_ED={error:true}; }
+  if(S.view==='ideas') ideasView();}
+const confCls=c=>c==='High'?'g':c==='Medium'?'y':'n';
+function ideasView(){const box=document.getElementById('ideasBox');
+  if(!IDEAS_ED){box.innerHTML='<div class="empty">Loading ideas…</div>'; loadIdeas(); return;}
+  if(IDEAS_ED.error){box.innerHTML='<div class="empty">Couldn\'t load the ideas right now. Check your connection and try again.</div>'; return;}
+  const ed=IDEAS_ED, eds=IDEAS_INDEX.editions;
+  const now=id=>G.find(g=>g.id===id);
+  box.innerHTML=`<div class="idhead"><div><div class="lbl">Edition</div><select class="q" id="edSel" style="width:auto;min-width:220px;margin-top:6px">${eds.map(e=>`<option value="${e.file}"${e.file===IDEAS_SEL?' selected':''}>${esc(e.title)}</option>`).join('')}</select></div>
+     <div class="idnote">Ideas are written in fixed editions so they don't change while you're deciding. Numbers in each edition are frozen at the time it was written; "now" shows today's live count next to them.</div></div>
+   <div class="summary" style="margin-top:14px">${esc(ed.headline)}</div>
+   <div class="ideas">${ed.ideas.map(i=>`<article class="idea">
+     <div class="ih"><span class="irank">${i.rank}</span><div style="min-width:0"><h3>${esc(i.title)}</h3><div class="iwn">Working name: <b>${esc(i.workingName)}</b></div></div>
+       <div class="ichips"><span class="pill ${confCls(i.confidence)}">${esc(i.confidence)} confidence</span><span class="pill n">${esc(i.build)}</span></div></div>
+     <div style="margin:10px 0 2px">${i.cats.map(c=>`<span class="ctag" data-c="${c}">${cn(c)}</span>`).join('')}</div>
+     <p class="ipitch">${esc(i.pitch)}</p>
+     <div class="icols">
+       <div><div class="lbl">Core loop</div><ol class="iloop">${i.loop.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+            <div class="lbl" style="margin-top:14px">Target</div><div class="itarget">${esc(i.target)}</div></div>
+       <div><div class="lbl">Why it could work</div><ul class="ilist good">${i.evidence.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+            <div class="lbl" style="margin-top:14px">Risks</div><ul class="ilist risk">${i.risks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+     </div>
+     <div class="lbl" style="margin-top:14px">Tips</div><ul class="ilist tps">${i.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+     <details class="icomp"><summary>Games to study (${i.competitors.length})</summary>
+       ${i.competitors.map(c=>{const n=now(c.id); return `<div class="dr" data-id="${c.id}"><span class="dn1">${esc(c.name)}</span>${stageChip(c.stage)}<span class="dv">${f(c.players)} then${n?` · <span style="color:var(--hi)">${f(n.players)} now</span>`:''}</span></div>`;}).join('')}</details>
+     <div class="iact"><button class="tbtn" data-chk="${i.id}">Check in Idea checker</button><button class="tbtn" data-catf="${i.cats[0]}">Analyze ${cn(i.cats[0])}</button></div>
+   </article>`).join('')}</div>
+   ${ed.avoid&&ed.avoid.length?`<div class="lbl" style="margin:22px 0 8px">Avoid right now</div><div class="avoid">${ed.avoid.map(a=>`<div><b>${esc(a.title)}</b><span>${esc(a.why)}</span></div>`).join('')}</div>`:''}
+   <div class="note" style="border:none;padding:16px 0 0">${esc(ed.method)} Data as of ${new Date(ed.dataAsOf).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}.</div>`;}
+document.getElementById('ideasBox').addEventListener('change',e=>{if(e.target.id==='edSel'){IDEAS_ED=null; document.getElementById('ideasBox').innerHTML='<div class="empty">Loading…</div>'; loadIdeas(e.target.value);}});
+document.getElementById('ideasBox').addEventListener('click',e=>{
+  const ck=e.target.closest('[data-chk]'); if(ck){const i=IDEAS_ED.ideas.find(x=>x.id===ck.dataset.chk); document.getElementById('ideaCat').value=i.cats[0]||''; document.getElementById('ideaCat2').value=i.cats[1]||''; document.getElementById('ideaKw').value=i.hook||''; switchView('idea'); ideaView(); return;}
+  const cf=e.target.closest('[data-catf]'); if(cf){focusCat(cf.dataset.catf); return;}
+  const t=e.target.closest('.ctag'); if(t){focusCat(t.dataset.c); return;}
+  const d=e.target.closest('.dr[data-id]'); if(d){const g=byId(d.dataset.id); if(g) select(g);}});
+// ================= CATEGORY ANALYSIS PANEL =================
+function focusCat(k){S.cats=new Set([k]); S.focus=k; rpane('doss'); if(narrow()) document.body.classList.add('showR'); render();}
+function catFindings(st){const F=[]; const add=(sev,t,x)=>F.push({sev,t,x});
+  if(st.top1>=45) add('risk','One game dominates',`${esc(st.top.name)} holds ${st.top1.toFixed(0)}% of all players here. A new game competes for the remaining ${f(st.P-st.top.players)}.`);
+  else if(st.top3>=65) add('watch','Top-heavy',`The 3 biggest games hold ${st.top3.toFixed(0)}% of players.`);
+  else add('good','No one owns it',`The biggest game has only ${st.top1.toFixed(0)}% of players; ${f(st.open)} are outside the top 3.`);
+  if(st.growth!=null){ if(st.growth>=15) add('good','Growing',`Players up ${st.growth.toFixed(0)}% week over week.`); else if(st.growth<=-12) add('risk','Shrinking',`Players down ${Math.abs(st.growth).toFixed(0)}% week over week.`);}
+  if(st.hits.length>=8) add('good','New games break in',`${st.hits.length} games under 4 months old reached 3K+ players; a typical one sits around ${f(st.typicalHit)}.`);
+  else if(st.hits.length===0) add('risk','No recent breakouts','No game under 4 months old has reached 3K+ players here.');
+  if(st.fading>st.rising*2&&st.n>=6) add('watch','Trend may be peaking',`${st.fading} games are fading vs ${st.rising} rising.`);
+  else if(st.rising>=5) add('good','Lots of momentum',`${st.rising} games are rising right now.`);
+  if(st.likes!=null&&st.likes<85) add('watch','Quality gap',`Average likes are only ${st.likes.toFixed(0)}%. A well-made game could stand out.`);
+  if(st.updEvery&&st.updEvery<=1.5) add('info','Fast update pace','Successful games here update about daily. Plan your updates before launch.');
+  const ord={risk:0,watch:1,good:2,info:3}; return F.sort((a,b)=>ord[a.sev]-ord[b.sev]);}
+function catPanel(k){const st=catStats(k); const SV={risk:'Risk',watch:'Watch',good:'Good',info:'Info'};
+  const colors=['#fafafa','#a1a1aa','#71717a','#52525b','#3f3f46'];
+  const seg=st.gs.slice(0,5).map((g,i)=>`<i style="width:${g.players/st.P*100}%;background:${colors[i]}"></i>`).join('');
+  const studios={}; st.gs.forEach(g=>{const s=studios[g.creator]||(studios[g.creator]={n:0,p:0}); s.n++; s.p+=g.players;});
+  document.getElementById('dossRank').textContent='Category';
+  document.getElementById('dossier').innerHTML=`<div class="dossier">
+    <button class="clear" id="backGame" style="color:var(--dim)">← Back to game</button>
+    <div style="margin-top:10px"><span class="vd ${st.verdict}">${st.vtxt}</span> <span class="pill ${st.score>=65?'g':st.score>=50?'y':'r'}" style="margin-left:4px">Score ${st.score}</span></div>
+    <h2>${st.name}</h2><div class="by">${esc(CATS[k][1])}</div>
+    <div class="grid2">
+      <div class="cell"><div class="lbl">Playing</div><div class="v">${f(st.P)}</div><div class="s">${st.n} games</div></div>
+      <div class="cell"><div class="lbl">Outside top 3</div><div class="v">${f(st.open)}</div><div class="s">the realistic market</div></div>
+      <div class="cell"><div class="lbl">7D growth</div><div class="v">${fc(st.growth)}</div><div class="s">24h averages</div></div>
+      <div class="cell"><div class="lbl">New hits</div><div class="v">${st.hits.length}</div><div class="s">typical ${f(st.typicalHit)}</div></div>
+    </div>
+    <div class="sect"><span class="lbl">Summary</span><div class="summary">${catStory(st)}</div></div>
+    <div class="sect"><span class="lbl">Findings</span>${catFindings(st).slice(0,5).map((x,i)=>`<div class="fd"><div class="ft"><span class="num">${i+1}.</span>${x.t}<span class="sv ${x.sev}">${SV[x.sev]}</span></div><p>${x.x}</p></div>`).join('')}</div>
+    <div class="sect"><span class="lbl">Who owns the players</span><div class="share">${seg}</div>
+      <div class="legend">${st.gs.slice(0,5).map((g,i)=>`<span><i style="background:${colors[i]}"></i>${esc(g.name.slice(0,22))} ${(g.players/st.P*100).toFixed(0)}%</span>`).join('')}</div></div>
+    <div class="sect"><span class="lbl">Games in this category · ${st.n}</span><div class="peers">${st.gs.slice(0,25).map(g=>`<div data-id="${g.id}"><span>${esc(g.name)} ${stageChip(g.stage)}</span><span>${f(g.players)}${g.trend7!=null?` · <span class="${g.trend7>=0?'up':'dn'}">${g.trend7>=0?'+':''}${g.trend7.toFixed(0)}%</span>`:''}</span></div>`).join('')}${st.n>25?`<div style="cursor:default;color:var(--dim)">+${st.n-25} more in the leaderboard</div>`:''}</div></div>
+    <div class="sect"><span class="lbl">New games breaking in</span><div class="peers">${st.young.slice(0,6).map(g=>`<div data-id="${g.id}"><span>${esc(g.name)}</span><span>${f(g.players)} · ${Math.round(g.ageDays)}d old</span></div>`).join('')||'<div style="cursor:default">None in the charts</div>'}</div></div>
+    <div class="sect"><span class="lbl">Studios to study</span><div class="peers">${Object.entries(studios).sort((a,b)=>b[1].p-a[1].p).slice(0,5).map(([n,s])=>`<div style="cursor:default"><span>${esc(n||'unknown')}</span><span>${s.n} game${s.n>1?'s':''} · ${f(s.p)}</span></div>`).join('')}</div></div>
+    <div class="sect"><span class="lbl">Targets for a new game</span><div class="kv">
+      <span>Typical new hit</span><span>${f(st.typicalHit)} players</span>
+      <span>Time to reach 5K</span><span>${st.breakout!=null?st.breakout.toFixed(0)+' days':'—'}</span>
+      <span>Update pace</span><span>${st.updEvery?(st.updEvery<1.5?'about daily':'every '+st.updEvery.toFixed(0)+' days'):'—'}</span>
+      <span>Likes to beat</span><span>${st.likes?st.likes.toFixed(0)+'%':'—'}</span></div></div>
+    <button class="btn" id="catIdea">Check an idea in ${st.name}</button></div>`;}
+document.getElementById('dossier').addEventListener('click',e=>{
+  if(e.target.id==='backGame'){S.focus=null; dossier(); return;}
+  if(e.target.id==='catIdea'){document.getElementById('ideaCat').value=S.focus; switchView('idea'); ideaView();}},true);
+
 // ---------- wiring ----------
-function select(g){if(!g)return; S.sel=g; rpane('doss'); if(narrow()) document.body.classList.add('showR'); render();}
+function select(g){if(!g)return; S.sel=g; S.focus=null; rpane('doss'); if(narrow()) document.body.classList.add('showR'); render();}
 function activebar(){const el=document.getElementById('activebar'); const parts=[...S.cats].map(k=>`<span class="tag" data-c="${k}">${cn(k)} ✕</span>`);
   el.classList.toggle('on',parts.length>0); el.innerHTML='Showing: '+parts.join('')+' <button class="clear" id="clrCats">clear</button>';
   el.onclick=e=>{const t=e.target.closest('.tag'); if(t) toggleCat(t.dataset.c); if(e.target.id==='clrCats'){S.cats.clear();render();}};}
@@ -854,8 +965,8 @@ function render(){if(!G.length)return; let rows=filtered(); const k=S.sort;
   syncSeg(); catList(); activebar(); freshLabel(); strip();
   document.getElementById('vt').textContent=VIEW_TITLES[S.view]||''; document.getElementById('vcnt').textContent=['table','map','cats'].includes(S.view)?rows.length+' games':''; document.getElementById('vcnt').style.display=['table','map','cats'].includes(S.view)?'':'none';
   document.getElementById('groupBtn').classList.toggle('on',S.group); document.getElementById('proBtn').classList.toggle('on',S.pro);
-  document.body.classList.toggle('prom',S.pro); document.querySelector('.opts').style.visibility=S.view==='table'?'visible':'hidden'; document.getElementById('activebar').style.display=(S.view==='opp'||S.view==='idea')?'none':'';
-  if(S.view==='opp') oppView(); if(S.view==='table') table(rows); if(S.view==='cats') cards();
+  document.body.classList.toggle('prom',S.pro); document.querySelector('.opts').style.display=S.view==='table'?'':'none'; document.getElementById('activebar').style.display=(S.view==='opp'||S.view==='idea'||S.view==='ideas')?'none':'';
+  if(S.view==='opp') oppView(); if(S.view==='ideas') ideasView(); if(S.view==='table') table(rows); if(S.view==='cats') cards();
   dossier();}
 document.getElementById('tabs').onclick=e=>{const t=e.target.closest('.tab'); if(!t)return; S.view=t.dataset.v;
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t)); document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+S.view)); render();};
