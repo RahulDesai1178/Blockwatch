@@ -286,7 +286,6 @@ td .stg{margin-left:0}
         <button class="tab" data-v="idea">Idea checker</button>
         <button class="tab" data-v="cats">Categories</button>
         <button class="tab" data-v="map">Map</button>
-        <button class="tab" data-v="fresh">Breakout</button>
         <div class="opts"><button class="tbtn" id="groupBtn">Group</button><button class="tbtn" id="proBtn">More cols</button></div>
       </div>
       <div class="activebar" id="activebar"></div>
@@ -302,8 +301,6 @@ td .stg{margin-left:0}
           <label><span class="lbl">Mixed with (optional)</span><select class="q" id="ideaCat2"><option value="">— none —</option></select></label>
           <label style="flex:2"><span class="lbl">Hook words (optional)</span><input class="q" id="ideaKw" placeholder="e.g. throw, animals   or   barber" autocomplete="off"></label></div>
         <div id="ideaOut"></div></div></div></div>
-      <div class="view" id="v-fresh"><div class="chartwrap"><svg id="freshSvg"></svg></div>
-        <div class="note"><b>Breakout index</b> = players online per 1M lifetime visits. Old giants score low; a new hit pulls a crowd before visits pile up, so it scores high.</div></div>
     </section>
 
     <aside class="col right">
@@ -324,7 +321,6 @@ td .stg{margin-left:0}
     <li><b>1H / 24H / 7D</b>: change in players compared with 1 hour, 1 day and 1 week ago. Comparing with the same time yesterday removes the day/night swing.</li>
     <li><b>Likes</b>: thumbs-up share of all votes. 95%+ is excellent; under 80% is weak.</li>
     <li><b>Momentum</b>: Rising if up 15%+ over 24h, Falling if down 15%+.</li>
-    <li><b>Breakout index</b>: players now per 1M lifetime visits. High = new game taking off.</li>
     <li><b>Peak time</b>: the hour the game is usually busiest, shown in your local time.</li>
     <li><b>Categories</b>: BLOCKWATCH tags like "Incremental / +1 Sim" or "Hangout & Social". <b>Roblox genre</b> is Roblox's own label.</li>
     <li><b>Opportunity finder</b>: ranks categories for a <i>new</i> game. "Outside top 3" is the players not in the 3 biggest games (the realistic market); "New hits" are games under 4 months old with 3K+ players. Verdicts: Open, Competitive, Dominated (one game has 45%+), Shrinking, Hard to break in.</li>
@@ -519,7 +515,7 @@ document.getElementById('clearAll').onclick=()=>{S.cats.clear();S.mom='';S.size=
 function feed(){let ev=[];
   if(MODE==='live'){ev=EVENTS.slice(0,150).map(e=>({s:e.sev,k:e.kind,id:e.id,t:e.text,m:`${f(e.playing)} playing`,ts:e.ts}));}
   G.forEach(g=>{
-    if(g.fresh>1000&&g.players>10000) ev.push({s:'in',k:'BREAKOUT',id:g.id,t:`${g.name} is a new game taking off`,m:`${f(g.players)} playing with only ${f(g.visits)} lifetime visits`,w:1});
+    if(false) ev.push({s:'in',k:'BREAKOUT',id:g.id,t:`${g.name} is a new game taking off`,m:`${f(g.players)} playing with only ${f(g.visits)} lifetime visits`,w:1});
     if(g.like!=null&&g.like<=76&&g.players>8000) ev.push({s:'dn',k:'RISK',id:g.id,t:`${g.name} has weak ratings (${g.like}%)`,m:`${f(g.players)} playing despite low likes`,w:1});
     if(MODE==='snapshot'&&g.chg!=null&&g.chg>=20) ev.push({s:'hi',k:'RISING',id:g.id,t:`${g.name} up ${g.chg.toFixed(0)}%`,m:`${f(g.players)} playing`,w:2});
   });
@@ -533,7 +529,7 @@ function spark(g){const a=seriesOf(g,24); if(!a)return ''; const v=a.filter(x=>x
   const up=v[v.length-1]>=v[0]; return `<svg class="spark" width="${w}" height="${h}"><polyline points="${pts.join(' ')}" fill="none" stroke="${up?'#46c17a':'#f06366'}" stroke-width="1.3"/></svg>`;}
 // ---------- table ----------
 const COLS=[['rank','#',0,0],['name','Game',1,0],['cat','Category',1,2],['players','Playing',0,0],['d1h','1H',0,2],['d24h','24H',0,0],['d7d','7D',0,2],['like','Likes',0,0],
-  ['visits','Visits',0,1],['favs','Favorites',0,1],['fresh','Breakout',0,1],['peak24h','24h peak',0,1],['updated','Updated',0,1],['mom','Stage',1,2]];
+  ['visits','Visits',0,1],['favs','Favorites',0,1],['peak24h','24h peak',0,1],['updated','Updated',0,1],['mom','Stage',1,2]];
 function row(g,maxP){const sp=spark(g);
   return `<tr class="g${S.sel===g?' sel':''}" data-id="${g.id}">
   <td class="flat">${g.rank}</td>
@@ -543,7 +539,6 @@ function row(g,maxP){const sp=spark(g);
   <td class="nm">${fc(g.d1h)}</td><td>${fc(MODE==='live'?g.d24h:g.chg)}</td><td class="nm">${fc(g.d7d)}</td>
   <td class="${g.like>=95?'up':g.like<80?'dn':''}">${g.like==null?'—':g.like.toFixed(0)+'%'}</td>
   <td class="pro">${f(g.visits)}</td><td class="pro">${f(g.favs)}</td>
-  <td class="pro" style="color:${g.fresh>1000?'var(--amber)':'inherit'}">${f(g.fresh)}</td>
   <td class="pro">${f(g.peak24h)}</td><td class="pro flat">${g.updated?ago(Date.parse(g.updated)/1000):'—'}</td>
   <td class="l nm">${g.stage?stageChip(g.stage):`<span class="mom ${g.mom}">${g.mom==='declining'?'FALLING':g.mom.toUpperCase()}</span>`}</td></tr>`;}
 function table(rows){
@@ -590,14 +585,6 @@ function map(rows){const svg=document.getElementById('mapSvg'); const W=svg.clie
     s+=`<circle data-id="${g.id}" cx="${cx}" cy="${cy}" r="${r}" fill="${momCol[g.mom]}" fill-opacity="${sel?.6:.24}" stroke="${sel?'#fff':momCol[g.mom]}" stroke-width="${sel?2:.9}" style="cursor:pointer"/>`;
     if((g.players>=labelCut||sel)&&!placed.some(([px,py])=>Math.abs(px-cx)<130&&Math.abs(py-cy)<15)){placed.push([cx,cy]); const right=cx>W-170; s+=`<text x="${right?cx-r-5:cx+r+5}" y="${cy+4}" text-anchor="${right?'end':'start'}" style="fill:${sel?'#fff':'#d5dde5'};font-size:12px;pointer-events:none">${esc(g.name.slice(0,22))}</text>`;}});
   svg.innerHTML=s; bindSvg(svg);}
-function fresh(rows){const svg=document.getElementById('freshSvg'); const W=svg.clientWidth||800,H=svg.clientHeight||500; svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  const top=[...rows].filter(g=>g.players>=1000).sort((a,b)=>b.fresh-a.fresh).slice(0,20), lw=Math.min(230,W*.38), bw=W-lw-(W<600?60:130), rowH=Math.min(30,(H-26)/Math.max(top.length,1)), mx=Math.log10(Math.max(top[0]?.fresh||200,200)/100);
-  let s=`<text x="${lw}" y="13" style="letter-spacing:.1em">PLAYERS PER 1M LIFETIME VISITS</text>`;
-  top.forEach((g,i)=>{const y=24+i*rowH,w=Math.max(3,Math.log10(Math.max(g.fresh,101)/100)/mx*bw);
-    s+=`<g data-id="${g.id}" style="cursor:pointer"><text x="${lw-10}" y="${y+rowH/2+4}" text-anchor="end" style="fill:${S.sel===g?'#fff':'#d5dde5'};font-size:12px">${esc(g.name.slice(0,W<600?18:28))}</text>
-    <rect x="${lw}" y="${y+5}" width="${w}" height="${rowH-10}" fill="${momCol[g.mom]}" fill-opacity="${S.sel===g?.95:.55}"/><text x="${lw+w+8}" y="${y+rowH/2+4}" style="fill:#f1f5f9">${f(g.fresh)}</text>
-    ${W<600?'':`<text x="${W-8}" y="${y+rowH/2+4}" text-anchor="end">${f(g.players)} playing</text>`}</g>`;});
-  svg.innerHTML=s; bindSvg(svg);}
 // ---------- dossier chart ----------
 function lineChart(g){
   let pts=[], unit='';
@@ -622,7 +609,6 @@ function assess(g){const o=[]; const sp=G.filter(x=>x.cat===g.cat), sr=sp.indexO
     else o.push(`<p><span class="k">MOMENTUM</span>Steady: within ${Math.abs(g.d24h).toFixed(0)}% of this time yesterday.</p>`);}
   if(g.d7d!=null&&Math.abs(g.d7d)>=25) o.push(`<p><span class="k">TREND</span>${g.d7d>0?'Up':'Down'} ${Math.abs(g.d7d).toFixed(0)}% on a week ago.</p>`);
   if(g.peakHourUTC!=null) o.push(`<p><span class="k">RHYTHM</span>Busiest around ${hourLocal(g.peakHourUTC)} and quietest around ${hourLocal(g.lowHourUTC)} (your time).${g.peak24h&&g.low24h?` Over the last day it swung between ${f(g.low24h)} and ${f(g.peak24h)}.`:''}</p>`);
-  if(g.fresh>1000) o.push(`<p><span class="k">BREAKOUT</span>${f(g.fresh)} players per 1M visits. That's a recent hit: the crowd arrived before the visits piled up.</p>`);
   if(g.like!=null&&g.like>=95) o.push(`<p><span class="k">SENTIMENT</span>${g.like.toFixed(0)}% likes, better than ${pct(AR.like,g.like-0.01).toFixed(0)}% of tracked games.</p>`);
   else if(g.like!=null&&g.like<80) o.push(`<p><span class="k">SENTIMENT</span>${g.like.toFixed(0)}% likes is on the weak end. Watch for drop-off.</p>`);
   if(g.favRate>5) o.push(`<p><span class="k">LOYALTY</span>${g.favRate.toFixed(1)}% of visits ended in a favorite, which points to a strong returning-player base.</p>`);
@@ -642,7 +628,7 @@ function dossier(){const g=S.sel; if(!g) return; document.getElementById('dossRa
       <div class="cell"><div class="lbl">Visits</div><div class="v">${f(g.visits)}</div><div class="s">all time</div></div>
       <div class="cell"><div class="lbl">Favorites</div><div class="v">${f(g.favs)}</div><div class="s">${g.favRate.toFixed(2)}% of visits</div></div>
       <div class="cell"><div class="lbl">Likes</div><div class="v">${g.like==null?'—':g.like.toFixed(0)+'%'}</div><div class="s">${g.up?f(g.up)+' 👍 · '+f(g.down)+' 👎':'thumbs-up share'}</div></div>
-      <div class="cell"><div class="lbl">Breakout</div><div class="v" style="color:${g.fresh>1000?'var(--amber)':'inherit'}">${f(g.fresh)}</div><div class="s">players per 1M visits</div></div>
+      <div class="cell"><div class="lbl">Stage</div><div class="v" style="font-size:15px;margin-top:8px">${g.stage?stageChip(g.stage):'—'}</div><div class="s">${g.ageDays!=null?(g.ageDays<60?Math.round(g.ageDays)+' days old':(g.ageDays/30).toFixed(0)+' months old'):''}</div></div>
     </div>
     <div class="sect"><span class="lbl">Players over time</span>
       <div class="rng" id="rng">${['24h','7d','60d'].map(r=>`<button data-r="${r}" class="${S.range===r?'on':''}">${r.toUpperCase()}</button>`).join('')}</div>${lineChart(g)}</div>
@@ -657,7 +643,7 @@ function dossier(){const g=S.sel; if(!g) return; document.getElementById('dossRa
       <span>On Roblox charts</span><span>${esc((g.charts||[]).filter(c=>!/filters|subscribe/.test(c)).slice(0,3).map(c=>c.replace(/-/g,' ')).join(', ')||'—')}${(g.charts||[]).length>3?' +'+((g.charts||[]).length-3):''}</span></div></div>`:''}
     ${lifeSection(g)}
     <div class="sect"><span class="lbl">Percentile vs tracked games</span>
-      ${meter('Size',pct(AR.players,g.players))}${g.like!=null?meter('Ratings',pct(AR.like,g.like)):''}${meter('Breakout',pct(AR.fresh,g.fresh))}${meter('Loyalty',pct(AR.favRate,g.favRate))}${meter('Momentum',pct(AR.chg,g.d24h??g.chg??0))}</div>
+      ${meter('Size',pct(AR.players,g.players))}${g.like!=null?meter('Ratings',pct(AR.like,g.like)):''}${meter('Loyalty',pct(AR.favRate,g.favRate))}${meter('Momentum',pct(AR.chg,g.d24h??g.chg??0))}</div>
     <div class="sect"><span class="lbl">Analysis</span><div class="assess">${assess(g)}</div></div>
     ${evs.length?`<div class="sect"><span class="lbl">Recent signals</span><div class="peers">${evs.map(e=>`<div><span>${esc(e.kind)}: ${esc(e.text.replace(g.name,'').trim())}</span><span>${ago(e.ts)}</span></div>`).join('')}</div></div>`:''}
     ${same.length?`<div class="sect"><span class="lbl">Same creator</span><div class="peers">${same.map(p=>`<div data-id="${p.id}"><span>${esc(p.name)}</span><span>${f(p.players)}</span></div>`).join('')}</div></div>`:''}
@@ -747,7 +733,7 @@ function deepDive(st){
     <div class="lbl" style="margin:16px 0 6px">Playbook benchmarks</div>
     <div class="bench">
       <div><b>${f(st.typicalHit)}</b><span>players a typical new hit reaches</span></div>
-      <div><b>${st.breakout!=null?st.breakout.toFixed(0)+' days':'—'}</b><span>median time from launch to 5K players</span></div>
+      <div><b>${st.breakout!=null?st.breakout.toFixed(0)+' days':'—'}</b><span>median time to reach 5K players</span></div>
       <div><b>${st.updEvery?'every '+st.updEvery.toFixed(0)+'d':'—'}</b><span>how often successful games update</span></div>
       <div><b>${st.likes?st.likes.toFixed(0)+'%':'—'}</b><span>average likes (your bar to beat)</span></div>
     </div></div>`;}
@@ -781,7 +767,7 @@ function ideaView(){const c1=document.getElementById('ideaCat').value, c2=docume
     <div><b>${hits.length?f(med(hits.map(g=>g.players))):'—'}</b><span>realistic target: a typical new hit (${hits.length} found)</span></div>
     <div><b>${upd?'every '+upd.toFixed(0)+'d':'—'}</b><span>update pace of successful competitors</span></div>
     <div><b>${lk?lk.toFixed(0)+'%+':'—'}</b><span>likes you'll need to match</span></div>
-    <div><b>${brk!=null?brk.toFixed(0)+' days':'—'}</b><span>typical launch → 5K players</span></div></div>
+    <div><b>${brk!=null?brk.toFixed(0)+' days':'—'}</b><span>typical time to reach 5K players</span></div></div>
    <div class="lbl" style="margin:16px 0 6px">Closest competitors</div>
    <table class="opp"><thead><tr><th class="l">Game</th><th class="l">Stage</th><th>Playing</th><th>Age</th><th>Week</th><th>Likes</th><th>Updates</th></tr></thead><tbody>
    ${comp.slice(0,25).map(g=>`<tr class="g" data-id="${g.id}"><td class="l"><span class="gname">${esc(g.name)}${kw.length&&kwHit(g)?' <span class="updf">● HOOK MATCH</span>':''}</span><span class="gcre">${esc(g.creator)}</span></td><td class="l">${stageChip(g.stage)}</td><td>${f(g.players)}</td><td>${g.ageDays!=null?(g.ageDays<60?Math.round(g.ageDays)+'d':(g.ageDays/30).toFixed(0)+'mo'):'—'}</td><td>${fc(g.trend7)}</td><td>${g.like!=null?g.like.toFixed(0)+'%':'—'}</td><td class="flat">${g.updateEveryDays?'every '+g.updateEveryDays.toFixed(0)+'d':g.updates14d?g.updates14d+' in 14d':'—'}</td></tr>`).join('')}</tbody></table>
@@ -798,7 +784,7 @@ function lifeSection(g){ if(MODE!=='live'||!g.stage) return '';
     <span>Age</span><span>${g.ageDays!=null?(g.ageDays<60?Math.round(g.ageDays)+' days':(g.ageDays/30).toFixed(0)+' months'):'—'}</span>
     <span>Week over week</span><span>${fc(g.trend7)}</span>
     <span>Below its peak</span><span>${g.offPeak!=null?Math.max(0,g.offPeak).toFixed(0)+'%':'—'}${g.daysSincePeak?' · peak '+g.daysSincePeak+'d ago':''}</span>
-    <span>Launch → 5K players</span><span>${g.breakoutDays!=null?g.breakoutDays.toFixed(0)+' days':'—'}</span></div></div>
+    <span>Time to reach 5K players</span><span>${g.breakoutDays!=null?g.breakoutDays.toFixed(0)+' days':'—'}</span></div></div>
    <div class="sect"><span class="lbl">Updates</span><div class="kv">
     <span>Updates (last 14 days)</span><span>${g.updates14d??0}${g.updateEveryDays?' · every '+g.updateEveryDays.toFixed(0)+'d':''}</span>
     <span>Typical update impact</span><span>${fc(g.updateImpact)}</span>
@@ -818,14 +804,14 @@ function render(){if(!G.length)return; let rows=filtered(); const k=S.sort;
   syncSeg(); catList(); activebar(); freshLabel();
   document.getElementById('groupBtn').classList.toggle('on',S.group); document.getElementById('proBtn').classList.toggle('on',S.pro);
   document.body.classList.toggle('prom',S.pro); document.querySelector('.opts').style.visibility=S.view==='table'?'visible':'hidden'; document.getElementById('activebar').style.display=(S.view==='opp'||S.view==='idea')?'none':'';
-  if(S.view==='opp') oppView(); if(S.view==='table') table(rows); if(S.view==='cats') cards(); if(S.view==='map') map(rows); if(S.view==='fresh') fresh(rows);
+  if(S.view==='opp') oppView(); if(S.view==='table') table(rows); if(S.view==='cats') cards(); if(S.view==='map') map(rows);
   dossier();}
 document.getElementById('tabs').onclick=e=>{const t=e.target.closest('.tab'); if(!t)return; S.view=t.dataset.v;
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t)); document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+S.view)); render();};
 document.getElementById('groupBtn').onclick=()=>{S.group=!S.group; render();};
 document.getElementById('proBtn').onclick=()=>{S.pro=!S.pro; render();};
 document.getElementById('q').oninput=e=>{S.q=e.target.value; render();};
-addEventListener('resize',()=>{if(S.view==='map'||S.view==='fresh') render();});
+addEventListener('resize',()=>{if(S.view==='map') render();});
 setInterval(freshLabel,30000);
 setInterval(()=>load(false),5*60*1000);   // pull new data every 5 minutes
 load(true);
