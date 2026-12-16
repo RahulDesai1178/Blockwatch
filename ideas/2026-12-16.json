@@ -1,0 +1,899 @@
+{
+ "edition": "2026-12-16",
+ "title": "Ideas · Dec 16, 2026",
+ "dataAsOf": "2026-12-16T23:31Z",
+ "headline": "Egg-hatching tycoons, \"DON'T ___\" co-op challenges and road trips are still the best openings, and their leaders grew 54–171% this week. New this edition: one-block horror and engine-building sims, where games under 3 weeks old already have 11K–24K players.",
+ "method": "Written from 26 days of BLOCKWATCH data: which new games (under 4 months old) reached 3K+ players, which formats are rising week over week, how crowded each category is, and how fast hits fade. The numbers below are frozen as of this edition, so they won't change.",
+ "changes": [
+  "Kept and updated: the egg tycoon, \"DON'T ___\" challenge and road trip ideas. Their leaders grew again (Chop a Tree and Grow an Egg +171%, DON'T TRUST YOUR FRIENDS +101%, Road to Area 51 +91%).",
+  "Added: one-block horror (Horror One Block, 24K players at 16 days), junkyard engine garage (Bike Engine, 18.9K at 14 days) and build-then-launch (Build an AI +79%, Claws in Suits! breakout).",
+  "Dropped: the crash sim (Realistic Bike Crashes −14%, Crash Engine −49% this week) and the 1v1 brain duel (still rising, but typical hits are only ~5K players).",
+  "Action RPG grew 32% this week, but one game now holds 71% of it, so it stays on the avoid list. Fishing is added there too."
+ ],
+ "ideas": [
+  {
+   "id": "hatch-tycoon",
+   "rank": 1,
+   "title": "One action → eggs → critters tycoon",
+   "workingName": "Bounce a Slime, Hatch a Critter",
+   "cats": [
+    "tycoon",
+    "collect",
+    "farm"
+   ],
+   "hook": "slime, hatch, egg, bounce",
+   "pitch": "Players repeat one satisfying physical action (bounce a slime as high as possible). Every bounce drops eggs; eggs hatch critters that make the next bounce stronger. Build a base of conveyors and hatcheries around it.",
+   "loop": [
+    "Bounce → earn eggs",
+    "Hatch eggs → collect critters (rarities)",
+    "Critters boost bounce height → reach new sky zones",
+    "Rebirth for a permanent multiplier"
+   ],
+   "confidence": "High",
+   "build": "Easy–Medium · 2–4 weeks",
+   "target": "~5.8K players is what a typical new tycoon hit reaches; the best are 60K–190K",
+   "evidence": [
+    "Chop a Tree and Grow an Egg is up 171% in a week to 65K players (42 days old, 97.5% likes). It now holds 46% of Farming & Gardening.",
+    "Throw An Egg Into Space averages 75K players and is still rising (+54% week over week).",
+    "Snipe For Animals is holding steady at 186K players after 32 days (96% likes).",
+    "Tycoon grew 21% this week, 17 games under 4 months old have 3K+ players, and the biggest game holds 36%."
+   ],
+   "risks": [
+    "Clones fade fast: Throw Food For Animals and Steal with Spider Arms are both down 48% in a week.",
+    "The winners update about daily. Plan 6–8 small updates (new zone, new critter set) before launch."
+   ],
+   "tips": [
+    "Your title should name the action and the reward in under 6 words.",
+    "Make the first rebirth reachable in under 10 minutes.",
+    "Aim for 95%+ likes: the top three games here sit at 95.6–97.5%."
+   ],
+   "competitors": [
+    {
+     "id": 10774649708,
+     "name": "Chop a Tree and Grow an Egg",
+     "players": 61774,
+     "stage": "rising",
+     "trend7": 171.0,
+     "ageDays": 42,
+     "like": 97.5
+    },
+    {
+     "id": 10775691788,
+     "name": "Throw An Egg Into Space",
+     "players": 59450,
+     "stage": "rising",
+     "trend7": 54.1,
+     "ageDays": 36,
+     "like": 95.6
+    },
+    {
+     "id": 10776692342,
+     "name": "Snipe For Animals",
+     "players": 165580,
+     "stage": "steady",
+     "trend7": 7.5,
+     "ageDays": 32,
+     "like": 95.7
+    },
+    {
+     "id": 10766972131,
+     "name": "Throw Food For Animals",
+     "players": 17938,
+     "stage": "fading",
+     "trend7": -48.0,
+     "ageDays": 89,
+     "like": 93.9
+    },
+    {
+     "id": 10776408857,
+     "name": "Steal with Spider Arms",
+     "players": 8096,
+     "stage": "fading",
+     "trend7": -48.2,
+     "ageDays": 33,
+     "like": 96.4
+    }
+   ]
+  },
+  {
+   "id": "dont-challenge",
+   "rank": 2,
+   "title": "\"DON'T ___\" co-op challenge",
+   "workingName": "DON'T WAKE THE GIANT",
+   "cats": [
+    "surv",
+    "party"
+   ],
+   "hook": "don't, dont",
+   "pitch": "A short co-op run where the whole server has to sneak across a sleeping giant's house. Any noise fills the giant's wake meter; one mistake wakes it and everyone runs. Friends can secretly make noise to troll each other.",
+   "loop": [
+    "Sneak through rooms (5–8 min run)",
+    "Loot items to unlock cosmetics and new houses",
+    "Wake meter = shared tension",
+    "Ending: escape or get caught (funny ragdoll)"
+   ],
+   "confidence": "High",
+   "build": "Easy · 1–3 weeks",
+   "target": "~8.4K players is typical for new Survival & Co-op hits",
+   "evidence": [
+    "DON'T TRUST YOUR FRIENDS doubled this week (+101%) and peaked at 33K players (47 days old). It was 16.7K in the last edition.",
+    "DONT SLIP is up 210% in a week, averaging 19.7K players.",
+    "DON'T BRAKE (+19%) and DONT SWIM (+22%) are both still growing.",
+    "Survival & Co-op grew 22% this week, has 21 new hits, and its biggest game holds only 24%."
+   ],
+   "risks": [
+    "The \"DON'T ___\" naming is getting copied quickly; launch soon or pick a verb nobody has used.",
+    "Short-round games need a reason to replay: unlockable houses or modes."
+   ],
+   "tips": [
+    "The trolling mechanic is what makes clips; design for streamers.",
+    "Keep rounds under 8 minutes."
+   ],
+   "competitors": [
+    {
+     "id": 10773898062,
+     "name": "DON'T TRUST YOUR FRIENDS",
+     "players": 32693,
+     "stage": "rising",
+     "trend7": 101.4,
+     "ageDays": 47,
+     "like": 86.4
+    },
+    {
+     "id": 10776720353,
+     "name": "DONT SLIP",
+     "players": 17940,
+     "stage": "rising",
+     "trend7": 210.2,
+     "ageDays": 32,
+     "like": 89.0
+    },
+    {
+     "id": 10777400233,
+     "name": "DON'T BRAKE",
+     "players": 5716,
+     "stage": "steady",
+     "trend7": 18.6,
+     "ageDays": 29,
+     "like": 93.5
+    },
+    {
+     "id": 10773014494,
+     "name": "DONT SWIM",
+     "players": 4938,
+     "stage": "steady",
+     "trend7": 21.8,
+     "ageDays": 52,
+     "like": 79.9
+    }
+   ]
+  },
+  {
+   "id": "road-trip",
+   "rank": 3,
+   "title": "Co-op road trip to a mysterious destination",
+   "workingName": "Last Gas Station",
+   "cats": [
+    "adventure",
+    "surv"
+   ],
+   "hook": "road, drive, trip, miles",
+   "pitch": "A group drives a beat-up van across an endless strange desert toward a rumored place at the end of the map. Scavenge fuel and parts, repair the van, and survive weird night events. Each run's road is different.",
+   "loop": [
+    "Drive → scavenge stops → repair",
+    "Night events (storms, creatures, mirages)",
+    "Distance milestones unlock van upgrades",
+    "Reach the end → a new region"
+   ],
+   "confidence": "High",
+   "build": "Medium · 3–6 weeks",
+   "target": "~8.4K players is typical for new Adventure hits",
+   "evidence": [
+    "Road to Area 51 averages 79K players after 32 days and is up 91% in a week (94% likes).",
+    "Cross Country is up 80% in a week, averaging 18K players (27 days old).",
+    "Adventure & Story grew 37% this week."
+   ],
+   "risks": [
+    "100 Miles Down the River (same idea on a river) is down 51% in a week at 65 days: these need steady new content.",
+    "Road to Area 51 holds 38% of the category, so don't clone its theme; pick a different destination and vibe."
+   ],
+   "tips": [
+    "Vehicle damage and repair is the satisfying part; make it physical.",
+    "Daily or weekly \"new road\" events keep people coming back."
+   ],
+   "competitors": [
+    {
+     "id": 10776816185,
+     "name": "Road to Area 51",
+     "players": 76925,
+     "stage": "rising",
+     "trend7": 91.1,
+     "ageDays": 32,
+     "like": 94.4
+    },
+    {
+     "id": 10777975337,
+     "name": "Cross Country",
+     "players": 13741,
+     "stage": "rising",
+     "trend7": 79.9,
+     "ageDays": 27,
+     "like": 82.8
+    },
+    {
+     "id": 10770526777,
+     "name": "100 Miles Down the River",
+     "players": 13646,
+     "stage": "fading",
+     "trend7": -51.2,
+     "ageDays": 65,
+     "like": 95.3
+    }
+   ]
+  },
+  {
+   "id": "one-block-horror",
+   "rank": 4,
+   "title": "One-block survival, but scary",
+   "workingName": "One Floorboard Above the Dark",
+   "cats": [
+    "horror",
+    "surv"
+   ],
+   "hook": "block, floorboard, dark, void",
+   "pitch": "Each player starts on a single floating floorboard in total darkness. Clicking it drops random items: planks, a lantern, tools, and sometimes something that should not be there. Grow it into a house with friends before the lights go out; at night things climb up from below.",
+   "loop": [
+    "Click the board → random drops",
+    "Build outward, light the house",
+    "Survive the night as creatures climb up",
+    "Morning: rarer drops and a bigger house"
+   ],
+   "confidence": "Medium",
+   "build": "Easy–Medium · 2–3 weeks",
+   "target": "~12.5K players is typical for new Horror hits, the highest of any category with 5+ new hits",
+   "evidence": [
+    "Horror One Block averages 24K players at just 16 days old and is up 98% in a week.",
+    "One Block Horrors But Gun reached 11K players in 12 days (88% likes).",
+    "Horror grew 31% this week, and its biggest game holds only 28%."
+   ],
+   "risks": [
+    "Only 5 horror games under 4 months old have 3K+ players, so this is a small sample; the format is about 2 weeks old.",
+    "Two one-block horror games already exist; yours needs a clearly different twist (co-op house building)."
+   ],
+   "tips": [
+    "The first scary drop should happen in the first 2 minutes.",
+    "Night length under 5 minutes keeps the fear fun instead of tiring."
+   ],
+   "competitors": [
+    {
+     "id": 10780095983,
+     "name": "Horror One Block",
+     "players": 23514,
+     "stage": "rising",
+     "trend7": 98.4,
+     "ageDays": 16,
+     "like": 85.8
+    },
+    {
+     "id": 10781071412,
+     "name": "One Block Horrors But Gun",
+     "players": 11096,
+     "stage": "new",
+     "trend7": null,
+     "ageDays": 12,
+     "like": 87.7
+    },
+    {
+     "id": 10777508357,
+     "name": "Survive the Liminal Train",
+     "players": 12530,
+     "stage": "steady",
+     "trend7": 1.2,
+     "ageDays": 28,
+     "like": 90.6
+    }
+   ]
+  },
+  {
+   "id": "engine-garage",
+   "rank": 5,
+   "title": "Junkyard engine-building garage",
+   "workingName": "Rust Bucket Garage",
+   "cats": [
+    "drive",
+    "sim",
+    "build"
+   ],
+   "hook": "engine, motor, garage, rebuild",
+   "pitch": "Players rebuild rusty engines from a junkyard part by part (pistons, belts, exhaust), test-fire them on a test stand, then bolt them into odd vehicles like a lawnmower, a go-kart or a bathtub boat. Louder, faster engines unlock bigger projects.",
+   "loop": [
+    "Scavenge parts in the junkyard",
+    "Assemble the engine by hand",
+    "Test-fire → horsepower score",
+    "Race or sell → unlock bigger engines"
+   ],
+   "confidence": "Medium",
+   "build": "Medium · 3–5 weeks",
+   "target": "~7.2K players is typical for new Driving & Vehicles hits",
+   "evidence": [
+    "Bike Engine averages 18.9K players at 14 days old, a new breakout since the last edition.",
+    "Advanced Engine Simulator averages 13.9K players at 18 days old with 94.6% likes.",
+    "Real Plane Damage is up 326% in a week (25.7K average players).",
+    "Driving & Vehicles is the least concentrated big category: the top game holds 11%, and 15 games under 4 months old have 3K+ players."
+   ],
+   "risks": [
+    "Driving & Vehicles as a whole is down 5% this week.",
+    "Bike Engine has only 78% likes, so players punish clunky versions: the assembly must feel good."
+   ],
+   "tips": [
+    "Engine sounds are the whole game: make each part change the sound.",
+    "Show a big horsepower number after each test so players can compare."
+   ],
+   "competitors": [
+    {
+     "id": 10780711325,
+     "name": "Bike Engine",
+     "players": 18890,
+     "stage": "new",
+     "trend7": null,
+     "ageDays": 14,
+     "like": 78.3
+    },
+    {
+     "id": 10779609311,
+     "name": "Advanced Engine Simulator",
+     "players": 10925,
+     "stage": "steady",
+     "trend7": null,
+     "ageDays": 18,
+     "like": 94.6
+    },
+    {
+     "id": 10778312932,
+     "name": "Real Plane Damage",
+     "players": 19856,
+     "stage": "rising",
+     "trend7": 325.8,
+     "ageDays": 25,
+     "like": 89.9
+    },
+    {
+     "id": 10778887318,
+     "name": "Realistic Bike Crashes",
+     "players": 12670,
+     "stage": "cooling",
+     "trend7": -14.2,
+     "ageDays": 22,
+     "like": 77.7
+    }
+   ]
+  },
+  {
+   "id": "build-launch",
+   "rank": 6,
+   "title": "Build it, then launch it",
+   "workingName": "Build a Balloon, Cross the Sky",
+   "cats": [
+    "build",
+    "adventure"
+   ],
+   "hook": "build, balloon, launch, sky",
+   "pitch": "Build a hot-air balloon from parts (basket, burners, sandbags, patches), then launch it across a stormy sky and see how far it gets. Distance pays coins for better parts. Crews of friends can build one giant balloon together.",
+   "loop": [
+    "Build from parts",
+    "Launch → fly as far as possible",
+    "Distance = coins and new parts",
+    "New sky regions and weather"
+   ],
+   "confidence": "Medium",
+   "build": "Medium · 3–4 weeks",
+   "target": "~7.7K players is typical for new Building & Sandbox hits",
+   "evidence": [
+    "Build an AI is up 79% in a week, averaging 50K players (33 days old).",
+    "Claws in Suits! is a new breakout at 24.8K average players with 96.9% likes.",
+    "Building & Sandbox grew 19% this week, its biggest game holds only 17%, and 13 games under 4 months old have 3K+ players.",
+    "Many new builders are poorly rated (Block Building Sandbox 68.5%, Build Your Dreams! 73%), which leaves room for a well-made one."
+   ],
+   "risks": [
+    "Open sandboxes without a goal fade: Build Outdoor Houses! is down 58% in a week.",
+    "Building tools are fiddly on phones; keep parts snap-together."
+   ],
+   "tips": [
+    "The launch moment is the clip: big camera, wind sounds, a distance counter.",
+    "Let players save and share their designs."
+   ],
+   "competitors": [
+    {
+     "id": 10776505075,
+     "name": "Build an AI",
+     "players": 41855,
+     "stage": "rising",
+     "trend7": 79.1,
+     "ageDays": 33,
+     "like": 88.6
+    },
+    {
+     "id": 10772115246,
+     "name": "Claws in Suits!",
+     "players": 20479,
+     "stage": "rising",
+     "trend7": null,
+     "ageDays": 57,
+     "like": 96.9
+    },
+    {
+     "id": 10778556389,
+     "name": "Build Your Dreams!",
+     "players": 15563,
+     "stage": "steady",
+     "trend7": null,
+     "ageDays": 24,
+     "like": 73.1
+    },
+    {
+     "id": 10776404377,
+     "name": "Block Building Sandbox",
+     "players": 17130,
+     "stage": "steady",
+     "trend7": 7.5,
+     "ageDays": 33,
+     "like": 68.5
+    },
+    {
+     "id": 10765718479,
+     "name": "Build a Car to Go Far",
+     "players": 4131,
+     "stage": "steady",
+     "trend7": 17.8,
+     "ageDays": 99,
+     "like": 86.1
+    }
+   ]
+  },
+  {
+   "id": "do-it-to-everything",
+   "rank": 7,
+   "title": "\"Do X to everything\" incremental",
+   "workingName": "Melt Every Snowman",
+   "cats": [
+    "inc"
+   ],
+   "hook": "every, melt, burn, flood, clean",
+   "pitch": "A simple satisfying goal across the whole map: melt every snowman in a frozen town. Each melted snowman pays coins; upgrade from a hairdryer to a flamethrower to a sun ray. A winter theme fits the season right now.",
+   "loop": [
+    "Melt → coins",
+    "Upgrade heat tool and range",
+    "Unlock bigger, tougher snowmen and new towns",
+    "Leaderboard: % of the world melted"
+   ],
+   "confidence": "Medium",
+   "build": "Easy · 1–2 weeks",
+   "target": "~7.9K players is typical; the satisfying ones reach 8–22K",
+   "evidence": [
+    "Clean a Pool! is up 146% in a week, averaging 21.6K players.",
+    "Burn Every Pixel is steady at 8.5K players with 93.5% likes.",
+    "21 incremental games under 4 months old have 3K+ players, and no game dominates (top game 19%)."
+   ],
+   "risks": [
+    "Incremental overall is down 32% this week, so it's a crowded field with a smaller ceiling.",
+    "Easy to make means easy to copy, so polish (sounds, particles) is your edge."
+   ],
+   "tips": [
+    "The very first action must feel great: particles, sound, numbers flying.",
+    "A seasonal theme gives a launch window, but plan a non-winter world for January."
+   ],
+   "competitors": [
+    {
+     "id": 10774538332,
+     "name": "Clean a Pool!",
+     "players": 23679,
+     "stage": "rising",
+     "trend7": 145.8,
+     "ageDays": 43,
+     "like": 84.0
+    },
+    {
+     "id": 10776973448,
+     "name": "Burn Every Pixel",
+     "players": 8066,
+     "stage": "steady",
+     "trend7": 2.1,
+     "ageDays": 31,
+     "like": 93.5
+    },
+    {
+     "id": 10776574667,
+     "name": "Hammer Million Nails",
+     "players": 9176,
+     "stage": "rising",
+     "trend7": 41.9,
+     "ageDays": 32,
+     "like": 73.3
+    }
+   ]
+  }
+ ],
+ "avoid": [
+  {
+   "title": "Steal-a-Thing",
+   "why": "Steal An Egg alone holds 74% of the category; the top 3 hold 98%."
+  },
+  {
+   "title": "Action RPG / Anime",
+   "why": "Up 32% this week, but Anime Pixel Legends holds 71% of Action RPG and 60% of Anime-Inspired. Big games here also take months to build."
+  },
+  {
+   "title": "Fishing",
+   "why": "Up 32% this week, but Fisch holds 54% and the top 3 hold 97%. Only 2 new games have 3K+ players."
+  },
+  {
+   "title": "Plain open sandboxes",
+   "why": "Building is growing, but goal-less builders fade or rate badly: Build Outdoor Houses! is down 58% in a week and Block Building Sandbox has 68.5% likes."
+  }
+ ],
+ "baseline": {
+  "takenAt": 1797463916,
+  "cats": {
+   "arpg": {
+    "players": 1616993,
+    "games": 79,
+    "top": "Anime Pixel Legends",
+    "topId": 10774764208,
+    "top1": 70.9,
+    "top3": 88.2,
+    "newHits": 6
+   },
+   "anime": {
+    "players": 1911637,
+    "games": 36,
+    "top": "Anime Pixel Legends",
+    "topId": 10774764208,
+    "top1": 60.0,
+    "top3": 77.9,
+    "newHits": 6
+   },
+   "rp": {
+    "players": 1102838,
+    "games": 65,
+    "top": "Adopt Me!",
+    "topId": 383310974,
+    "top1": 35.7,
+    "top3": 73.0,
+    "newHits": 5
+   },
+   "hang": {
+    "players": 1006346,
+    "games": 28,
+    "top": "Adopt Me!",
+    "topId": 383310974,
+    "top1": 39.1,
+    "top3": 78.9,
+    "newHits": 1
+   },
+   "steal": {
+    "players": 773681,
+    "games": 7,
+    "top": "Steal An Egg",
+    "topId": 10563114921,
+    "top1": 74.5,
+    "top3": 98.0,
+    "newHits": 1
+   },
+   "collect": {
+    "players": 1272015,
+    "games": 24,
+    "top": "Steal An Egg",
+    "topId": 10563114921,
+    "top1": 45.3,
+    "top3": 70.4,
+    "newHits": 7
+   },
+   "party": {
+    "players": 429567,
+    "games": 57,
+    "top": "Murder Mystery 2",
+    "topId": 66654135,
+    "top1": 36.9,
+    "top3": 50.3,
+    "newHits": 15
+   },
+   "fps": {
+    "players": 620761,
+    "games": 63,
+    "top": "Murder Mystery 2",
+    "topId": 66654135,
+    "top1": 25.5,
+    "top3": 56.1,
+    "newHits": 11
+   },
+   "tycoon": {
+    "players": 518882,
+    "games": 64,
+    "top": "Snipe For Animals",
+    "topId": 10776692342,
+    "top1": 35.8,
+    "top3": 62.8,
+    "newHits": 17
+   },
+   "horror": {
+    "players": 544337,
+    "games": 18,
+    "top": "99 Nights in the Forest",
+    "topId": 7326934954,
+    "top1": 28.1,
+    "top3": 58.8,
+    "newHits": 5
+   },
+   "surv": {
+    "players": 638127,
+    "games": 47,
+    "top": "99 Nights in the Forest",
+    "topId": 7326934954,
+    "top1": 24.0,
+    "top3": 48.5,
+    "newHits": 21
+   },
+   "fish": {
+    "players": 225853,
+    "games": 6,
+    "top": "Fisch",
+    "topId": 5750914919,
+    "top1": 53.9,
+    "top3": 96.6,
+    "newHits": 2
+   },
+   "bg": {
+    "players": 477352,
+    "games": 78,
+    "top": "Jujutsu Shenanigans",
+    "topId": 3508322461,
+    "top1": 18.5,
+    "top3": 36.5,
+    "newHits": 23
+   },
+   "inc": {
+    "players": 475680,
+    "games": 69,
+    "top": "Bee Swarm Simulator",
+    "topId": 601130232,
+    "top1": 18.8,
+    "top3": 39.7,
+    "newHits": 21
+   },
+   "adventure": {
+    "players": 209715,
+    "games": 35,
+    "top": "Road to Area 51",
+    "topId": 10776816185,
+    "top1": 37.6,
+    "top3": 56.0,
+    "newHits": 6
+   },
+   "phys": {
+    "players": 308446,
+    "games": 29,
+    "top": "Hyper Realistic Ragdoll",
+    "topId": 10773618503,
+    "top1": 25.1,
+    "top3": 46.7,
+    "newHits": 19
+   },
+   "td": {
+    "players": 239916,
+    "games": 21,
+    "top": "Anime Adventures",
+    "topId": 3183403065,
+    "top1": 31.5,
+    "top3": 72.8,
+    "newHits": 2
+   },
+   "farm": {
+    "players": 141838,
+    "games": 15,
+    "top": "Chop a Tree and Grow an Egg",
+    "topId": 10774649708,
+    "top1": 46.0,
+    "top3": 78.9,
+    "newHits": 5
+   },
+   "fashion": {
+    "players": 185698,
+    "games": 38,
+    "top": "Dress To Impress",
+    "topId": 5203828273,
+    "top1": 30.6,
+    "top3": 67.7,
+    "newHits": 2
+   },
+   "obby": {
+    "players": 185069,
+    "games": 39,
+    "top": "obby but you shrink every stage",
+    "topId": 4227209361,
+    "top1": 21.1,
+    "top3": 36.0,
+    "newHits": 6
+   },
+   "sport": {
+    "players": 270515,
+    "games": 41,
+    "top": "Volleyball Legends",
+    "topId": 6931042565,
+    "top1": 17.5,
+    "top3": 39.8,
+    "newHits": 12
+   },
+   "build": {
+    "players": 299714,
+    "games": 43,
+    "top": "Build an AI",
+    "topId": 10776505075,
+    "top1": 16.8,
+    "top3": 39.2,
+    "newHits": 13
+   },
+   "rng": {
+    "players": 76441,
+    "games": 12,
+    "top": "Sol's RNG x Ado",
+    "topId": 5361032378,
+    "top1": 49.5,
+    "top3": 77.8,
+    "newHits": 2
+   },
+   "sim": {
+    "players": 132335,
+    "games": 21,
+    "top": "คนใต้เนทีฟ - Native Southerner",
+    "topId": 10775400864,
+    "top1": 26.2,
+    "top3": 67.9,
+    "newHits": 7
+   },
+   "drive": {
+    "players": 224926,
+    "games": 79,
+    "top": "Driving Empire",
+    "topId": 1202096104,
+    "top1": 11.2,
+    "top3": 26.3,
+    "newHits": 15
+   },
+   "puzzle": {
+    "players": 117985,
+    "games": 54,
+    "top": "RoChess!",
+    "topId": 10773907070,
+    "top1": 9.5,
+    "top3": 22.8,
+    "newHits": 9
+   },
+   "mine": {
+    "players": 24833,
+    "games": 5,
+    "top": "The Forge",
+    "topId": 7671049560,
+    "top1": 38.0,
+    "top3": 82.6,
+    "newHits": 2
+   },
+   "music": {
+    "players": 27159,
+    "games": 26,
+    "top": "Symphony Orchestra Simulator",
+    "topId": 10772237634,
+    "top1": 23.9,
+    "top3": 52.6,
+    "newHits": 2
+   },
+   "other": {
+    "players": 17,
+    "games": 7,
+    "top": "Lua Learning",
+    "topId": 537069295,
+    "top1": 29.4,
+    "top3": 70.6,
+    "newHits": 0
+   }
+  },
+  "top10": [
+   10774764208,
+   10563114921,
+   383310974,
+   1686885941,
+   994732206,
+   10776692342,
+   66654135,
+   7326934954,
+   6035872082,
+   7709344486
+  ],
+  "over15k": [
+   10774764208,
+   383310974,
+   10563114921,
+   1686885941,
+   994732206,
+   66654135,
+   10776692342,
+   6035872082,
+   5569032992,
+   7326934954,
+   5750914919,
+   3508322461,
+   7709344486,
+   601130232,
+   6701277882,
+   10776816185,
+   10773618503,
+   3183403065,
+   7219654364,
+   10774649708,
+   3317771874,
+   10775691788,
+   2711375305,
+   5203828273,
+   10323282681,
+   6331902150,
+   3808081382,
+   4227209361,
+   4778845442,
+   6931042565,
+   10701622575,
+   7529591378,
+   10776505075,
+   10770730129,
+   3240075297,
+   7660436108,
+   10777305926,
+   5361032378,
+   10773149360,
+   10773898062,
+   7018190066,
+   10768372261,
+   9469309118,
+   3647333358,
+   10764627709,
+   10780320827,
+   4839802560,
+   10155360168,
+   4658598196,
+   372226183,
+   10774617307,
+   10774538332,
+   1831550657,
+   10780095983,
+   6739698191,
+   1202096104,
+   10774112978,
+   10775233577,
+   10772115246,
+   2668101271,
+   10773416193,
+   10778312932,
+   2619619496,
+   10780711325,
+   7554119808,
+   10776720353,
+   10766972131,
+   10776404377,
+   7436755782,
+   10769941703,
+   8178086002,
+   10769851460,
+   10778556389,
+   767752328,
+   1451439645,
+   10769419495,
+   10777975337,
+   10776415800,
+   10148749921,
+   10778887318,
+   10772471673,
+   10777508357,
+   9294074907,
+   703124385,
+   10775400864
+  ]
+ }
+}
