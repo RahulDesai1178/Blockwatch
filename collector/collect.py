@@ -600,6 +600,18 @@ def main():
     jsave(os.path.join(DATA, "series.json"), series)
     jsave(os.path.join(DATA, "events.json"), events)
     jsave(os.path.join(DATA, "updates.json"), updates)
+    # each game's own description (what the game is about), kept apart from latest.json so that stays small
+    try:
+        about = {}
+        for g in games:
+            d = details.get(g["id"]) or {}
+            desc = re.sub(r"[ \t]+", " ", (d.get("description") or "").replace("\r", "")).strip()
+            desc = re.sub(r"\n{3,}", "\n\n", desc)
+            if desc:
+                about[str(g["id"])] = desc[:2500]
+        jsave(os.path.join(DATA, "about.json"), dict(sorted(about.items())))
+    except Exception as e:
+        err("about.json", e)
     # how much has the market moved since the latest "Game ideas" edition?
     try:
         sys.path.insert(0, HERE)

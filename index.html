@@ -228,6 +228,21 @@ select.q option{background:#121214}
 .rng button.on{background:rgba(255,255,255,.09);color:var(--hi)}
 .summary{font-size:13.5px;line-height:1.65;color:var(--text);padding:12px 14px;border-left:2px solid var(--blue);background:rgba(255,255,255,.03);border-radius:0 10px 10px 0}
 .summary b{color:var(--hi);font-weight:600}
+.about .what{font-size:13.5px;line-height:1.6;color:var(--text)}.about .what b{color:var(--hi);font-weight:600}.about .dim{color:var(--dim)}
+.about .pitch{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--hi);padding:10px 14px;border-left:2px solid var(--blue);background:rgba(255,255,255,.03);border-radius:0 10px 10px 0}
+.about .pitch span{display:block;font-size:11.5px;color:var(--faint);margin-top:4px}
+.about .lbl.sub{display:block;margin:16px 0 8px}.about .lbl.sub em{font-style:normal;color:var(--faint);letter-spacing:.04em;margin-left:6px;text-transform:none}
+.loop{list-style:none;counter-reset:lp;margin:0;padding:0}
+.loop li{counter-increment:lp;position:relative;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim);padding:7px 0}
+.loop li+li::before{content:"";position:absolute;left:10px;top:-7px;height:14px;width:1px;background:var(--line3)}
+.loop .lpn{flex:none;width:21px;height:21px;border-radius:50%;border:1px solid var(--line3);display:grid;place-items:center;font-size:11px;color:var(--dim)}
+.loop .lpn::before{content:counter(lp)}
+.loop li.hit{color:var(--hi)}.loop li.hit .lpn{border-color:var(--green);color:var(--green)}.loop li.hit .lpn::before{content:"✓"}
+.sysw{display:flex;flex-wrap:wrap;gap:6px}.sysc{font-size:12px;padding:4px 10px;border-radius:20px;background:var(--glass2);border:1px solid var(--line2);color:var(--text);cursor:default}
+.about .soc{font-size:13px;color:var(--text)}.about .soc b{color:var(--hi)}
+.ddesc{margin-top:14px;border:1px solid var(--line2);border-radius:10px}.ddesc summary{cursor:pointer;padding:9px 12px;font-size:12.5px;color:var(--dim)}
+.ddesc>div{padding:0 12px 12px;font-size:12.5px;line-height:1.6;color:var(--text);white-space:pre-wrap;max-height:260px;overflow:auto}
+.about .asrc{margin-top:10px;font-size:11.5px;color:var(--faint);line-height:1.5}
 .fd{padding:12px 0;border-bottom:1px solid var(--line)}
 .fd:last-child{border-bottom:none}
 .fd .ft{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--hi)}
@@ -519,6 +534,7 @@ async function loadLive(){
   G=latest.games.map(g=>({...g,players:g.playing,upd:g.event,chg:null}));
   finish();
   getJSON('series.json').then(s=>{SERIES=s; render();}).catch(()=>{});
+  getJSON('about.json').then(a=>{ABOUT=a; render();}).catch(()=>{ABOUT={};});
 }
 function loadSnapshot(){
   const num=s=>{const m=(s||'').match(/([\d.]+)\s*([KMB]?)/); return m? +m[1]*({K:1e3,M:1e6,B:1e9}[m[2]]||1):null;};
@@ -682,6 +698,7 @@ function dossier(){ if(S.focus&&S.cats.has(S.focus)){catPanel(S.focus); return;}
       <div class="cell"><div class="lbl">Likes</div><div class="v">${g.like==null?'—':g.like.toFixed(0)+'%'}</div><div class="s">${g.up?f(g.up)+' 👍 · '+f(g.down)+' 👎':'thumbs-up share'}</div></div>
       <div class="cell"><div class="lbl">Stage</div><div class="v" style="font-size:15px;margin-top:8px">${g.stage?stageChip(g.stage):'—'}</div><div class="s">${g.ageDays!=null?(g.ageDays<60?Math.round(g.ageDays)+' days old':(g.ageDays/30).toFixed(0)+' months old'):''}</div></div>
     </div>
+    ${aboutHtml(g)}
     ${findingsHtml(g)}
     <div class="sect"><span class="lbl">Players over time</span>
       <div class="rng" id="rng">${['24h','7d','60d'].map(r=>`<button data-r="${r}" class="${S.range===r?'on':''}">${r.toUpperCase()}</button>`).join('')}</div>${lineChart(g)}</div>
@@ -855,6 +872,79 @@ const VIEW_TITLES={ideas:'Game ideas',table:'Leaderboard',opp:'Opportunities',id
 function strip(){const el=document.getElementById('strip'); const cs=CAT_ORDER.filter(k=>k!=='other'&&k!=='anime').map(catStats);
   el.innerHTML=cs.map(c=>`<button class="sc${S.cats.has(c.k)?' on':''}" data-c="${c.k}"><div class="n">${c.name}</div><div class="v">${f(c.P)}${c.growth!=null?`<span class="${c.growth>=0?'up':'dn'}">${c.growth>=0?'+':''}${c.growth.toFixed(0)}%</span>`:''}</div><span class="vd ${c.verdict}">${c.vtxt}</span></button>`).join('');}
 document.getElementById('strip').onclick=e=>{const b=e.target.closest('.sc'); if(!b)return; const k=b.dataset.c; if(S.cats.has(k)&&S.cats.size===1){S.cats.clear(); S.focus=null; render();} else focusCat(k);};
+// ================= GAME PROFILE ("what is this game about") =================
+// A small ontology: each category has a typical core loop (steps), and the game's own description (about.json,
+// saved by the collector) is scanned for systems. Steps the developer actually mentions get a check mark;
+// the rest are labelled as typical for the category, so nothing is presented as fact that isn't.
+let ABOUT=null;
+const LOOPS={
+ inc:[['Gain a stat every second',/every second|per second|\+1|tap|click/],['Spend it on upgrades and multipliers',/upgrade|multiplier|boost/],['Unlock new zones',/zone|world|area|island|stage/],['Rebirth for a permanent boost',/rebirth|prestige|ascen/]],
+ steal:[['Buy or collect things for your base',/buy|collect|unlock/],['They earn cash while you play',/earn|cash|money|income|generat/],["Sneak into other players' bases and steal",/steal|rob|sneak/],['Lock and defend your own base',/lock|defend|protect|trap/],['Upgrade, sell or rebirth',/upgrade|sell|rebirth/]],
+ collect:[['Earn coins',/coin|gem|earn|currency/],['Hatch eggs or catch pets',/hatch|egg|catch|tame/],['Equip the best pets for boosts',/equip|boost|multiplier|team/],['Unlock new worlds',/world|island|area|zone/],['Trade and complete the index',/trad|index|collect/]],
+ rng:[['Roll for random items or auras',/roll|spin|rng|gacha|summon|pull/],['Keep or equip the rarest',/rare|rarit|legendary|secret|mythic|equip/],['Boost luck with potions and upgrades',/luck|potion|upgrade/],['Show off rare pulls',/aura|show|flex|title/]],
+ farm:[['Buy seeds',/seed|buy/],['Plant and wait for crops to grow',/plant|grow/],['Harvest and sell',/harvest|sell/],['Unlock better seeds and mutations',/mutation|rare|upgrade|unlock/]],
+ tycoon:[['Buy machines or droppers',/dropper|machine|buy|build/],['Collect income',/income|cash|money|collect|earn/],['Expand with upgrades',/upgrade|expand|unlock/],['Rebirth for a multiplier',/rebirth|prestige/]],
+ hang:[['Join a server and hang out',/hang|chill|vibe|friends|social/],['Chat and show off your avatar',/chat|avatar|outfit|show/],['Use emotes, props or minigames',/emote|prop|minigame|game/],['Come back to see friends',/friend|daily|community/]],
+ rp:[['Pick a role, home or job',/role|house|home|job|family|career/],['Roleplay with other players',/roleplay|rp\b|pretend/],['Earn money from jobs',/job|work|earn|money|cash/],['Customise house, cars and avatar',/custom|decorat|car|vehicle|avatar/]],
+ fashion:[['Get a theme',/theme/],['Build an outfit',/outfit|dress|style|makeup/],['Other players vote',/vote|judge|runway|rate/],['Earn currency to unlock more items',/unlock|earn|vip|item/]],
+ horror:[['Enter a scary place',/scary|horror|creepy|night/],['Explore and complete objectives',/explore|objective|task|escape|find/],['Hide or run from the monster',/hide|run|chase|monster|killer|entity/],['Survive to the end and unlock more',/survive|unlock|ending|level/]],
+ surv:[['Gather resources',/gather|resource|wood|scav|loot/],['Craft tools and shelter',/craft|build|shelter|tool/],['Fight off threats',/zombie|monster|night|enemy|fight|wave/],['Last as long as you can with your team',/survive|day|night|team|friends/]],
+ party:[['Join a round',/round|lobby|match/],['Play a short minigame',/minigame|mini-game|game/],['Win or get eliminated',/win|eliminat|last/],['Earn points, next round',/point|coin|win|reward/]],
+ arpg:[['Fight enemies and do quests',/quest|mission|enemy|mob|fight/],['Gain XP and loot',/xp|level|loot|drop/],['Upgrade weapons and abilities',/weapon|abilit|skill|upgrade|sword|fruit|power/],['Beat bosses, unlock the next area',/boss|raid|dungeon|area|world/]],
+ td:[['Summon units',/summon|unit|tower|banner/],['Place them on the map',/place|deploy|map/],['Hold back waves of enemies',/wave|enemy|defend/],['Earn rewards and upgrade units',/upgrade|evolve|reward|gem/]],
+ bg:[['Pick a character or moveset',/character|moveset|class|style/],['Fight other players',/fight|pvp|combat|battle|kill/],['Earn kills and currency',/kill|earn|coin|cash/],['Unlock new characters and moves',/unlock|new character|abilit|move/]],
+ fps:[['Spawn into a match',/match|round|mode|map/],['Eliminate the other team',/shoot|gun|kill|eliminat|pvp/],['Win rounds, earn XP',/win|xp|level|rank/],['Unlock weapons and skins',/weapon|skin|unlock|gun/]],
+ phys:[['Launch, fall or ragdoll',/ragdoll|launch|fall|fling|physics/],['Cause damage or distance',/damage|distance|break|destroy/],['Earn money from it',/money|cash|earn|coin/],['Upgrade to go further',/upgrade|further|better/]],
+ sport:[['Join a team or match',/team|match/],['Score goals or points',/goal|score|point/],['Win matches and rank up',/win|rank|league/],['Improve skills and cosmetics',/skill|style|cosmetic|upgrade/]],
+ fish:[['Cast your line',/cast|fish/],['Catch fish (rarer in new spots)',/catch|rare|spot|island/],['Sell or collect them',/sell|collect|index/],['Upgrade rod and bait, unlock new waters',/rod|bait|upgrade|island|area/]],
+ obby:[['Run through stages',/stage|level|obby|parkour/],['Avoid obstacles, fall, retry',/obstacle|lava|jump|avoid/],['Hit checkpoints',/checkpoint/],['Finish or skip to harder stages',/finish|skip|win|end/]],
+ drive:[['Pick a vehicle',/car|vehicle|truck|bike/],['Drive, race or drift',/drive|race|drift/],['Earn cash',/cash|money|earn/],['Buy and tune better cars',/buy|tune|upgrade|custom/]],
+ build:[['Get blocks or parts',/block|part|piece/],['Build something',/build|create|design/],['Test it or show it off',/test|show|share|play/],['Unlock more parts',/unlock|new|upgrade/]],
+ mine:[['Dig down',/dig|mine|drill/],['Find ores and gems',/ore|gem|crystal|rare/],['Sell them for cash',/sell|cash|money/],['Upgrade pickaxe and backpack, go deeper',/pickaxe|drill|backpack|upgrade|deeper/]],
+ puzzle:[['Get a puzzle or scenario',/puzzle|level|scenario/],['Plan and solve it',/solve|think|plan|strategy/],['Unlock the next level',/unlock|next|level/]],
+ music:[['Pick a song',/song|music|track/],['Perform or hit the notes',/note|perform|play|dj|sing/],['Score and rank up',/score|rank|combo/],['Unlock songs and instruments',/unlock|instrument/]],
+ adventure:[['Explore the world',/explore|world|map|adventure/],['Follow the story or clues',/story|clue|chapter|quest/],['Find items, solve puzzles',/find|item|puzzle|secret/],['Reach the next chapter or ending',/chapter|ending|next/]],
+ sim:[['Do the main activity',/./],['Earn currency',/earn|cash|money|coin/],['Upgrade your tools',/upgrade|tool/],['Unlock new areas',/unlock|area|world|zone/]],
+};
+// systems a game can have: [label, regex over name + description]
+const SYSTEMS=[
+ ['Pets',/\bpets?\b/],['Eggs & hatching',/\beggs?\b|hatch/],['Trading',/\btrad(e|es|ing)\b/],['Rebirth',/rebirth|prestige|ascen/],
+ ['Upgrades',/upgrade/],['Rolls & luck',/\brolls?\b|\bspin|gacha|summon|\brng\b|\bluck/],['Base',/\bbases?\b|\bplot\b/],['Stealing',/\bsteal|\brob\b/],
+ ['Building',/\bbuild/],['Quests',/quest|mission/],['Bosses',/\bboss/],['Raids & dungeons',/raid|dungeon/],
+ ['Abilities',/abilit|skill|moveset|fruit|power/],['Weapons',/sword|gun|weapon|blade/],['Crafting',/craft/],['New worlds',/world|island|realm|zone/],
+ ['Codes',/\bcodes?\b/],['Daily rewards',/daily|login reward|spin the wheel/],['Events',/\bevents?\b|admin abuse|limited/],['Leaderboards',/leaderboard|top players|global rank/],
+ ['Clans & teams',/\bclan|guild|crew|faction/],['Offline earnings',/offline|afk/],['Cosmetics',/aura|skin|cosmetic|outfit|emote/],['Mutations',/mutation/],
+ ['Story',/\bstory|chapter|lore/],['Index / collection',/\bindex\b|collection/],['Paid boosts',/gamepass|game pass|\bvip\b|premium|2x|x2|robux/],
+];
+const SOCIAL=[['PvP',/\bpvp\b|fight (other )?players|kill (other )?players|duel|battle other/],['Co-op',/co-?op|team ?up|(play|work|survive|fight) (together|with (your )?friends)|squad|party up/],['Trading',/\btrad(e|es|ing)\b/],['Roleplay',/roleplay|\brp\b/]];
+const tidy=s=>s.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{2B00}-\u{2BFF}]/gu,'').replace(/[ \t]+/g,' ').trim();
+// the first line of the description that reads like a pitch, not an update log or a "like the game" plea
+function pitchOf(desc){
+  const lines=desc.split(/\n+/).map(tidy).filter(Boolean);
+  const bad=/\b(upd(ate)?|patch|v\d|codes?|like|favou?rite|fav\b|thumbs|group|discord|twitter|youtube|tiktok|credits?|thanks?|thank you|join|follow|release|copyright|disclaimer|inspired by|not affiliated)\b|^[\W\d_]+$|^[^a-z]*$/i;
+  const ok=lines.filter(l=>l.length>=25&&!bad.test(l));
+  let p=(ok[0]||'').replace(/^[-–•*>\s]+/,'');
+  if(p.length>240) p=p.slice(0,240).replace(/\s+\S*$/,'')+'…';
+  return p;}
+function hitText(desc,rx){const m=desc.match(new RegExp('[^.!?\\n]{0,60}'+rx.source+'[^.!?\\n]{0,60}','i')); return m?tidy(m[0]):'';}
+function aboutHtml(g){
+  const desc=(ABOUT&&ABOUT[g.id])||'', hay=(g.raw||g.name)+'\n'+desc, low=hay.toLowerCase();
+  const k=g.cat in LOOPS?g.cat:(g.cats.find(c=>c in LOOPS)||'sim'), loop=LOOPS[k];
+  const pitch=desc?pitchOf(desc):'';
+  const steps=loop.map(([t,rx])=>{const hit=!!desc&&rx.source!=='.'&&rx.test(low); return `<li class="${hit?'hit':''}" title="${hit?esc('Mentioned: “'+hitText(hay,rx)+'”'):'Typical for '+cn(k)+' games'}"><span class="lpn"></span>${t}</li>`;}).join('');
+  const nHit=desc?loop.filter(([t,rx])=>rx.source!=='.'&&rx.test(low)).length:0;
+  const sys=SYSTEMS.filter(([,rx])=>rx.test(low)).map(([l,rx])=>`<span class="sysc" title="${esc('“'+hitText(hay,rx)+'”')}">${l}</span>`);
+  const soc=SOCIAL.filter(([,rx])=>rx.test(low)).map(([l])=>l);
+  const also=g.cats.filter(c=>c!==k&&CATS[c]).map(cn);
+  const src=!ABOUT?'Loading the developer description…':!desc?'No developer description yet. It is saved on each collector run, so this fills in within ~10 minutes of a game being tracked.':`Loop steps with ✓ are mentioned in the developer's own description; the rest are typical for ${cn(k)} games.`;
+  return `<div class="sect about"><span class="lbl">About this game</span>
+    <div class="what"><b>${cn(k)}</b>${also.length?` with ${also.join(', ')} elements`:''}: ${esc(CATS[k][1])}${g.genre2||g.genre1?` <span class="dim">Roblox files it under ${esc([g.genre1,g.genre2].filter(Boolean).join(' › '))}.</span>`:''}</div>
+    ${pitch?`<div class="pitch">“${esc(pitch)}”<span>— from the game's description</span></div>`:''}
+    <div class="lbl sub">Core gameplay loop${desc?` <em>${nHit}/${loop.length} confirmed</em>`:''}</div><ol class="loop">${steps}</ol>
+    ${sys.length?`<div class="lbl sub">Systems mentioned</div><div class="sysw">${sys.join('')}</div>`:''}
+    <div class="lbl sub">Social</div><div class="soc">${g.maxPlayers?`Up to <b>${g.maxPlayers}</b> players per server`:'Server size unknown'}${soc.length?' · '+soc.join(' · '):''}</div>
+    ${desc?`<details class="ddesc"><summary>Developer's full description</summary><div>${esc(tidy(desc.replace(/\n/g,'\u0001')).replace(/\u0001/g,'\n'))}</div></details>`:''}
+    <div class="asrc">${src}</div></div>`;}
 function findingsHtml(g){
   const F=[]; const add=(sev,title,text)=>F.push({sev,title,text}); const cs=catStats(g.cat);
   if(g.stage==='fading') add('risk','Losing players',`Down ${Math.abs(g.trend7??0).toFixed(0)}% on last week${g.offPeak!=null&&g.offPeak>5?` and ${g.offPeak.toFixed(0)}% below its peak`:''}.`);
