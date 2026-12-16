@@ -237,6 +237,7 @@ select.q option{background:#121214}
 .loop li+li::before{content:"";position:absolute;left:10px;top:-7px;height:14px;width:1px;background:var(--line3)}
 .loop .lpn{flex:none;width:21px;height:21px;border-radius:50%;border:1px solid var(--line3);display:grid;place-items:center;font-size:11px;color:var(--dim)}
 .loop .lpn::before{content:counter(lp)}
+.loop.dev li.hit .lpn::before{content:counter(lp)}
 .loop li.hit{color:var(--hi)}.loop li.hit .lpn{border-color:var(--green);color:var(--green)}.loop li.hit .lpn::before{content:"✓"}
 .sysw{display:flex;flex-wrap:wrap;gap:6px}.sysc{font-size:12px;padding:4px 10px;border-radius:20px;background:var(--glass2);border:1px solid var(--line2);color:var(--text);cursor:default}
 .about .soc{font-size:13px;color:var(--text)}.about .soc b{color:var(--hi)}
@@ -922,28 +923,37 @@ const tidy=s=>s.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u
 function pitchOf(desc){
   const lines=desc.split(/\n+/).map(tidy).filter(Boolean);
   const bad=/\b(upd(ate)?|patch|v\d|codes?|like|favou?rite|fav\b|thumbs|group|discord|twitter|youtube|tiktok|credits?|thanks?|thank you|join|follow|release|copyright|disclaimer|inspired by|not affiliated)\b|^[\W\d_]+$|^[^a-z]*$/i;
-  const ok=lines.filter(l=>l.length>=25&&!bad.test(l));
+  const ok=lines.filter(l=>l.length>=25&&!bad.test(l)&&!/:\s*$/.test(l)&&!(/^welcome to\b/i.test(l)&&l.length<70));
   let p=(ok[0]||'').replace(/^[-–•*>\s]+/,'');
   if(p.length>240) p=p.slice(0,240).replace(/\s+\S*$/,'')+'…';
   return p;}
+// a "How to play:" / "Gameplay:" list in the description is the developer's own loop
+function howToPlay(desc){
+  const lines=desc.split(/\n/).map(tidy); const i=lines.findIndex(l=>/^(how to play|gameplay|how it works|how do i play)\b.{0,12}$/i.test(l.replace(/[:!\-–]+\s*$/,'').trim()));
+  if(i<0) return []; const out=[];
+  for(const l of lines.slice(i+1)){ if(!l){ if(out.length) break; else continue; } if(/:\s*$/.test(l)&&out.length) break; out.push(l.replace(/^[-–•*>\d.)\s]+/,'')); if(out.length>=8) break; }
+  return out.filter(l=>l.length>=3&&l.length<=140);}
 function hitText(desc,rx){const m=desc.match(new RegExp('[^.!?\\n]{0,60}'+rx.source+'[^.!?\\n]{0,60}','i')); return m?tidy(m[0]):'';}
 function aboutHtml(g){
   const desc=(ABOUT&&ABOUT[g.id])||'', hay=(g.raw||g.name)+'\n'+desc, low=hay.toLowerCase();
   const k=g.cat in LOOPS?g.cat:(g.cats.find(c=>c in LOOPS)||'sim'), loop=LOOPS[k];
   const pitch=desc?pitchOf(desc):'';
+  const how=desc?howToPlay(desc):[];
+  const pitchShown=pitch&&!how.some(h=>pitch.includes(h)||h.includes(pitch));
   const steps=loop.map(([t,rx])=>{const hit=!!desc&&rx.source!=='.'&&rx.test(low); return `<li class="${hit?'hit':''}" title="${hit?esc('Mentioned: “'+hitText(hay,rx)+'”'):'Typical for '+cn(k)+' games'}"><span class="lpn"></span>${t}</li>`;}).join('');
   const nHit=desc?loop.filter(([t,rx])=>rx.source!=='.'&&rx.test(low)).length:0;
   const sys=SYSTEMS.filter(([,rx])=>rx.test(low)).map(([l,rx])=>`<span class="sysc" title="${esc('“'+hitText(hay,rx)+'”')}">${l}</span>`);
   const soc=SOCIAL.filter(([,rx])=>rx.test(low)).map(([l])=>l);
   const also=g.cats.filter(c=>c!==k&&CATS[c]).map(cn);
-  const src=!ABOUT?'Loading the developer description…':!desc?'No developer description yet. It is saved on each collector run, so this fills in within ~10 minutes of a game being tracked.':`Loop steps with ✓ are mentioned in the developer's own description; the rest are typical for ${cn(k)} games.`;
+  const src0=!ABOUT?'Loading the developer description…':!desc?'No developer description yet. It is saved on each collector run, so this fills in within ~10 minutes of a game being tracked.':`Loop steps with ✓ are mentioned in the developer's own description; the rest are typical for ${cn(k)} games.`, src=src0;
   return `<div class="sect about"><span class="lbl">About this game</span>
     <div class="what"><b>${cn(k)}</b>${also.length?` with ${also.join(', ')} elements`:''}: ${esc(CATS[k][1])}${g.genre2||g.genre1?` <span class="dim">Roblox files it under ${esc([g.genre1,g.genre2].filter(Boolean).join(' › '))}.</span>`:''}</div>
-    ${pitch?`<div class="pitch">“${esc(pitch)}”<span>— from the game's description</span></div>`:''}
-    <div class="lbl sub">Core gameplay loop${desc?` <em>${nHit}/${loop.length} confirmed</em>`:''}</div><ol class="loop">${steps}</ol>
+    ${pitchShown?`<div class="pitch">“${esc(pitch)}”<span>— from the game's description</span></div>`:''}
+    ${how.length>=2?`<div class="lbl sub">How to play <em>from the developer</em></div><ol class="loop dev">${how.map(h=>`<li class="hit"><span class="lpn"></span>${esc(h)}</li>`).join('')}</ol>`:''}
+    <div class="lbl sub">${how.length>=2?'Typical '+cn(k)+' loop':'Core gameplay loop'}${desc?` <em>${nHit}/${loop.length} confirmed</em>`:''}</div><ol class="loop">${steps}</ol>
     ${sys.length?`<div class="lbl sub">Systems mentioned</div><div class="sysw">${sys.join('')}</div>`:''}
     <div class="lbl sub">Social</div><div class="soc">${g.maxPlayers?`Up to <b>${g.maxPlayers}</b> players per server`:'Server size unknown'}${soc.length?' · '+soc.join(' · '):''}</div>
-    ${desc?`<details class="ddesc"><summary>Developer's full description</summary><div>${esc(tidy(desc.replace(/\n/g,'\u0001')).replace(/\u0001/g,'\n'))}</div></details>`:''}
+    ${desc?`<details class="ddesc"><summary>Developer's full description</summary><div>${esc(desc.split('\n').map(tidy).join('\n').replace(/\n{3,}/g,'\n\n'))}</div></details>`:''}
     <div class="asrc">${src}</div></div>`;}
 function findingsHtml(g){
   const F=[]; const add=(sev,title,text)=>F.push({sev,title,text}); const cs=catStats(g.cat);
