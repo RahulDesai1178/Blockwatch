@@ -1,0 +1,960 @@
+{
+ "edition": "2026-12-24",
+ "title": "Ideas · Dec 24, 2026",
+ "dataAsOf": "2026-12-24T23:28Z",
+ "headline": "Egg tycoons exploded again: Chop a Tree and Grow an Egg went from 228K to 365K average players in a day, and Tycoon is up 77% in a week. Ragdoll crash games are the new rising format, with Crash Down a Hill up 563% and Half Ragdoll at 30.5K players after 11 days.",
+ "method": "Written from 34 days of BLOCKWATCH data: which new games (under 4 months old) reached 3K+ players, which formats are rising week over week, how crowded each category is, and how fast hits fade. \"Average players\" and \"typical\" use the 24-hour average; \"typical\" is the median of new hits in that category. The numbers below are frozen as of this edition, so they won't change.",
+ "changes": [
+  "Market: Farming & Gardening is up 233% in a week and Fishing 92% (Fisch rose from 166K to 306K average players in a day and is back in the top 10). Tycoon is up 77%, Collecting 51%, Steal-a-Thing 40%. Murder Mystery 2 cooled again to 244K, so it now holds only 36% of Party.",
+  "Added: ragdoll crash game (#2), based on Crash Down a Hill (+563% in a week, 33.5K), the new Half Ragdoll (30.5K at 11 days) and Hyper Realistic Ragdoll (106K, +47%).",
+  "Moved: job sim rises from #7 to #3 (Sneaky Thief +323%, 911 operator simulator +377%, new Superhero Sim at 16.7K). Egg tycoon stays #1; trolling escape, tower defense and million-smash slide to #4–#6 as their growth slows; thrift styling drops from #2 to #7 (Thrift Off! 72.4K → 64.1K).",
+  "Dropped: co-op road trip. Road to Area 51 is flat (+1% in a week) and fell from 94.0K to 78.6K in a day, and Hideout fell from 31.1K to 24.5K."
+ ],
+ "ideas": [
+  {
+   "id": "hatch-tycoon",
+   "rank": 1,
+   "title": "One action → eggs → critters tycoon",
+   "workingName": "Bounce a Slime, Hatch a Critter",
+   "cats": [
+    "tycoon",
+    "collect"
+   ],
+   "hook": "slime, hatch, egg, bounce",
+   "pitch": "Players repeat one satisfying physical action (bounce a slime as high as possible). Every bounce drops eggs; eggs hatch critters that make the next bounce stronger. Build a base of conveyors and hatcheries around it.",
+   "loop": [
+    "Bounce → earn eggs",
+    "Hatch eggs → collect critters (rarities)",
+    "Critters boost bounce height → reach new sky zones",
+    "Rebirth for a permanent multiplier"
+   ],
+   "confidence": "High",
+   "build": "Easy–Medium · 2–4 weeks",
+   "target": "~7.2K players is what a typical new tycoon hit averages; the best are 98K–365K",
+   "evidence": [
+    "Chop a Tree and Grow an Egg went from 228K to 365K average players in a day (+385% in a week, 50 days old, 97.6% likes).",
+    "Throw An Egg Into Space rose to 98.4K average players (+40% in a week, 95.9% likes), and Build an Army! is up 245% in a week to 18.9K (98.4% likes).",
+    "Tycoon players rose 77% week over week, and 22 games under 4 months old now have 3K+ players (up from 18)."
+   ],
+   "risks": [
+    "The category is getting owned: Chop a Tree and Grow an Egg now holds 42% of Tycoon (was 29%). Snipe For Animals is cooling (160K, −11% in a week).",
+    "Stay away from a tree or farm theme: Chop a Tree and Grow an Egg holds 80% of Farming & Gardening. Clones still fade fast: Grow Wings! is down 49% in a week."
+   ],
+   "tips": [
+    "Your title should name the action and the reward in under 6 words.",
+    "Make the first rebirth reachable in under 10 minutes.",
+    "Aim for 95%+ likes: the three biggest egg tycoons sit at 95.4–97.6%."
+   ],
+   "competitors": [
+    {
+     "id": 10774649708,
+     "name": "Chop a Tree and Grow an Egg",
+     "players": 374354,
+     "stage": "rising",
+     "trend7": 385.4,
+     "ageDays": 50,
+     "like": 97.6
+    },
+    {
+     "id": 10775691788,
+     "name": "Throw An Egg Into Space",
+     "players": 65734,
+     "stage": "rising",
+     "trend7": 40.4,
+     "ageDays": 44,
+     "like": 95.9
+    },
+    {
+     "id": 10777341527,
+     "name": "Build an Army!",
+     "players": 14216,
+     "stage": "rising",
+     "trend7": 244.8,
+     "ageDays": 37,
+     "like": 98.4
+    },
+    {
+     "id": 10776692342,
+     "name": "Snipe For Animals",
+     "players": 127480,
+     "stage": "cooling",
+     "trend7": -10.8,
+     "ageDays": 40,
+     "like": 95.4
+    },
+    {
+     "id": 10775233577,
+     "name": "Grow Wings!",
+     "players": 8127,
+     "stage": "fading",
+     "trend7": -48.5,
+     "ageDays": 47,
+     "like": 96.3
+    }
+   ]
+  },
+  {
+   "id": "ragdoll-crash",
+   "rank": 2,
+   "title": "Ragdoll crash-down-a-mountain with upgrades",
+   "workingName": "Shopping Cart Avalanche",
+   "cats": [
+    "phys",
+    "drive"
+   ],
+   "hook": "ragdoll, crash, cart, hill, tumble, bones",
+   "pitch": "Players ride a rickety shopping cart down a giant snowy mountain full of ramps, trees and cliffs. The harder and longer you crash, the more coins you earn. Coins buy sturdier carts, rockets, helmets and new mountain routes, and friends can race and knock each other off.",
+   "loop": [
+    "Ride down → crash into everything",
+    "Earn coins for distance, flips and big hits",
+    "Upgrade cart, boosters and ragdoll outfits",
+    "Unlock taller mountains and new routes"
+   ],
+   "confidence": "Medium",
+   "build": "Easy–Medium · 2–4 weeks",
+   "target": "~8.2K players is typical for new Physics hits; the best are 30K–106K",
+   "evidence": [
+    "Crash Down a Hill is up 563% in a week to 33.5K average players at 30 days old.",
+    "Half Ragdoll is a new breakout: 30.5K average players at only 11 days old.",
+    "Hyper Realistic Ragdoll grew 47% in a week to 106K average players (91.5% likes), and Realistic Bike Crashes is up 32% to 17.9K.",
+    "Physics players rose 32% week over week; 22 games under 4 months old have 3K+ players and the biggest holds only 26%."
+   ],
+   "risks": [
+    "Many of these have low likes (Crash Down a Hill 76.7%, Half Ragdoll 75.6%, Ragdoll Prison 63.1%), so players are not fully happy. Upgrades and polish are your edge.",
+    "Plain ragdoll sandboxes fade: Ragdoll Streets is down 32% in a week and Technical Ragdoll MMA down 29%."
+   ],
+   "tips": [
+    "Make every crash look and sound painful-funny: slow-motion on the biggest hit makes clips.",
+    "Show a coin popup for each hit so the reward is clear.",
+    "Let up to 4 friends race the same run."
+   ],
+   "competitors": [
+    {
+     "id": 10778937218,
+     "name": "Crash Down a Hill",
+     "players": 30471,
+     "stage": "rising",
+     "trend7": 563.2,
+     "ageDays": 30,
+     "like": 76.7
+    },
+    {
+     "id": 10773618503,
+     "name": "Hyper Realistic Ragdoll",
+     "players": 85862,
+     "stage": "rising",
+     "trend7": 47.3,
+     "ageDays": 57,
+     "like": 91.5
+    },
+    {
+     "id": 10786821804,
+     "name": "Half Ragdoll",
+     "players": 26596,
+     "stage": "new",
+     "trend7": null,
+     "ageDays": 11,
+     "like": 75.6
+    },
+    {
+     "id": 10778887318,
+     "name": "Realistic Bike Crashes",
+     "players": 12516,
+     "stage": "rising",
+     "trend7": 31.8,
+     "ageDays": 30,
+     "like": 79.7
+    },
+    {
+     "id": 10776189082,
+     "name": "Ragdoll Streets",
+     "players": 4267,
+     "stage": "fading",
+     "trend7": -31.9,
+     "ageDays": 42,
+     "like": 64.2
+    }
+   ]
+  },
+  {
+   "id": "job-sim",
+   "rank": 3,
+   "title": "\"Be a ___\" everyday job simulator",
+   "workingName": "Be a Lighthouse Keeper!",
+   "cats": [
+    "sim",
+    "inc"
+   ],
+   "hook": "be a, job, shift, keeper, lighthouse",
+   "pitch": "Players run a lighthouse on a stormy island: keep the lamp lit, guide ships past the rocks, rescue sailors and fix storm damage. Each shift pays coins for a better lamp, a boat and a bigger island. Friends can share a shift, or one player plays the ship captain.",
+   "loop": [
+    "Start a shift → tasks pop up (lamp, radio, repairs)",
+    "Guide ships safely → coins and a shift rating",
+    "Upgrade the lighthouse, boat and tools",
+    "Harder storms and new islands"
+   ],
+   "confidence": "Medium",
+   "build": "Easy–Medium · 2–4 weeks",
+   "target": "~14.2K players is typical for new Simulation hits, one of the highest of any category",
+   "evidence": [
+    "Sneaky Thief is up 323% in a week to 33.7K average players (50 days old, 95.8% likes).",
+    "911 operator simulator is up 377% in a week to 12.0K average players (93.0% likes).",
+    "Superhero Sim is a new breakout: 16.7K average players at 12 days old (93.9% likes), and Be a teacher! is up 98% in a week to 17.7K.",
+    "Simulation players rose 40% week over week; 12 games under 4 months old have 3K+ players and the biggest holds only 21%."
+   ],
+   "risks": [
+    "Some new job sims have weak likes (Become The Boss! 77.0%), so the job itself must be fun, not just the title.",
+    "Job tasks get repetitive; plan new task types every update."
+   ],
+   "tips": [
+    "Pick a job kids know but have never done; the title should be just \"Be a ___!\".",
+    "A 5-star shift rating after each shift gives a reason to replay."
+   ],
+   "competitors": [
+    {
+     "id": 10774788635,
+     "name": "Sneaky Thief",
+     "players": 27364,
+     "stage": "rising",
+     "trend7": 322.8,
+     "ageDays": 50,
+     "like": 95.8
+    },
+    {
+     "id": 10786736060,
+     "name": "Superhero Sim",
+     "players": 19060,
+     "stage": "new",
+     "trend7": null,
+     "ageDays": 12,
+     "like": 93.9
+    },
+    {
+     "id": 10774761250,
+     "name": "911 operator simulator",
+     "players": 3830,
+     "stage": "rising",
+     "trend7": 377.1,
+     "ageDays": 50,
+     "like": 93.0
+    },
+    {
+     "id": 10781957975,
+     "name": "Be a teacher!",
+     "players": 15739,
+     "stage": "rising",
+     "trend7": 97.8,
+     "ageDays": 18,
+     "like": 84.6
+    },
+    {
+     "id": 10782324981,
+     "name": "Become The Boss!",
+     "players": 16980,
+     "stage": "steady",
+     "trend7": null,
+     "ageDays": 16,
+     "like": 77.0
+    }
+   ]
+  },
+  {
+   "id": "dont-challenge",
+   "rank": 4,
+   "title": "Co-op sneak-and-escape where friends can troll you",
+   "workingName": "DON'T WAKE THE GIANT",
+   "cats": [
+    "surv",
+    "party"
+   ],
+   "hook": "don't, dont, troll, escape, sneak, friends",
+   "pitch": "A short co-op run where the whole server has to sneak across a sleeping giant's house. Any noise fills the giant's wake meter; one mistake wakes it and everyone runs. Friends can secretly make noise to troll each other.",
+   "loop": [
+    "Sneak through rooms (5–8 min run)",
+    "Loot items to unlock cosmetics and new houses",
+    "Wake meter = shared tension",
+    "Ending: escape or get caught (funny ragdoll)"
+   ],
+   "confidence": "Medium",
+   "build": "Easy · 1–3 weeks",
+   "target": "~7.3K players is typical for new Survival & Co-op hits; the best trolling escapes are 24K–40K",
+   "evidence": [
+    "DON'T TRUST YOUR FRIENDS averages 39.5K players, up 65% in a week (55 days old).",
+    "GOOF is up 224% in a week to 32.6K average players at 27 days old (89.8% likes).",
+    "13 Days to Escape is up 31% in a week to 24.0K average players.",
+    "Survival & Co-op has 28 games under 4 months old with 3K+ players, and its biggest game holds only 23%."
+   ],
+   "risks": [
+    "Growth is slowing: DON'T TRUST YOUR FRIENDS went from 45.5K to 39.5K average players in a day, and DONT SLIP is fading (−35% in a week).",
+    "Short-round games need a reason to replay: unlockable houses or modes."
+   ],
+   "tips": [
+    "The trolling mechanic is what makes clips; design for streamers.",
+    "Keep rounds under 8 minutes."
+   ],
+   "competitors": [
+    {
+     "id": 10773898062,
+     "name": "DON'T TRUST YOUR FRIENDS",
+     "players": 32088,
+     "stage": "rising",
+     "trend7": 65.3,
+     "ageDays": 55,
+     "like": 86.3
+    },
+    {
+     "id": 10779440287,
+     "name": "GOOF",
+     "players": 31198,
+     "stage": "rising",
+     "trend7": 224.2,
+     "ageDays": 27,
+     "like": 89.8
+    },
+    {
+     "id": 10769941703,
+     "name": "13 Days to Escape",
+     "players": 20329,
+     "stage": "rising",
+     "trend7": 30.5,
+     "ageDays": 77,
+     "like": 84.2
+    },
+    {
+     "id": 10776720353,
+     "name": "DONT SLIP",
+     "players": 8838,
+     "stage": "fading",
+     "trend7": -34.8,
+     "ageDays": 40,
+     "like": 88.8
+    }
+   ]
+  },
+  {
+   "id": "tower-swap",
+   "rank": 5,
+   "title": "Two-sided tower defense (attack and defend)",
+   "workingName": "Siege Swap",
+   "cats": [
+    "td"
+   ],
+   "hook": "tower, defense, siege, waves, swap",
+   "pitch": "Two teams each build a castle path. Each round, you place towers on your side and spend coins to send monster waves at the other team. Halfway through a match, the teams swap sides and must beat the defense they just attacked.",
+   "loop": [
+    "Build towers on your path",
+    "Send waves at the other team",
+    "Swap sides mid-match",
+    "Win → unlock new towers and monsters"
+   ],
+   "confidence": "Medium",
+   "build": "Medium · 4–6 weeks",
+   "target": "~15.8K players is typical for new Tower Defense hits, but only 3 exist",
+   "evidence": [
+    "Reverse Tower Defense (you play the attackers) is up 88% in a week to 38.2K average players at 23 days old (92.5% likes).",
+    "Tower Defense Simulator, a 7-year-old game, is up 49% in a week to 14.3K average players.",
+    "Tower Defense's biggest game holds only 25%, and its players rose 5% week over week."
+   ],
+   "risks": [
+    "Only 3 tower defense games under 4 months old have 3K+ players, and Anime Pixel Defense is now cooling (−22% in a week).",
+    "Balancing two sides is hard; test with real players before launch."
+   ],
+   "tips": [
+    "Matches under 10 minutes; let solo players fight a bot team.",
+    "Make wave-sending loud and visible so the attackers feel powerful."
+   ],
+   "competitors": [
+    {
+     "id": 10780237328,
+     "name": "Reverse Tower Defense",
+     "players": 32929,
+     "stage": "rising",
+     "trend7": 88.4,
+     "ageDays": 23,
+     "like": 92.5
+    },
+    {
+     "id": 1176784616,
+     "name": "Tower Defense Simulator",
+     "players": 11951,
+     "stage": "rising",
+     "trend7": 49.1,
+     "ageDays": 2760,
+     "like": 94.1
+    },
+    {
+     "id": 10776693015,
+     "name": "Anime Pixel Defense",
+     "players": 10934,
+     "stage": "cooling",
+     "trend7": -22.3,
+     "ageDays": 40,
+     "like": 98.6
+    },
+    {
+     "id": 3183403065,
+     "name": "Anime Adventures",
+     "players": 62874,
+     "stage": "steady",
+     "trend7": -4.0,
+     "ageDays": 1830,
+     "like": 92.0
+    }
+   ]
+  },
+  {
+   "id": "million-incremental",
+   "rank": 6,
+   "title": "Smash huge numbers of things for powers",
+   "workingName": "Crack a Million Geodes",
+   "cats": [
+    "inc"
+   ],
+   "hook": "million, powers, destroy, crack, geode, smash",
+   "pitch": "Players crack open geodes, from pebbles to mountain-sized ones. Every crack adds to a giant counter and drops crystals that give new powers (laser eyes, quake stomp, crystal wings). Powers crack bigger geodes faster, on the way to one million.",
+   "loop": [
+    "Crack geodes → counter goes up, crystals drop",
+    "Crystals unlock and upgrade powers",
+    "Powers open bigger geodes in new caves",
+    "Hit a milestone (1K, 100K, 1M) → rebirth with a bonus"
+   ],
+   "confidence": "Medium",
+   "build": "Easy · 1–3 weeks",
+   "target": "~7.9K players is typical for new Incremental hits; the best are 19K–26K",
+   "evidence": [
+    "Destroy Planets for Powers! is up 143% in a week to 18.8K average players (31 days old, 87.2% likes).",
+    "Clean a Pool! started growing again: +32% in a week to 25.9K average players (was flat).",
+    "Incremental Simulator has 21 games under 4 months old with 3K+ players, and the biggest game holds only 23%."
+   ],
+   "risks": [
+    "The wave is cooling: Feed a Million People went from +188% to −5% in a week (7.9K), and Destroy Planets for Powers! fell from 23.6K to 18.8K in a day.",
+    "These are cheap to copy; the powers need to look and feel different, not just add a multiplier."
+   ],
+   "tips": [
+    "Put the big number in the title and on screen at all times.",
+    "Give the first new power in under 2 minutes.",
+    "Make each power visibly change how you smash."
+   ],
+   "competitors": [
+    {
+     "id": 10778768941,
+     "name": "Destroy Planets for Powers!",
+     "players": 16717,
+     "stage": "rising",
+     "trend7": 142.6,
+     "ageDays": 31,
+     "like": 87.2
+    },
+    {
+     "id": 10774538332,
+     "name": "Clean a Pool!",
+     "players": 21811,
+     "stage": "rising",
+     "trend7": 31.6,
+     "ageDays": 51,
+     "like": 85.1
+    },
+    {
+     "id": 10775760200,
+     "name": "Eat 1 Million Cookies",
+     "players": 10637,
+     "stage": "steady",
+     "trend7": null,
+     "ageDays": 44,
+     "like": 98.2
+    },
+    {
+     "id": 10779812821,
+     "name": "Feed a Million People",
+     "players": 7728,
+     "stage": "steady",
+     "trend7": -4.9,
+     "ageDays": 25,
+     "like": 95.0
+    }
+   ]
+  },
+  {
+   "id": "thrift-styling",
+   "rank": 7,
+   "title": "Secondhand-shop styling contest",
+   "workingName": "Bargain Bin Runway",
+   "cats": [
+    "rp",
+    "fashion"
+   ],
+   "hook": "thrift, bargain, secondhand, outfit, runway, budget",
+   "pitch": "Each round, every player gets a small budget and 3 minutes to dig through a messy secondhand store for an outfit that fits a theme. Then everyone walks a runway and votes. Cheaper outfits that still win earn bonus coins, and rare finds hide in the bins.",
+   "loop": [
+    "Get a theme and a budget",
+    "Dig through bins and racks (rare finds)",
+    "Runway walk → players vote",
+    "Coins → bigger budgets, new stores, saved looks"
+   ],
+   "confidence": "Medium",
+   "build": "Easy–Medium · 2–4 weeks",
+   "target": "~8.2K players is typical for new Fashion hits; Thrift Off! shows the top end (64.1K)",
+   "evidence": [
+    "Thrift Off! averages 64.1K players at 25 days old (94.4% likes), down from 72.4K a day earlier.",
+    "Fashion players rose 18% week over week, but only 3 games under 4 months old have 3K+ players.",
+    "No one owns Fashion: Catalog Avatar Creator (65.0K) holds 29% and Dress To Impress (58.3K, +3% in a week) is about the same size."
+   ],
+   "risks": [
+    "Thrift Off! is slipping and still has no week-over-week number, so its staying power is unknown.",
+    "Needs full lobbies to vote; add bot judges for small servers."
+   ],
+   "tips": [
+    "The fun is the dig: make bins messy and finds surprising, with a few super-rare items per store.",
+    "Keep rounds under 5 minutes so lobbies stay busy.",
+    "Let players save and share their best cheap looks."
+   ],
+   "competitors": [
+    {
+     "id": 10779859122,
+     "name": "Thrift Off!",
+     "players": 55804,
+     "stage": "steady",
+     "trend7": null,
+     "ageDays": 25,
+     "like": 94.4
+    },
+    {
+     "id": 5203828273,
+     "name": "Dress To Impress",
+     "players": 49673,
+     "stage": "steady",
+     "trend7": 3.3,
+     "ageDays": 1164,
+     "like": 90.5
+    },
+    {
+     "id": 2711375305,
+     "name": "Catalog Avatar Creator",
+     "players": 58264,
+     "stage": "steady",
+     "trend7": 23.1,
+     "ageDays": 2000,
+     "like": 93.6
+    },
+    {
+     "id": 10774086451,
+     "name": "Byteonix Avatar Editor",
+     "players": 5286,
+     "stage": "rising",
+     "trend7": 188.0,
+     "ageDays": 54,
+     "like": 80.6
+    }
+   ]
+  }
+ ],
+ "avoid": [
+  {
+   "title": "Murder and 1-vs-all party games",
+   "why": "Murder Mystery 2 cooled to 244K but still holds 36% of Party, and newer 1-vs-all games already fill the rest: THE BLEAK (50.2K) and 100% MURDERER (20.1K)."
+  },
+  {
+   "title": "Steal-a-Thing",
+   "why": "Steal An Egg averages 780K players and holds 78% of the category; the top 3 hold 99%, and only 1 new game has 3K+ players."
+  },
+  {
+   "title": "Action RPG / Anime",
+   "why": "Anime Pixel Legends averages 1.14M players and holds 53% of Action RPG and 48% of Anime-Inspired. Big games here also take months to build."
+  },
+  {
+   "title": "Fishing and farming themes",
+   "why": "Both are booming but owned: Fisch holds 72% of Fishing (top 3: 96%), and Chop a Tree and Grow an Egg holds 80% of Farming & Gardening (top 3: 94%)."
+  }
+ ],
+ "baseline": {
+  "takenAt": 1798154925,
+  "cats": {
+   "arpg": {
+    "players": 2137906,
+    "games": 81,
+    "top": "Anime Pixel Legends",
+    "topId": 10774764208,
+    "top1": 53.2,
+    "top3": 85.6,
+    "newHits": 9
+   },
+   "anime": {
+    "players": 2368017,
+    "games": 35,
+    "top": "Anime Pixel Legends",
+    "topId": 10774764208,
+    "top1": 48.1,
+    "top3": 80.1,
+    "newHits": 4
+   },
+   "steal": {
+    "players": 1003634,
+    "games": 6,
+    "top": "Steal An Egg",
+    "topId": 10563114921,
+    "top1": 77.7,
+    "top3": 99.2,
+    "newHits": 1
+   },
+   "collect": {
+    "players": 1852487,
+    "games": 25,
+    "top": "Steal An Egg",
+    "topId": 10563114921,
+    "top1": 42.1,
+    "top3": 70.5,
+    "newHits": 7
+   },
+   "fish": {
+    "players": 422027,
+    "games": 8,
+    "top": "Fisch",
+    "topId": 5750914919,
+    "top1": 72.5,
+    "top3": 96.0,
+    "newHits": 2
+   },
+   "tycoon": {
+    "players": 872936,
+    "games": 64,
+    "top": "Chop a Tree and Grow an Egg",
+    "topId": 10774649708,
+    "top1": 41.9,
+    "top3": 71.5,
+    "newHits": 22
+   },
+   "farm": {
+    "players": 456892,
+    "games": 15,
+    "top": "Chop a Tree and Grow an Egg",
+    "topId": 10774649708,
+    "top1": 80.0,
+    "top3": 94.5,
+    "newHits": 4
+   },
+   "rp": {
+    "players": 1223887,
+    "games": 63,
+    "top": "Brookhaven RP",
+    "topId": 1686885941,
+    "top1": 31.6,
+    "top3": 63.2,
+    "newHits": 5
+   },
+   "hang": {
+    "players": 1019526,
+    "games": 29,
+    "top": "Brookhaven RP",
+    "topId": 1686885941,
+    "top1": 37.9,
+    "top3": 70.5,
+    "newHits": 5
+   },
+   "party": {
+    "players": 674757,
+    "games": 56,
+    "top": "Murder Mystery 2",
+    "topId": 66654135,
+    "top1": 36.2,
+    "top3": 52.4,
+    "newHits": 19
+   },
+   "fps": {
+    "players": 818245,
+    "games": 57,
+    "top": "Murder Mystery 2",
+    "topId": 66654135,
+    "top1": 29.8,
+    "top3": 59.9,
+    "newHits": 14
+   },
+   "inc": {
+    "players": 535251,
+    "games": 78,
+    "top": "Bee Swarm Simulator",
+    "topId": 601130232,
+    "top1": 23.3,
+    "top3": 42.4,
+    "newHits": 21
+   },
+   "surv": {
+    "players": 790837,
+    "games": 56,
+    "top": "99 Nights in the Forest",
+    "topId": 7326934954,
+    "top1": 23.2,
+    "top3": 45.2,
+    "newHits": 28
+   },
+   "horror": {
+    "players": 629379,
+    "games": 20,
+    "top": "99 Nights in the Forest",
+    "topId": 7326934954,
+    "top1": 29.1,
+    "top3": 59.9,
+    "newHits": 7
+   },
+   "phys": {
+    "players": 415579,
+    "games": 28,
+    "top": "Hyper Realistic Ragdoll",
+    "topId": 10773618503,
+    "top1": 25.5,
+    "top3": 44.2,
+    "newHits": 22
+   },
+   "bg": {
+    "players": 585679,
+    "games": 76,
+    "top": "The Strongest Battlegrounds",
+    "topId": 3808081382,
+    "top1": 16.7,
+    "top3": 37.2,
+    "newHits": 26
+   },
+   "adventure": {
+    "players": 250242,
+    "games": 37,
+    "top": "Road to Area 51",
+    "topId": 10776816185,
+    "top1": 31.4,
+    "top3": 49.6,
+    "newHits": 8
+   },
+   "td": {
+    "players": 276423,
+    "games": 22,
+    "top": "Anime Adventures",
+    "topId": 3183403065,
+    "top1": 25.3,
+    "top3": 56.2,
+    "newHits": 3
+   },
+   "fashion": {
+    "players": 223427,
+    "games": 38,
+    "top": "Catalog Avatar Creator",
+    "topId": 2711375305,
+    "top1": 29.1,
+    "top3": 64.5,
+    "newHits": 3
+   },
+   "sport": {
+    "players": 340630,
+    "games": 43,
+    "top": "Volleyball Legends",
+    "topId": 6931042565,
+    "top1": 17.0,
+    "top3": 42.8,
+    "newHits": 10
+   },
+   "drive": {
+    "players": 319637,
+    "games": 78,
+    "top": "Driving Empire",
+    "topId": 1202096104,
+    "top1": 14.7,
+    "top3": 30.7,
+    "newHits": 16
+   },
+   "build": {
+    "players": 284060,
+    "games": 37,
+    "top": "Build an AI",
+    "topId": 10776505075,
+    "top1": 13.9,
+    "top3": 40.4,
+    "newHits": 13
+   },
+   "rng": {
+    "players": 86726,
+    "games": 11,
+    "top": "Sol's RNG x Ado",
+    "topId": 5361032378,
+    "top1": 35.2,
+    "top3": 67.2,
+    "newHits": 1
+   },
+   "sim": {
+    "players": 205858,
+    "games": 19,
+    "top": "คนใต้เนทีฟ - Native Southerner",
+    "topId": 10775400864,
+    "top1": 21.2,
+    "top3": 51.7,
+    "newHits": 12
+   },
+   "puzzle": {
+    "players": 218414,
+    "games": 52,
+    "top": "Meme Defense",
+    "topId": 6535529053,
+    "top1": 11.4,
+    "top3": 29.1,
+    "newHits": 12
+   },
+   "obby": {
+    "players": 207600,
+    "games": 41,
+    "top": "obby but you shrink every stage",
+    "topId": 4227209361,
+    "top1": 12.8,
+    "top3": 29.7,
+    "newHits": 11
+   },
+   "music": {
+    "players": 44082,
+    "games": 26,
+    "top": "Jazz Band Simulator",
+    "topId": 10779613180,
+    "top1": 21.3,
+    "top3": 44.1,
+    "newHits": 4
+   },
+   "mine": {
+    "players": 29385,
+    "games": 4,
+    "top": "The Forge",
+    "topId": 7671049560,
+    "top1": 44.2,
+    "top3": 82.8,
+    "newHits": 1
+   },
+   "other": {
+    "players": 11,
+    "games": 5,
+    "top": "Lua Learning",
+    "topId": 537069295,
+    "top1": 45.5,
+    "top3": 100.0,
+    "newHits": 0
+   }
+  },
+  "top10": [
+   10774764208,
+   10563114921,
+   994732206,
+   1686885941,
+   10774649708,
+   5750914919,
+   383310974,
+   66654135,
+   6035872082,
+   7326934954
+  ],
+  "over15k": [
+   10774764208,
+   994732206,
+   10563114921,
+   5750914919,
+   10774649708,
+   383310974,
+   1686885941,
+   66654135,
+   6035872082,
+   10776692342,
+   601130232,
+   7326934954,
+   5569032992,
+   6701277882,
+   10773618503,
+   3508322461,
+   3808081382,
+   10323282681,
+   7709344486,
+   10776816185,
+   3317771874,
+   10701622575,
+   7219654364,
+   10775691788,
+   3183403065,
+   2711375305,
+   7529591378,
+   10779859122,
+   3647333358,
+   10773435967,
+   7436755782,
+   6931042565,
+   5203828273,
+   6331902150,
+   10781882949,
+   4778845442,
+   10770730129,
+   10780237328,
+   10777305926,
+   7660436108,
+   1202096104,
+   10773898062,
+   10779440287,
+   3240075297,
+   10778937218,
+   10776505075,
+   4839802560,
+   5361032378,
+   10774788635,
+   4658598196,
+   10780320827,
+   10786821804,
+   9469309118,
+   10764627709,
+   2668101271,
+   6535529053,
+   1831550657,
+   10155360168,
+   6739698191,
+   10768372261,
+   4227209361,
+   10773416193,
+   10773149360,
+   2619619496,
+   10780276483,
+   7018190066,
+   10774538332,
+   10771959469,
+   10769941703,
+   10774617307,
+   372226183,
+   10786736060,
+   10778051662,
+   10787551808,
+   10769420234,
+   10780095983,
+   9978329815,
+   7554119808,
+   10782324981,
+   10774112978,
+   10778768941,
+   10775400864,
+   10780711325,
+   8178086002,
+   10777878094,
+   10781159079,
+   10781957975,
+   10779178117,
+   10767012496,
+   10778312932,
+   4777817887,
+   5995470825,
+   10777975337,
+   10777341527,
+   10776415800,
+   9294074907,
+   10066492989,
+   6774320049,
+   10773907070,
+   2936053166,
+   10769832216,
+   10778675848,
+   10778887318,
+   703124385,
+   9584852943,
+   3310460039,
+   10774963532,
+   10776693015,
+   10148749921,
+   4342047058,
+   10772471673
+  ]
+ }
+}
