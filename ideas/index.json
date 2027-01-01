@@ -1,6 +1,11 @@
 {
  "editions": [
   {
+   "edition": "2027-01-01",
+   "title": "Ideas \u00b7 Jan 1, 2027",
+   "file": "2027-01-01.json"
+  },
+  {
    "edition": "2026-12-30",
    "title": "Ideas \u00b7 Dec 30, 2026",
    "file": "2026-12-30.json"
